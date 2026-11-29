@@ -1,0 +1,627 @@
+import LessonViewer, { Lesson } from "../../LessonViewer";
+
+const lesson: Lesson = {
+  unit: "第三单元 · Đơn nguyên 3",
+  title: "一、堂弟的婚礼",
+  titlePy: "Tángdì de hūnlǐ",
+  titleVi: "Đám cưới của em họ",
+  paras: [
+    [
+      {
+        zh: "我收到了堂弟的信。",
+        py: "Wǒ shōudào le tángdì de xìn.",
+        vi: "Tôi nhận được thư của em họ.",
+      },
+      {
+        zh: "信上说:他春节将举行婚礼,地点在燕京饭店,让我一定去参加他的婚礼。",
+        py: "Xìn shàng shuō: tā Chūnjié jiāng jǔxíng hūnlǐ, dìdiǎn zài Yānjīng Fàndiàn, ràng wǒ yídìng qù cānjiā tā de hūnlǐ.",
+        vi: "Trong thư nói: Tết Nguyên đán cậu ấy sẽ tổ chức đám cưới, địa điểm ở khách sạn Yên Kinh, bảo tôi nhất định phải đi dự.",
+      },
+      {
+        zh: "到底还是婶婶赢了。",
+        py: "Dàodǐ háishi shěnshen yíng le.",
+        vi: "Rốt cuộc vẫn là thím thắng.",
+      },
+    ],
+    [
+      {
+        zh: "堂弟半年前就“登记”了。",
+        py: "Tángdì bàn nián qián jiù “dēngjì” le.",
+        vi: "Em họ nửa năm trước đã “đăng ký” (kết hôn) rồi.",
+      },
+      {
+        zh: "关于结婚仪式,他和婶婶意见不一致,所以婚礼一直拖到了春节。",
+        py: "Guānyú jiéhūn yíshì, tā hé shěnshen yìjiàn bù yízhì, suǒyǐ hūnlǐ yìzhí tuōdào le Chūnjié.",
+        vi: "Về nghi thức kết hôn, cậu ấy và thím không thống nhất ý kiến, nên đám cưới cứ bị kéo dài đến Tết.",
+      },
+    ],
+    [
+      {
+        zh: "堂弟和未来的弟媳是大学同学,俩人都主张旅行结婚。",
+        py: "Tángdì hé wèilái de dìxí shì dàxué tóngxué, liǎ rén dōu zhǔzhāng lǚxíng jiéhūn.",
+        vi: "Em họ và cô em dâu tương lai là bạn học đại học, hai người đều chủ trương cưới kiểu du lịch.",
+      },
+      {
+        zh: "他们认为旅行结婚有几个好处:第一,经济上节约;第二,增长知识;第三,俩人单独在一起,轻松愉快。",
+        py: "Tāmen rènwéi lǚxíng jiéhūn yǒu jǐ gè hǎochù: dì-yī, jīngjì shàng jiéyuē; dì-èr, zēngzhǎng zhīshi; dì-sān, liǎ rén dāndú zài yìqǐ, qīngsōng yúkuài.",
+        vi: "Họ cho rằng cưới du lịch có mấy cái lợi: một là tiết kiệm kinh tế; hai là mở mang kiến thức; ba là hai người riêng bên nhau, thoải mái vui vẻ.",
+      },
+    ],
+    [
+      {
+        zh: "堂弟是独生子,婶婶极力主张办酒席。",
+        py: "Tángdì shì dúshēngzǐ, shěnshen jílì zhǔzhāng bàn jiǔxí.",
+        vi: "Em họ là con trai một, thím hết sức chủ trương tổ chức tiệc cưới.",
+      },
+      {
+        zh: "“我就一个儿子,说什么也得把婚礼办得像样点儿。要不然,别人会笑话咱的!”",
+        py: "“Wǒ jiù yí gè érzi, shuō shénme yě děi bǎ hūnlǐ bàn de xiàngyàng diǎnr. Yàobùrán, biérén huì xiàohua zán de!”",
+        vi: "“Tôi chỉ có một đứa con trai, nói gì cũng phải tổ chức đám cưới cho ra dáng một chút. Nếu không, người ta sẽ cười chúng ta!”",
+      },
+      {
+        zh: "这是婶婶的理由。",
+        py: "Zhè shì shěnshen de lǐyóu.",
+        vi: "Đó là lý do của thím.",
+      },
+    ],
+    [
+      {
+        zh: "我决定去参加堂弟的婚礼。",
+        py: "Wǒ juédìng qù cānjiā tángdì de hūnlǐ.",
+        vi: "Tôi quyết định đi dự đám cưới của em họ.",
+      },
+    ],
+    [
+      {
+        zh: "送什么礼物呢?",
+        py: "Sòng shénme lǐwù ne?",
+        vi: "Tặng quà gì đây?",
+      },
+      {
+        zh: "我想送他们一幅油画。",
+        py: "Wǒ xiǎng sòng tāmen yì fú yóuhuà.",
+        vi: "Tôi muốn tặng họ một bức tranh sơn dầu.",
+      },
+      {
+        zh: "堂弟他们俩懂艺术,一定会很高兴的。",
+        py: "Tángdì tāmen liǎ dǒng yìshù, yídìng huì hěn gāoxìng de.",
+        vi: "Hai đứa họ hiểu nghệ thuật, chắc chắn sẽ rất vui.",
+      },
+    ],
+    [
+      {
+        zh: "可是婶婶很讲实惠。",
+        py: "Kěshì shěnshen hěn jiǎng shíhuì.",
+        vi: "Nhưng thím rất chuộng thiết thực.",
+      },
+      {
+        zh: "她一定会说:“送这莫名其妙的玩意儿,一点儿用也没有,还那么贵。”",
+        py: "Tā yídìng huì shuō: “Sòng zhè mò míng qí miào de wányìr, yìdiǎnr yòng yě méiyǒu, hái nàme guì.”",
+        vi: "Thím nhất định sẽ nói: “Tặng cái thứ khó hiểu này, chẳng có chút tác dụng nào mà còn đắt như thế.”",
+      },
+    ],
+    [
+      {
+        zh: "想了很长时间,我决定还是送实惠的钞票吧。",
+        py: "Xiǎng le hěn cháng shíjiān, wǒ juédìng háishi sòng shíhuì de chāopiào ba.",
+        vi: "Nghĩ rất lâu, tôi quyết định vẫn là tặng tiền mặt thiết thực vậy.",
+      },
+      {
+        zh: "这不是为了堂弟,而是为了婶婶。",
+        py: "Zhè bú shì wèile tángdì, ér shì wèile shěnshen.",
+        vi: "Đây không phải vì em họ, mà là vì thím.",
+      },
+    ],
+  ],
+  vocab: [
+    {
+      zh: "堂弟",
+      py: "tángdì",
+      hv: "đường đệ",
+      vi: "em họ (con của anh/em trai bố, nhỏ tuổi hơn mình)",
+      syn: "表弟 (em họ bên ngoại)",
+    },
+    {
+      zh: "婶婶",
+      py: "shěnshen",
+      hv: "thẩm thẩm",
+      vi: "thím (vợ của chú)",
+      syn: "婶母, 婶子",
+    },
+    {
+      zh: "登记",
+      py: "dēngjì",
+      hv: "đăng ký",
+      vi: "đăng ký (kết hôn)",
+      syn: "注册",
+    },
+    {
+      zh: "到底",
+      py: "dàodǐ",
+      hv: "đáo để",
+      vi: "rốt cuộc, cuối cùng",
+      syn: "终于, 最后",
+    },
+    {
+      zh: "仪式",
+      py: "yíshì",
+      hv: "nghi thức",
+      vi: "nghi lễ, hình thức buổi lễ",
+      syn: "典礼",
+    },
+    {
+      zh: "一致",
+      py: "yízhì",
+      hv: "nhất trí",
+      vi: "thống nhất, giống nhau",
+      syn: "一样, 相同",
+    },
+    {
+      zh: "拖",
+      py: "tuō",
+      hv: "tha",
+      vi: "kéo dài, trì hoãn",
+      syn: "推迟, 拖延",
+    },
+    {
+      zh: "主张",
+      py: "zhǔzhāng",
+      hv: "chủ trương",
+      vi: "chủ trương, đề xướng",
+      syn: "提倡",
+    },
+    {
+      zh: "极力",
+      py: "jílì",
+      hv: "cực lực",
+      vi: "hết sức, dốc toàn lực",
+      syn: "竭力, 尽力",
+    },
+    {
+      zh: "酒席",
+      py: "jiǔxí",
+      hv: "tửu tịch",
+      vi: "tiệc rượu, tiệc cưới",
+      syn: "宴席",
+    },
+    {
+      zh: "像样",
+      py: "xiàngyàng",
+      hv: "tượng dạng",
+      vi: "ra dáng, đạt tiêu chuẩn",
+      syn: "体面",
+    },
+    {
+      zh: "笑话",
+      py: "xiàohua",
+      hv: "tiếu thoại",
+      vi: "(động từ) cười chê, chê cười",
+      syn: "嘲笑, 看不起",
+    },
+    {
+      zh: "实惠",
+      py: "shíhuì",
+      hv: "thực huệ",
+      vi: "thiết thực, lợi ích thực tế",
+      syn: "实用, 实际",
+    },
+    {
+      zh: "莫名其妙",
+      py: "mò míng qí miào",
+      hv: "mạc danh kỳ diệu",
+      vi: "khó hiểu, chẳng ra làm sao",
+      syn: "不可思议",
+    },
+    {
+      zh: "钞票",
+      py: "chāopiào",
+      hv: "sao phiếu",
+      vi: "tiền giấy, tiền mặt",
+      syn: "现金, 纸币",
+    },
+  ],
+  usage: {
+    堂弟: "Em họ nội (con của chú/bác), nhỏ tuổi hơn mình. Khác 表弟 (em họ bên ngoại).",
+    婶婶: "Thím (vợ của chú ruột). Khẩu ngữ còn nói 婶子.",
+    登记: "Ở đây là 登记结婚 (đăng ký kết hôn). Bài đặt trong ngoặc kép vì chỉ làm giấy tờ, chưa tổ chức lễ cưới.",
+    到底: "Phó từ “rốt cuộc, cuối cùng” (sau một quá trình). Còn dùng trong câu hỏi: 你到底去不去?",
+    仪式: "Nghi thức, buổi lễ: 结婚仪式, 开幕仪式.",
+    一致: "Thống nhất, giống nhau: 意见一致. Phủ định 不一致 = bất đồng.",
+    拖: "Kéo dài, trì hoãn: 拖到春节 (kéo đến tận Tết). Cấu trúc 拖 + 到 + mốc thời gian.",
+    主张: "Chủ trương, đề xướng. Vừa là động từ vừa là danh từ: 他的主张.",
+    极力: "Phó từ đứng trước động từ: 极力主张 / 极力反对 = hết sức, dốc toàn lực.",
+    酒席: "Tiệc rượu; 办酒席 = tổ chức tiệc (thường là tiệc cưới).",
+    像样: "Ra dáng, ra hồn, đạt chuẩn: 办得像样点儿.",
+    笑话: "Ở đây là động từ “cười chê”. Còn là danh từ “chuyện cười”: 说笑话.",
+    实惠: "Thiết thực, có lợi ích thực tế. 讲实惠 = chuộng thiết thực.",
+    莫名其妙:
+      "Thành ngữ: khó hiểu, chẳng ra làm sao. Làm định ngữ: 莫名其妙的玩意儿.",
+    钞票: "Tiền giấy, tiền mặt (khẩu ngữ).",
+  },
+  ex1: [
+    {
+      q: "到底",
+      py: "dàodǐ",
+      vi: "rốt cuộc, cuối cùng",
+      a: 1,
+      opts: [
+        ["到最底下", "dào zuì dǐxia", "Xuống tận đáy"],
+        ["最后", "zuìhòu", "Cuối cùng"],
+        ["到终点", "dào zhōngdiǎn", "Đến điểm cuối"],
+        ["最下面", "zuì xiàmiàn", "Phía dưới cùng"],
+      ],
+    },
+    {
+      q: "仪式",
+      py: "yíshì",
+      vi: "nghi thức, buổi lễ",
+      a: 0,
+      opts: [
+        ["形式", "xíngshì", "Hình thức"],
+        ["礼物", "lǐwù", "Quà tặng"],
+        ["费用", "fèiyong", "Chi phí"],
+        ["问题", "wèntí", "Vấn đề"],
+      ],
+    },
+    {
+      q: "一致",
+      py: "yízhì",
+      vi: "nhất trí, giống nhau",
+      a: 2,
+      opts: [
+        ["同意", "tóngyì", "Đồng ý"],
+        ["一起", "yìqǐ", "Cùng nhau"],
+        ["一样", "yíyàng", "Giống nhau"],
+        ["到一个地方", "dào yí gè dìfang", "Đến cùng một nơi"],
+      ],
+    },
+    {
+      q: "极力",
+      py: "jílì",
+      vi: "hết sức, dốc toàn lực",
+      a: 1,
+      opts: [
+        ["最大的力量", "zuì dà de lìliang", "Sức mạnh lớn nhất"],
+        ["用尽一切力量", "yòngjìn yíqiè lìliang", "Dùng hết mọi sức lực"],
+        ["最后的力量", "zuìhòu de lìliang", "Sức lực cuối cùng"],
+        ["用最高的力量", "yòng zuì gāo de lìliang", "Dùng sức mạnh cao nhất"],
+      ],
+    },
+    {
+      q: "像样",
+      py: "xiàngyàng",
+      vi: "ra dáng, đạt chuẩn",
+      a: 0,
+      opts: [
+        ["像规定的那样", "xiàng guīdìng de nàyàng", "Giống như quy định"],
+        ["非常标准", "fēicháng biāozhǔn", "Rất chuẩn mực"],
+        [
+          "达到一定的标准",
+          "dádào yídìng de biāozhǔn",
+          "Đạt đến một tiêu chuẩn nhất định",
+        ],
+        ["样子很好看", "yàngzi hěn hǎokàn", "Dáng vẻ rất đẹp"],
+      ],
+    },
+    {
+      q: "笑话",
+      py: "xiàohua",
+      vi: "cười chê",
+      a: 2,
+      opts: [
+        ["大声地笑", "dàshēng de xiào", "Cười lớn tiếng"],
+        ["说有意思的话", "shuō yǒu yìsi de huà", "Nói lời thú vị"],
+        ["看不起", "kànbuqǐ", "Coi thường, chê cười"],
+        ["笑着说话", "xiàozhe shuōhuà", "Vừa cười vừa nói"],
+      ],
+    },
+    {
+      q: "实惠",
+      py: "shíhuì",
+      vi: "thiết thực, lợi ích thực tế",
+      a: 2,
+      opts: [
+        ["真实的好处", "zhēnshí de hǎochù", "Lợi ích chân thực"],
+        ["好的结果", "hǎo de jiéguǒ", "Kết quả tốt"],
+        ["实际的好处", "shíjì de hǎochù", "Lợi ích thực tế"],
+        ["实实在在的话", "shíshízàizài de huà", "Lời nói chân thật"],
+      ],
+    },
+    {
+      q: "莫名其妙",
+      py: "mò míng qí miào",
+      vi: "khó hiểu, chẳng ra làm sao",
+      a: 3,
+      opts: [
+        [
+          "没有名字所以不知道它好在什么地方",
+          "méiyǒu míngzi suǒyǐ bù zhīdào tā hǎo zài shénme dìfang",
+          "Vì không có tên nên không biết nó tốt ở đâu",
+        ],
+        [
+          "不要说它好在什么地方",
+          "búyào shuō tā hǎo zài shénme dìfang",
+          "Đừng nói nó tốt ở đâu",
+        ],
+        [
+          "因为没有名字所以特别美妙",
+          "yīnwèi méiyǒu míngzi suǒyǐ tèbié měimiào",
+          "Vì không có tên nên đặc biệt tuyệt diệu",
+        ],
+        [
+          "没有人能明白它好在什么地方",
+          "méiyǒu rén néng míngbai tā hǎo zài shénme dìfang",
+          "Không ai hiểu nổi nó tốt ở chỗ nào",
+        ],
+      ],
+    },
+  ],
+  ex2: [
+    {
+      q: "这篇课文写的是",
+      py: "Zhè piān kèwén xiě de shì",
+      vi: "Bài khoá này viết về",
+      a: 1,
+      opts: [
+        [
+          "堂弟怎么举行婚礼",
+          "tángdì zěnme jǔxíng hūnlǐ",
+          "Em họ tổ chức đám cưới thế nào",
+        ],
+        [
+          "收到堂弟的信以后的想法",
+          "shōudào tángdì de xìn yǐhòu de xiǎngfa",
+          "Suy nghĩ sau khi nhận thư em họ",
+        ],
+        ["婶婶终于赢了", "shěnshen zhōngyú yíng le", "Thím cuối cùng đã thắng"],
+        [
+          "给堂弟送什么结婚礼物",
+          "gěi tángdì sòng shénme jiéhūn lǐwù",
+          "Tặng em họ quà cưới gì",
+        ],
+      ],
+    },
+    {
+      q: "堂弟给我写信是为了",
+      py: "Tángdì gěi wǒ xiě xìn shì wèile",
+      vi: "Em họ viết thư cho tôi là để",
+      a: 0,
+      opts: [
+        ["请我参加婚礼", "qǐng wǒ cānjiā hūnlǐ", "Mời tôi dự đám cưới"],
+        [
+          "告诉我婶婶赢了",
+          "gàosu wǒ shěnshen yíng le",
+          "Báo cho tôi thím đã thắng",
+        ],
+        [
+          "告诉我他们想旅行结婚",
+          "gàosu wǒ tāmen xiǎng lǚxíng jiéhūn",
+          "Báo tôi họ muốn cưới kiểu du lịch",
+        ],
+        [
+          "让我给他们送礼",
+          "ràng wǒ gěi tāmen sòng lǐ",
+          "Bảo tôi tặng quà cho họ",
+        ],
+      ],
+    },
+    {
+      q: "堂弟和婶婶意见不一致是因为",
+      py: "Tángdì hé shěnshen yìjiàn bù yízhì shì yīnwèi",
+      vi: "Em họ và thím bất đồng ý kiến là vì",
+      a: 3,
+      opts: [
+        [
+          "堂弟半年前就“登记”了",
+          "tángdì bàn nián qián jiù “dēngjì” le",
+          "Em họ nửa năm trước đã đăng ký rồi",
+        ],
+        [
+          "婚礼春节才能举行",
+          "hūnlǐ Chūnjié cái néng jǔxíng",
+          "Đám cưới đến Tết mới tổ chức được",
+        ],
+        [
+          "对别人送的礼物看法不同",
+          "duì biérén sòng de lǐwù kànfǎ bù tóng",
+          "Quan điểm khác nhau về quà người khác tặng",
+        ],
+        [
+          "对婚礼的形式看法不同",
+          "duì hūnlǐ de xíngshì kànfǎ bù tóng",
+          "Quan điểm khác nhau về hình thức đám cưới",
+        ],
+      ],
+    },
+    {
+      q: "婶婶极力主张办酒席,是因为",
+      py: "Shěnshen jílì zhǔzhāng bàn jiǔxí, shì yīnwèi",
+      vi: "Thím hết sức chủ trương tổ chức tiệc là vì",
+      a: 1,
+      why: "A là sự thật nhưng không phải lý do trực tiếp; thím nói rõ: “要不然,别人会笑话咱的”.",
+      opts: [
+        [
+          "她只有一个儿子",
+          "tā zhǐ yǒu yí gè érzi",
+          "Bà chỉ có một người con trai",
+        ],
+        ["担心别人笑话", "dānxīn biérén xiàohua", "Lo người khác cười chê"],
+        [
+          "只有办了酒席婚礼才能举行",
+          "zhǐyǒu bàn le jiǔxí hūnlǐ cái néng jǔxíng",
+          "Phải có tiệc thì đám cưới mới được tổ chức",
+        ],
+        [
+          "这样可以多收一些礼物",
+          "zhèyàng kěyǐ duō shōu yìxiē lǐwù",
+          "Như vậy nhận được nhiều quà hơn",
+        ],
+      ],
+    },
+    {
+      q: "我打算给堂弟送什么?",
+      py: "Wǒ dǎsuàn gěi tángdì sòng shénme?",
+      vi: "Tôi định tặng em họ cái gì?",
+      a: 3,
+      why: "Ban đầu tôi định tặng tranh sơn dầu, nhưng cuối cùng chọn tiền mặt thiết thực để chiều lòng thím.",
+      opts: [
+        ["一幅油画", "yì fú yóuhuà", "Một bức tranh sơn dầu"],
+        ["莫名其妙的玩意儿", "mò míng qí miào de wányìr", "Món đồ khó hiểu"],
+        ["实惠", "shíhuì", "Thiết thực"],
+        ["钱", "qián", "Tiền"],
+      ],
+    },
+  ],
+  ex3: [
+    {
+      q: "春节时,堂弟将在燕京饭店举行婚礼。",
+      py: "Chūnjié shí, tángdì jiāng zài Yānjīng Fàndiàn jǔxíng hūnlǐ.",
+      vi: "Dịp Tết, em họ sẽ tổ chức đám cưới ở khách sạn Yên Kinh.",
+      a: true,
+      why: "Thư nói rõ Tết tổ chức đám cưới, địa điểm là khách sạn Yên Kinh.",
+    },
+    {
+      q: "婶婶一直希望在燕京饭店举行婚礼。",
+      py: "Shěnshen yìzhí xīwàng zài Yānjīng Fàndiàn jǔxíng hūnlǐ.",
+      vi: "Thím luôn mong tổ chức đám cưới ở khách sạn Yên Kinh.",
+      a: false,
+      why: "Bài chỉ nói thím chủ trương tổ chức tiệc cưới, không nói thím muốn ở khách sạn nào.",
+    },
+    {
+      q: "堂弟的婚礼推后了半年。",
+      py: "Tángdì de hūnlǐ tuīhòu le bàn nián.",
+      vi: "Đám cưới của em họ bị lùi lại nửa năm.",
+      a: true,
+      why: "Nửa năm trước đã đăng ký, đám cưới cứ kéo dài đến Tết.",
+    },
+    {
+      q: "婶婶不想让堂弟结婚。",
+      py: "Shěnshen bù xiǎng ràng tángdì jiéhūn.",
+      vi: "Thím không muốn cho em họ kết hôn.",
+      a: false,
+      why: "Thím chỉ bất đồng về hình thức lễ cưới, không phản đối chuyện kết hôn.",
+    },
+    {
+      q: "关于婚礼,堂弟和婶婶的想法不一样。",
+      py: "Guānyú hūnlǐ, tángdì hé shěnshen de xiǎngfa bù yíyàng.",
+      vi: "Về đám cưới, suy nghĩ của em họ và thím không giống nhau.",
+      a: true,
+      why: "Em họ chủ trương cưới du lịch, thím chủ trương tổ chức tiệc.",
+    },
+    {
+      q: "旅行结婚比较贵。",
+      py: "Lǚxíng jiéhūn bǐjiào guì.",
+      vi: "Cưới kiểu du lịch khá đắt.",
+      a: false,
+      why: "Một lợi ích của cưới du lịch là tiết kiệm kinh tế.",
+    },
+    {
+      q: "我不想参加堂弟的婚礼。",
+      py: "Wǒ bù xiǎng cānjiā tángdì de hūnlǐ.",
+      vi: "Tôi không muốn dự đám cưới của em họ.",
+      a: false,
+      why: "Bài viết: “我决定去参加堂弟的婚礼”.",
+    },
+    {
+      q: "油画一般都很贵。",
+      py: "Yóuhuà yìbān dōu hěn guì.",
+      vi: "Tranh sơn dầu nhìn chung đều rất đắt.",
+      a: true,
+      why: "Thím sẽ chê món đồ “一点儿用也没有,还那么贵”, ngụ ý tranh sơn dầu đắt.",
+    },
+    {
+      q: "婶婶也懂艺术。",
+      py: "Shěnshen yě dǒng yìshù.",
+      vi: "Thím cũng hiểu nghệ thuật.",
+      a: false,
+      why: "Người hiểu nghệ thuật là em họ và cô dâu; thím thì chuộng thiết thực.",
+    },
+    {
+      q: "最后我决定送给婶婶一些钱。",
+      py: "Zuìhòu wǒ juédìng sòng gěi shěnshen yìxiē qián.",
+      vi: "Cuối cùng tôi quyết định tặng thím một ít tiền.",
+      a: false,
+      why: "Tôi tặng tiền mặt (cho đôi tân hôn) để chiều lòng thím, chứ không phải đưa tiền cho thím.",
+    },
+  ],
+  extras: [
+    {
+      kind: "fill",
+      label: "练习(四) 填空",
+      items: [
+        {
+          parts: ["关于结婚", ",他和婶婶意见", ",所以婚礼一直", "到了春节。"],
+          answers: ["仪式", "不一致", "拖"],
+          py: "Guānyú jiéhūn yíshì, tā hé shěnshen yìjiàn bù yízhì, suǒyǐ hūnlǐ yìzhí tuōdào le Chūnjié.",
+          vi: "Về nghi thức kết hôn, cậu ấy và thím bất đồng ý kiến, nên đám cưới cứ kéo dài đến Tết.",
+        },
+        {
+          parts: ["俩人都", "旅行结婚。"],
+          answers: ["主张"],
+          py: "Liǎ rén dōu zhǔzhāng lǚxíng jiéhūn.",
+          vi: "Hai người đều chủ trương cưới kiểu du lịch.",
+        },
+        {
+          parts: ["婶婶", "办酒席。"],
+          answers: ["极力主张"],
+          py: "Shěnshen jílì zhǔzhāng bàn jiǔxí.",
+          vi: "Thím hết sức chủ trương tổ chức tiệc cưới.",
+        },
+        {
+          parts: ["说什么也得把婚礼办得", "。"],
+          answers: ["像样点儿"],
+          py: "Shuō shénme yě děi bǎ hūnlǐ bàn de xiàngyàng diǎnr.",
+          vi: "Nói gì cũng phải tổ chức đám cưới cho ra dáng một chút.",
+        },
+        {
+          parts: ["我决定还是送", "的钞票吧。", "为了堂弟,", "为了婶婶。"],
+          answers: ["实惠", "这不是", "而是"],
+          py: "Wǒ juédìng háishi sòng shíhuì de chāopiào ba. Zhè bú shì wèile tángdì, ér shì wèile shěnshen.",
+          vi: "Tôi quyết định vẫn tặng tiền mặt thiết thực vậy. Đây không phải vì em họ mà là vì thím.",
+        },
+      ],
+    },
+    {
+      kind: "qa",
+      label: "练习(五) 回答问题",
+      items: [
+        {
+          q: "堂弟的婚礼为什么一直拖到了春节?",
+          qp: "Tángdì de hūnlǐ wèishénme yìzhí tuōdào le Chūnjié?",
+          qv: "Vì sao đám cưới của em họ cứ kéo dài đến Tết?",
+          a: "因为关于结婚仪式,堂弟和婶婶的意见不一致:堂弟他们主张旅行结婚,婶婶极力主张办酒席,所以婚礼一直拖到了春节。",
+          py: "Yīnwèi guānyú jiéhūn yíshì, tángdì hé shěnshen de yìjiàn bù yízhì: tángdì tāmen zhǔzhāng lǚxíng jiéhūn, shěnshen jílì zhǔzhāng bàn jiǔxí, suǒyǐ hūnlǐ yìzhí tuōdào le Chūnjié.",
+          vi: "Vì về nghi thức cưới, em họ và thím bất đồng: em họ chủ trương cưới du lịch, thím hết sức chủ trương tổ chức tiệc, nên đám cưới cứ kéo dài đến Tết.",
+        },
+        {
+          q: "旅行结婚的好处是什么?",
+          qp: "Lǚxíng jiéhūn de hǎochù shì shénme?",
+          qv: "Cưới kiểu du lịch có lợi gì?",
+          a: "旅行结婚有三个好处:第一,经济上节约;第二,增长知识;第三,两个人单独在一起,轻松愉快。",
+          py: "Lǚxíng jiéhūn yǒu sān gè hǎochù: dì-yī, jīngjì shàng jiéyuē; dì-èr, zēngzhǎng zhīshi; dì-sān, liǎng gè rén dāndú zài yìqǐ, qīngsōng yúkuài.",
+          vi: "Cưới du lịch có ba lợi ích: một là tiết kiệm kinh tế; hai là mở mang kiến thức; ba là hai người riêng bên nhau, thoải mái vui vẻ.",
+        },
+        {
+          q: "婶婶希望怎样举行婚礼?",
+          qp: "Shěnshen xīwàng zěnyàng jǔxíng hūnlǐ?",
+          qv: "Thím mong tổ chức đám cưới thế nào?",
+          a: "婶婶希望办酒席,把婚礼办得像样点儿,免得别人笑话。",
+          py: "Shěnshen xīwàng bàn jiǔxí, bǎ hūnlǐ bàn de xiàngyàng diǎnr, miǎnde biérén xiàohua.",
+          vi: "Thím mong tổ chức tiệc cưới, làm đám cưới cho ra dáng một chút để người ta khỏi cười chê.",
+        },
+        {
+          q: "为什么我想送油画?",
+          qp: "Wèishénme wǒ xiǎng sòng yóuhuà?",
+          qv: "Vì sao tôi muốn tặng tranh sơn dầu?",
+          a: "因为堂弟他们俩懂艺术,送一幅油画他们一定会很高兴。",
+          py: "Yīnwèi tángdì tāmen liǎ dǒng yìshù, sòng yì fú yóuhuà tāmen yídìng huì hěn gāoxìng.",
+          vi: "Vì hai đứa họ hiểu nghệ thuật, tặng một bức tranh sơn dầu chắc chắn họ sẽ rất vui.",
+        },
+      ],
+    },
+  ],
+};
+
+export default function Lesson1() {
+  return <LessonViewer lesson={lesson} />;
+}

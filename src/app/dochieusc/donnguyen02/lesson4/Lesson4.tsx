@@ -1,4 +1,4 @@
-import LessonViewer, { Lesson } from "../LessonViewer";
+import LessonViewer, { Lesson } from "../../LessonViewer";
 
 const lesson: Lesson = {
   unit: "第二单元 · Đơn nguyên 2",
@@ -548,7 +548,7 @@ const lesson: Lesson = {
   extras: [
     {
       kind: "fill",
-      label: "练习(四) Điền chỗ trống",
+      label: "练习(四) 填空",
       items: [
         {
           parts: ["小保姆为主人分担了大量家务:", "、", "、", "……"],
@@ -595,7 +595,7 @@ const lesson: Lesson = {
     },
     {
       kind: "define",
-      label: "练习(五) Giải thích từ",
+      label: "练习(五) 用汉语解释词语",
       items: [
         {
           w: "小保姆",

@@ -1,6 +1,6 @@
 import LessonLayout from "../../LessonLayout";
 import { donnguyen03 } from "../../lessons/donnguyen03";
-import Dn03Bai01 from "./Dn03Bai01";
+import Dn03Bai01 from "./Lesson1";
 
 export default function Page() {
   return (

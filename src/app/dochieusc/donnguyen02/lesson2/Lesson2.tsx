@@ -1,4 +1,4 @@
-import LessonViewer, { Lesson } from "../LessonViewer";
+import LessonViewer, { Lesson } from "../../LessonViewer";
 
 const lesson: Lesson = {
   unit: "第二单元 · Đơn nguyên 2",
