@@ -1,5 +1,7 @@
 import React from "react";
 
+import ZhText from "@shared/components/ZhText";
+
 /* =====================================================================
    TỪ VỰNG GTHN 5 (汉语教程 第三册 上) — BÀI 5: 回头再说
    Từ mới: file PDF (bai5_shengci.pdf)
@@ -149,7 +151,11 @@ const MAIN: Entry[] = [
       {
         label: "Kết hợp hay gặp",
         items: [
-          { zh: "他的口头语", py: "tā de kǒutóuyǔ", vi: "câu cửa miệng của anh ấy" },
+          {
+            zh: "他的口头语",
+            py: "tā de kǒutóuyǔ",
+            vi: "câu cửa miệng của anh ấy",
+          },
         ],
       },
     ],
@@ -194,8 +200,16 @@ const MAIN: Entry[] = [
         title: "后来 vs 以后 vs 然后",
         points: [
           { zh: "后来", py: "hòulái", desc: "Về sau (kể lại sự việc đã qua)." },
-          { zh: "以后", py: "yǐhòu", desc: "Sau này (có thể dùng cho tương lai)." },
-          { zh: "然后", py: "ránhòu", desc: "Rồi thì, sau đó (nối các bước liên tiếp)." },
+          {
+            zh: "以后",
+            py: "yǐhòu",
+            desc: "Sau này (có thể dùng cho tương lai).",
+          },
+          {
+            zh: "然后",
+            py: "ránhòu",
+            desc: "Rồi thì, sau đó (nối các bước liên tiếp).",
+          },
         ],
       },
     ],
@@ -238,7 +252,11 @@ const MAIN: Entry[] = [
       {
         label: "Kết hợp hay gặp",
         items: [
-          { zh: "中国民航", py: "Zhōngguó Mínháng", vi: "Hàng không dân dụng Trung Quốc" },
+          {
+            zh: "中国民航",
+            py: "Zhōngguó Mínháng",
+            vi: "Hàng không dân dụng Trung Quốc",
+          },
         ],
       },
     ],
@@ -278,7 +296,9 @@ const MAIN: Entry[] = [
         added: true,
       },
     ],
-    notes: ["邻 thường dùng trong từ ghép: 邻居 (hàng xóm), 邻国 (nước láng giềng)."],
+    notes: [
+      "邻 thường dùng trong từ ghép: 邻居 (hàng xóm), 邻国 (nước láng giềng).",
+    ],
   },
   {
     id: 8,
@@ -292,8 +312,16 @@ const MAIN: Entry[] = [
       {
         label: "Kết hợp hay gặp",
         items: [
-          { zh: "地道的北京话", py: "dìdao de Běijīnghuà", vi: "tiếng Bắc Kinh chính gốc" },
-          { zh: "味道很地道", py: "wèidao hěn dìdao", vi: "hương vị rất chuẩn" },
+          {
+            zh: "地道的北京话",
+            py: "dìdao de Běijīnghuà",
+            vi: "tiếng Bắc Kinh chính gốc",
+          },
+          {
+            zh: "味道很地道",
+            py: "wèidao hěn dìdao",
+            vi: "hương vị rất chuẩn",
+          },
         ],
       },
     ],
@@ -306,7 +334,9 @@ const MAIN: Entry[] = [
         added: true,
       },
     ],
-    notes: ["Đọc dìdao (nhẹ) khi nghĩa là “chính gốc, thuần chất”; đọc dìdào khi nghĩa là “đường hầm”."],
+    notes: [
+      "Đọc dìdao (nhẹ) khi nghĩa là “chính gốc, thuần chất”; đọc dìdào khi nghĩa là “đường hầm”.",
+    ],
   },
   {
     id: 9,
@@ -508,9 +538,7 @@ const MAIN: Entry[] = [
     usage: [
       {
         label: "Kết hợp hay gặp",
-        items: [
-          { zh: "临了儿", py: "línliǎor", vi: "đến cuối cùng" },
-        ],
+        items: [{ zh: "临了儿", py: "línliǎor", vi: "đến cuối cùng" }],
       },
     ],
     examples: [
@@ -522,7 +550,9 @@ const MAIN: Entry[] = [
         added: true,
       },
     ],
-    notes: ["“了” đọc là liǎo, nghĩa là “kết thúc”. 临了儿 = vào lúc sắp kết thúc."],
+    notes: [
+      "“了” đọc là liǎo, nghĩa là “kết thúc”. 临了儿 = vào lúc sắp kết thúc.",
+    ],
   },
   {
     id: 17,
@@ -617,7 +647,11 @@ const MAIN: Entry[] = [
       {
         label: "Kết hợp hay gặp",
         items: [
-          { zh: "平淡的生活", py: "píngdàn de shēnghuó", vi: "cuộc sống bình thường" },
+          {
+            zh: "平淡的生活",
+            py: "píngdàn de shēnghuó",
+            vi: "cuộc sống bình thường",
+          },
         ],
       },
     ],
@@ -643,7 +677,11 @@ const MAIN: Entry[] = [
       {
         label: "Cấu trúc: 至于 + danh từ / mệnh đề",
         items: [
-          { zh: "至于这个问题", py: "zhìyú zhège wèntí", vi: "còn về vấn đề này" },
+          {
+            zh: "至于这个问题",
+            py: "zhìyú zhège wèntí",
+            vi: "còn về vấn đề này",
+          },
         ],
       },
     ],
@@ -695,9 +733,7 @@ const MAIN: Entry[] = [
     usage: [
       {
         label: "Tân ngữ đi kèm",
-        items: [
-          { zh: "推辞邀请", py: "tuīcí yāoqǐng", vi: "từ chối lời mời" },
-        ],
+        items: [{ zh: "推辞邀请", py: "tuīcí yāoqǐng", vi: "từ chối lời mời" }],
       },
     ],
     examples: [
@@ -775,9 +811,7 @@ const MAIN: Entry[] = [
     usage: [
       {
         label: "Kết hợp hay gặp",
-        items: [
-          { zh: "地面上", py: "dìmiàn shàng", vi: "trên mặt đất" },
-        ],
+        items: [{ zh: "地面上", py: "dìmiàn shàng", vi: "trên mặt đất" }],
       },
     ],
     examples: [
@@ -857,7 +891,11 @@ const MAIN: Entry[] = [
       {
         label: "Kết hợp hay gặp",
         items: [
-          { zh: "左顾右盼地走", py: "zuǒgù-yòupàn de zǒu", vi: "vừa đi vừa nhìn ngó" },
+          {
+            zh: "左顾右盼地走",
+            py: "zuǒgù-yòupàn de zǒu",
+            vi: "vừa đi vừa nhìn ngó",
+          },
         ],
       },
     ],
@@ -951,7 +989,9 @@ const MAIN: Entry[] = [
         added: true,
       },
     ],
-    notes: ["理 còn có nghĩa “lý lẽ, đạo lý” (道理) và “quản lý” (管理). Trong bài là “để ý, ngó ngàng”."],
+    notes: [
+      "理 còn có nghĩa “lý lẽ, đạo lý” (道理) và “quản lý” (管理). Trong bài là “để ý, ngó ngàng”.",
+    ],
   },
   {
     id: 33,
@@ -1045,7 +1085,11 @@ const MAIN: Entry[] = [
       {
         label: "Kết hợp hay gặp",
         items: [
-          { zh: "顺路去看看", py: "shùnlù qù kànkan", vi: "tiện đường ghé thăm" },
+          {
+            zh: "顺路去看看",
+            py: "shùnlù qù kànkan",
+            vi: "tiện đường ghé thăm",
+          },
         ],
       },
     ],
@@ -1099,7 +1143,11 @@ const MAIN: Entry[] = [
         label: "Kết hợp hay gặp",
         items: [
           { zh: "招手叫车", py: "zhāo shǒu jiào chē", vi: "vẫy tay gọi xe" },
-          { zh: "向我招手", py: "xiàng wǒ zhāo shǒu", vi: "vẫy tay về phía tôi" },
+          {
+            zh: "向我招手",
+            py: "xiàng wǒ zhāo shǒu",
+            vi: "vẫy tay về phía tôi",
+          },
         ],
       },
     ],
@@ -1125,7 +1173,11 @@ const MAIN: Entry[] = [
       {
         label: "Kết hợp hay gặp",
         items: [
-          { zh: "没准儿他来了", py: "méi zhǔnr tā lái le", vi: "không chừng anh ấy đến rồi" },
+          {
+            zh: "没准儿他来了",
+            py: "méi zhǔnr tā lái le",
+            vi: "không chừng anh ấy đến rồi",
+          },
         ],
       },
     ],
@@ -1177,9 +1229,7 @@ const MAIN: Entry[] = [
     usage: [
       {
         label: "Kết hợp hay gặp",
-        items: [
-          { zh: "愣住了", py: "lèng zhù le", vi: "sững người" },
-        ],
+        items: [{ zh: "愣住了", py: "lèng zhù le", vi: "sững người" }],
       },
     ],
     examples: [
@@ -1329,22 +1379,6 @@ const POS_LABEL: Record<string, string> = {
 };
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-function ZhText({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/([\u3400-\u9fff]+)/g).map((part, i) =>
-        /[\u3400-\u9fff]/.test(part) ? (
-          <span key={i} className="ztai__zh">
-            {part}
-          </span>
-        ) : (
-          <React.Fragment key={i}>{part}</React.Fragment>
-        ),
-      )}
-    </>
-  );
-}
 
 /** Tô xanh các từ/cụm trong `words` (nếu có) bên trong `text`. */
 function Hl({ text, words }: { text: string; words?: string[] }) {

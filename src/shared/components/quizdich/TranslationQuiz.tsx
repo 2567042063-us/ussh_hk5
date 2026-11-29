@@ -11,7 +11,7 @@ const BUTTON_OUTLINE =
 const MUTED_LABEL = "text-[13px] text-slate-500 dark:text-slate-300";
 const PINYIN_TEXT = "text-[15px] text-slate-500 dark:text-slate-300";
 const CHINESE_TEXT = "ztai__zh break-all text-2xl leading-[1.55]";
-const FEEDBACK_BASE = "mt-4 rounded-[10px] px-4 py-3 font-semibold";
+const FEEDBACK_BASE = "mt-2 rounded-sm px-4 py-2 font-semibold";
 const FEEDBACK_CORRECT =
   "bg-[#e1f1ec] text-[#23735f] dark:bg-[#1a3a31] dark:text-[#6fd0b4]";
 const FEEDBACK_INCORRECT =
@@ -193,12 +193,12 @@ function Session({ lesson, shuffled }: { lesson: Lesson; shuffled: boolean }) {
             )}
 
             <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
-              <button className={BUTTON_OUTLINE} onClick={q.next} autoFocus>
-                {q.index + 1 >= q.total ? "Xem kết quả" : "Câu tiếp"}
-              </button>
               {/* Nếu muốn nút "Làm lại" không hiện khi câu đó đã đúng (chỉ cho làm lại khi sai), có thể thêm disabled={q.lastCorrect} hoặc ẩn hẳn . */}
               <button className={BUTTON_OUTLINE} onClick={q.retryCurrent}>
                 Làm lại
+              </button>
+              <button className={BUTTON_OUTLINE} onClick={q.next} autoFocus>
+                {q.index + 1 >= q.total ? "Xem kết quả" : "Câu tiếp"}
               </button>
             </div>
           </>

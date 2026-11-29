@@ -28,7 +28,7 @@ export const dataBai15Yi: Sentence[] = [
     speaker: "Mary",
     zh: "她个子高高的，大概有一米七左右，黄头发，大眼睛，戴着一副眼镜儿。上身穿着一件红色的西服，下边穿着一条黑色的裙子。",
     pinyin:
-      "Tā gèzi gāo gāo de, dàgài yǒu yī mǐ qī zuǒyòu, huáng tóufǎ, dà yǎnjīng, dàizhe yī fù yǎnjìngr. Shàngshēn chuānzhe yī jiàn hóngsè de xīfú, xiàbiān chuānzhe yī tiáo hēisè de qúnzi.",
+      "Tā gèzi gāo gāo de, dàgài yǒu yī mǐ qī zuǒyòu, huáng tóufa, dà yǎnjīng, dàizhe yī fù yǎnjìngr. Shàngshēn chuānzhe yī jiàn hóngsè de xīfú, xiàbiān chuānzhe yī tiáo hēisè de qúnzi.",
     vietnamese:
       "Dáng cô ấy cao cao, khoảng tầm 1m70, tóc vàng, mắt to, đeo một cặp kính. Bên trên mặc một chiếc áo vest đỏ, bên dưới mặc một chiếc váy màu đen.",
     notes: `<div>戴着 / 穿着: động từ + <strong>着</strong> diễn tả trạng thái đang duy trì.</div>`,
