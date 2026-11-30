@@ -951,7 +951,7 @@ export default function NguPhapGTHN() {
                       {p.structure.map((s) => (
                         <li
                           key={s}
-                          className="ztai__py rounded-lg border border-stone-200/80 bg-stone-100/90 p-2.5 text-sm text-stone-800"
+                          className="rounded-lg border border-stone-200/80 bg-stone-100/90 p-2.5 font-mono text-sm text-stone-800"
                         >
                           {s}
                         </li>

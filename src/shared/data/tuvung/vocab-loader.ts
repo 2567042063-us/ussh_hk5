@@ -80,7 +80,7 @@ export const vocabMenu: IMenuGrbt = [
   {
     id: "chengyu",
     title: "Thành ngữ",
-    href: "/hk5/tuvung/",
+    href: "/hk5/tuvung/idioms",
   },
 ];
 
