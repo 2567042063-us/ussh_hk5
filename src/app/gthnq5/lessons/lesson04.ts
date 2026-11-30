@@ -14,11 +14,22 @@ export const lesson04 = {
   },
   menu: [
     { id: "vocab", title: "生词", href: "/gthnq5/lesson04/vocab" },
-    { id: "kewen", title: "课文", href: "/gthnq5/lesson04/kewen" },
+    { id: "kewen1", title: "课文（一）", href: "/gthnq5/lesson04/kewen1" },
+    { id: "kewen2", title: "课文（二）", href: "/gthnq5/lesson04/kewen2" },
     {
-      id: "translation",
-      title: "越中翻译练习",
-      href: "/gthnq5/lesson04/translation-quiz",
+      id: "kewenhuidawenti",
+      title: "回答课文问题",
+      href: "/gthnq5/lesson04/kewen-huidawenti",
+    },
+    {
+      id: "translation1",
+      title: "越中翻译练习（一）",
+      href: "/gthnq5/lesson04/translation-quiz-1",
+    },
+    {
+      id: "translation2",
+      title: "越中翻译练习（二",
+      href: "/gthnq5/lesson04/translation-quiz-2",
     },
     // { id: "phonetic", title: "语音", href: "/gthnq5/lesson04/phonetic" },
     // { id: "phrases", title: "词语", href: "/gthnq5/lesson04/phrases" },

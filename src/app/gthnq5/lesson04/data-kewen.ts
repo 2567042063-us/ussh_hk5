@@ -1,5 +1,4 @@
-export const bai4Paragraphs: Para_gthnq5[] = [
-  // ===== (一) 理想 =====
+export const bai4_1_lixiang: Para_gthnq5[] = [
   {
     s: [
       {
@@ -142,8 +141,9 @@ export const bai4Paragraphs: Para_gthnq5[] = [
       },
     ],
   },
+];
 
-  // ===== (二) 要见彩虹 =====
+export const bai4_2_yaojiancaihong: Para_gthnq5[] = [
   {
     s: [
       {

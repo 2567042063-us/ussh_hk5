@@ -35,7 +35,7 @@ export const lesson02 = {
     },
     {
       id: "baitapt4",
-      title: "bt t4",
+      title: "bt (t4)",
       href: "/gthnq5/lesson02/baitapt4",
     },
     {

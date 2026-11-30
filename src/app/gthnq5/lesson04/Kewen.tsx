@@ -2,16 +2,18 @@
 
 import { useState } from "react";
 
-import { bai4Paragraphs, bai4Questions } from "./data";
-
-const allIds = [
-  ...bai4Paragraphs.flatMap((paragraph, paragraphIndex) =>
-    paragraph.s.map(
-      (_, sentenceIndex) => `p${paragraphIndex}-${sentenceIndex}`,
-    ),
-  ),
-  ...bai4Questions.map((_, index) => `q${index}`),
-];
+type TitleProps = {
+  ordinal: string;
+  titleZh: string;
+  titlePy: string;
+  titleVi: string;
+};
+type KewenProps = {
+  audio: string;
+  paragraphs?: Para_gthnq5[]; // Thêm dấu ? cho an toàn
+  id?: string;
+  title?: TitleProps;
+};
 
 function Reveal({ s }: { s: Sentence_gthnq5 }) {
   return (
@@ -22,40 +24,47 @@ function Reveal({ s }: { s: Sentence_gthnq5 }) {
   );
 }
 
-export default function Lesson2Kewen() {
+export default function Kewen({
+  audio,
+  paragraphs = [],
+  id = "kewen",
+  title,
+}: KewenProps) {
+  const allIds = paragraphs.flatMap((paragraph, paragraphIndex) =>
+    paragraph.s.map(
+      (_, sentenceIndex) => `${id}-p${paragraphIndex}-${sentenceIndex}`,
+    ),
+  );
+
   const [open, setOpen] = useState<Set<string>>(new Set());
 
-  const toggle = (id: string) =>
+  const toggle = (key: string) =>
     setOpen((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
       return next;
     });
 
   const allOpen = open.size === allIds.length;
   const toggleAll = () => setOpen(allOpen ? new Set() : new Set(allIds));
 
-  const sentenceBtn = (id: string) =>
+  const sentenceBtn = (key: string) =>
     `cursor-pointer rounded-sm text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
-      open.has(id) ? "bg-stone-100" : "hover:bg-amber-50"
+      open.has(key) ? "bg-stone-100" : "hover:bg-amber-50"
     }`;
 
   return (
-    <main
-      id="gthnq5bai2kewen"
-      className="px-3 pb-8 pt-3 sm:px-6 sm:pb-10 sm:pt-3"
-    >
+    <div id={id} className="px-3 pb-8 pt-3 sm:px-6 sm:pb-10 sm:pt-3">
+      {/* Audio */}
       <div className="z-9 sticky top-0 mb-3 w-full bg-white/95 py-2 backdrop-blur dark:bg-slate-800/95">
         <audio controls preload="none" className="lesson-audio h-10 w-full">
-          <source
-            src="https://bh9cualrgy9xkq87.public.blob.vercel-storage.com/gthnq5/03_kewen.mp3"
-            type="audio/mpeg"
-          />
+          <source src={audio} type="audio/mpeg" />
           Trình duyệt của bạn không hỗ trợ phát âm thanh.
         </audio>
       </div>
-      {/* Section title */}
+
+      {/* Section title + nút Hiện/Ẩn tất cả */}
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-3 rounded-lg bg-stone-200 px-3 py-1.5">
           <span className="text-stone-600">一</span>
@@ -73,13 +82,24 @@ export default function Lesson2Kewen() {
           {allOpen ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}
         </button>
       </div>
+      {title && (
+        <div>
+          <h2 className="mb-1 text-center font-serif text-2xl text-stone-900">
+            {title.ordinal}
+            <span className="ztai__zh">{title.titleZh}</span>
+          </h2>
+          <p className="mb-2 text-center text-sm text-stone-500">
+            {title.titlePy} — {title.titleVi}
+          </p>
+        </div>
+      )}
 
       {/* Text */}
       <article className="space-y-1">
-        {bai4Paragraphs.map((para, i) => {
+        {paragraphs.map((para, i) => {
           const opened = para.s
-            .map((s, j) => ({ s, id: `p${i}-${j}` }))
-            .filter((x) => open.has(x.id));
+            .map((s, j) => ({ s, key: `${id}-p${i}-${j}` }))
+            .filter((x) => open.has(x.key));
           const isSign = para.kind === "sign";
           const base =
             "font-serif text-xl leading-10 text-stone-900 " +
@@ -89,14 +109,14 @@ export default function Lesson2Kewen() {
               {isSign ? (
                 <div className="text-right font-serif text-xl leading-10 text-stone-900">
                   {para.s.map((s, j) => {
-                    const id = `p${i}-${j}`;
+                    const key = `${id}-p${i}-${j}`;
                     return (
-                      <p key={id}>
+                      <p key={key}>
                         <button
                           type="button"
-                          onClick={() => toggle(id)}
-                          aria-expanded={open.has(id)}
-                          className={`ztai__zh ${sentenceBtn(id)}`}
+                          onClick={() => toggle(key)}
+                          aria-expanded={open.has(key)}
+                          className={`ztai__zh ${sentenceBtn(key)}`}
                         >
                           {s.zh}
                         </button>
@@ -107,14 +127,14 @@ export default function Lesson2Kewen() {
               ) : (
                 <p className={base}>
                   {para.s.map((s, j) => {
-                    const id = `p${i}-${j}`;
+                    const key = `${id}-p${i}-${j}`;
                     return (
                       <button
-                        key={id}
+                        key={key}
                         type="button"
-                        onClick={() => toggle(id)}
-                        aria-expanded={open.has(id)}
-                        className={`ztai__zh block w-full text-left ${sentenceBtn(id)}`}
+                        onClick={() => toggle(key)}
+                        aria-expanded={open.has(key)}
+                        className={`ztai__zh block w-full text-left ${sentenceBtn(key)}`}
                       >
                         {s.zh}
                       </button>
@@ -124,8 +144,8 @@ export default function Lesson2Kewen() {
               )}
               {opened.length > 0 && (
                 <div className="space-y-3 pl-2">
-                  {opened.map(({ s, id }) => (
-                    <Reveal key={id} s={s} />
+                  {opened.map(({ s, key }) => (
+                    <Reveal key={key} s={s} />
                   ))}
                 </div>
               )}
@@ -133,43 +153,6 @@ export default function Lesson2Kewen() {
           );
         })}
       </article>
-
-      {/* Questions */}
-      <section className="mt-10 border-t border-stone-300 pt-6">
-        <h2 className="mb-4 text-stone-800">
-          <span className="ztai__zh font-semibold">回答课文问题</span>{" "}
-          <span className="text-sm">
-            Answer the questions according to the text
-          </span>
-        </h2>
-        <ol className="space-y-4">
-          {bai4Questions.map((q, i) => {
-            const id = `q${i}`;
-            return (
-              <li key={id} className="space-y-2 pl-4">
-                <div className="flex gap-2">
-                  <span className="ztai__zh font-serif text-lg text-stone-900">
-                    （{i + 1}）
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => toggle(id)}
-                    aria-expanded={open.has(id)}
-                    className={`ztai__zh font-serif text-lg leading-8 text-stone-900 ${sentenceBtn(id)}`}
-                  >
-                    {q.zh}
-                  </button>
-                </div>
-                {open.has(id) && (
-                  <div className="pl-12">
-                    <Reveal s={q} />
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-    </main>
+    </div>
   );
 }
