@@ -20,8 +20,8 @@ export const lesson05 = {
       title: "越中翻译练习",
       href: "/gthnq5/lesson05/translation-quiz",
     },
-    // { id: "phonetic", title: "语音", href: "/gthnq5/lesson05/phonetic" },
-    // { id: "phrases", title: "词语", href: "/gthnq5/lesson05/phrases" },
+    { id: "phonetic", title: "语音", href: "/gthnq5/lesson05/phonetic" },
+    { id: "phrases", title: "词语", href: "/gthnq5/lesson05/phrases" },
     // { id: "exercises", title: "练习", href: "/gthnq5/lesson05/exercises" },
     // {
     //   id: "supplementary",
