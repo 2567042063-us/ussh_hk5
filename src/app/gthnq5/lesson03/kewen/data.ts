@@ -30,12 +30,12 @@ export const paragraphs: Para[] = [
       {
         zh: "人们脱下冬衣，换上春装。",
         py: "Rénmen tuō xià dōngyī, huàn shàng chūnzhuāng.",
-        vi: "Mọi người cởi áo mùa đông, thay đồ mùa xuân.",
+        vi: "Mọi người cởi bỏ quần áo mùa đông, thay đồ mùa xuân.",
       },
       {
         zh: "姑娘和小伙子们打扮得漂漂亮亮的，他们在湖上划船，在花儿前照相，公园里充满了年轻人的歌声和笑声。",
         py: "Gūniang hé xiǎohuǒzimen dǎban de piàopiaoliàngliàng de, tāmen zài hú shang huá chuán, zài huār qián zhàoxiàng, gōngyuán li chōngmǎn le niánqīngrén de gēshēng hé xiàoshēng.",
-        vi: "Các cô gái và chàng trai ăn mặc thật xinh đẹp, họ chèo thuyền trên hồ, chụp ảnh trước hoa, công viên tràn ngập tiếng ca và tiếng cười của giới trẻ.",
+        vi: "Các cô gái và chàng trai ăn mặc thật xinh đẹp, họ chèo thuyền trên hồ, chụp ảnh trước hoa, công viên tràn ngập tiếng ca và tiếng cười của người trẻ.",
       },
       {
         zh: "颐和园、北海、香山、长城和十三陵……到处都可以看到来自世界各地的游人。",
@@ -69,7 +69,7 @@ export const paragraphs: Para[] = [
       {
         zh: "他们一边走一边聊，显得轻松而愉快。",
         py: "Tāmen yìbiān zǒu yìbiān liáo, xiǎnde qīngsōng ér yúkuài.",
-        vi: "Họ vừa đi vừa trò chuyện, trông thật thoải mái và vui vẻ.",
+        vi: "Họ vừa đi vừa trò chuyện, trông thật thư thái và vui vẻ.",
       },
     ],
   },
@@ -88,7 +88,7 @@ export const paragraphs: Para[] = [
       {
         zh: "一家几口人或三五个朋友，高高兴兴地围坐在火锅儿旁边，边吃，边喝，边聊，这情景让人羡慕和向往。",
         py: "Yì jiā jǐ kǒu rén huò sān-wǔ ge péngyou, gāogaoxìngxìng de wéi zuò zài huǒguōr pángbiān, biān chī, biān hē, biān liáo, zhè qíngjǐng ràng rén xiànmù hé xiàngwǎng.",
-        vi: "Một nhà vài người hoặc ba năm người bạn, vui vẻ ngồi quây quanh nồi lẩu, vừa ăn, vừa uống, vừa trò chuyện, cảnh tượng ấy khiến người ta ngưỡng mộ và hướng tới.",
+        vi: "Một nhà vài người hoặc ba năm người bạn, vui vẻ ngồi quây quanh nồi lẩu, vừa ăn, vừa uống, vừa trò chuyện, cảnh tượng ấy khiến người ta ngưỡng mộ và mong ước.",
       },
     ],
   },
@@ -112,7 +112,7 @@ export const paragraphs: Para[] = [
       {
         zh: "孩子们一点儿也不怕冷，在雪地上跑啊跳啊，堆雪人儿，打雪仗，小脸和小手冻得红红的，玩儿得可高兴了。",
         py: "Háizimen yìdiǎnr yě bú pà lěng, zài xuědì shang pǎo a tiào a, duī xuěrénr, dǎ xuězhàng, xiǎo liǎn hé xiǎo shǒu dòng de hónghóng de, wánr de kě gāoxìng le.",
-        vi: "Bọn trẻ chẳng sợ lạnh chút nào, chạy nhảy trên nền tuyết, đắp người tuyết, ném tuyết, khuôn mặt nhỏ và đôi tay nhỏ lạnh đến đỏ ửng, chơi thật là vui.",
+        vi: "Bọn trẻ chẳng sợ lạnh chút nào, chạy nhảy trên nền tuyết, đắp người tuyết, ném tuyết, khuôn mặt nhỏ xíu và đôi tay nhỏ xíu lạnh đến đỏ ửng, chơi thật là vui.",
       },
       {
         zh: "北京人喜欢雪。",

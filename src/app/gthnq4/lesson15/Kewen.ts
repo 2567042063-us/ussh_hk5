@@ -58,7 +58,7 @@ export const dialogue1: Dialogue = {
       [
         "上身穿着一件红色的西服，下边穿着一条黑色的裙子。",
         "Shàngshēn chuānzhe yí jiàn hóngsè de xīfú, xiàbian chuānzhe yì tiáo hēisè de qúnzi.",
-        "Thân trên mặc một bộ vest màu đỏ, phía dưới mặc một chiếc váy màu đen.",
+        "Trên mặc một chiếc áo vest màu đỏ, dưới mặc một chiếc váy màu đen.",
       ],
     ]),
     turn(STAFF, [

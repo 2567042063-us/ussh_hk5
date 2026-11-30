@@ -16,6 +16,11 @@ export const lesson03 = {
     { id: "vocab", title: "生词", href: "/gthnq5/lesson03/vocab" },
     { id: "kewen", title: "课文", href: "/gthnq5/lesson03/kewen" },
     {
+      id: "kewenhighlight",
+      title: "课文 - highlight",
+      href: "/gthnq5/lesson03/kewen-highlight",
+    },
+    {
       id: "translation",
       title: "越中翻译练习",
       href: "/gthnq5/lesson03/translation-quiz",
@@ -32,6 +37,11 @@ export const lesson03 = {
       id: "supplementary",
       title: "补充课文",
       href: "/gthnq5/lesson03/supplementary",
+    },
+    {
+      id: "phanbiettu",
+      title: "Phân biệt từ (t5)",
+      href: "/gthnq5/lesson03/phanbiettu",
     },
   ],
 } satisfies LessonConfig;

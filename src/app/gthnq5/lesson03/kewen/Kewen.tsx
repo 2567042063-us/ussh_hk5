@@ -22,7 +22,7 @@ function Reveal({ s }: { s: Sentence }) {
   );
 }
 
-export default function Lesson2Kewen() {
+export default function Lesson3Kewen() {
   const [open, setOpen] = useState<Set<string>>(new Set());
 
   const toggle = (id: string) =>

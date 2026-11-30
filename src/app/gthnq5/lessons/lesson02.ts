@@ -38,5 +38,10 @@ export const lesson02 = {
       title: "bt t4",
       href: "/gthnq5/lesson02/baitapt4",
     },
+    {
+      id: "phanbiettu",
+      title: "Phân biệt từ (t5)",
+      href: "/gthnq5/lesson02/phanbiettu",
+    },
   ],
 } satisfies LessonConfig;

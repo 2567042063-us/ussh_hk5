@@ -20,7 +20,7 @@ const P = [
     [
       "这时,一阵风刮来,抬头一看,刚才还蓝蓝的天上,不知什么时候起{2|了}乌云,很快就开始掉雨点了。",
       "Zhè shí, yí zhèn fēng guā lái, táitóu yí kàn, gāngcái hái lánlán de tiānshàng, bù zhī shénme shíhou qǐ le wūyún, hěn kuài jiù kāishǐ diào yǔdiǎnr le.",
-      "Lúc này, một cơn gió thổi tới, ngẩng đầu nhìn, trên bầu trời vừa còn xanh biếc, không biết từ lúc nào đã nổi mây đen, rất nhanh bắt đầu rơi mưa.",
+      "Lúc này, một cơn gió thổi tới, ngẩng đầu nhìn, trên bầu trời vừa còn xanh trong, không biết từ lúc nào đã kéo mây đen, rất nhanh bắt đầu rơi mưa.",
     ],
     [
       "我和爱人一下子着急了,从这儿往前,离车站还远,往回走,也要将近一个小时,我们又没带雨伞。",
@@ -110,7 +110,7 @@ const C = [
 ];
 
 const supplementaryTranslation = {
-  id: "gthnq5-lesson02-supplementary-discussion",
+  id: "gthnq5-lesson03-supplementary-discussion",
   items: C.map(([speaker, zh, pinyin, vietnamese]) => ({
     speaker,
     zh,
@@ -120,7 +120,7 @@ const supplementaryTranslation = {
 };
 
 const supplementaryTextTranslation = {
-  id: "gthnq5-lesson02-supplementary-text",
+  id: "gthnq5-lesson03-supplementary-text",
   title: "补充课文 · 一把雨伞",
   items: P.flat().map(([zh, pinyin, vietnamese]) => ({
     zh: zh.replace(/\{\d+\|([^}]+)\}/g, "$1"),
@@ -314,6 +314,58 @@ export default function BaiKhoaPhuShangLiang() {
           )}
           <footer className="mt-4 border-t border-gray-100 pt-3 text-sm text-gray-600">
             <div className="mb-1 font-semibold">Ghi chú đáp án khác</div>
+            <ul className="mb-3 flex list-disc flex-col gap-3 space-y-1 pl-5">
+              <li>
+                <p className="ztai__zh text-lg">
+                  雨中的经历使我常<span className="text-rose-700">想起</span>
+                  这两个不知姓名的年轻人
+                </p>
+                <p>❌ 想起 ko thay bằng 想起来 được</p>
+                <p className="ml-4">
+                  ↳{" "}
+                  <span className="mr-2 rounded-sm bg-yellow-100 px-1">
+                    想起 + O{" "}
+                  </span>
+                  <span>Bắt buộc phải có tân ngữ ngay sau.</span>
+                </p>
+                <p className="ml-4">
+                  ↳ 想起来 Có thể không có tân ngữ (thường phía sau ko thêm O)
+                </p>
+                <p className="ml-6 mt-3">
+                  <span className="mr-3 text-stone-400">⋆⭒˚.⋆</span>
+                  想起 : nhớ đến
+                  {/* → Cấu trúc
+                  <code className="mx-2 bg-yellow-100 px-2">
+                    想起 + Tân ngữ
+                  </code> */}
+                  <span className="ml-14 block">
+                    我<span className="text-amber-700">想起</span>
+                    <span className="text-green-700">他</span>了！ Tôi nhớ đến
+                    anh ấy.
+                  </span>
+                  <span className="ml-14 block">
+                    ❌ 我<span className="text-amber-700">想起</span>了。 →
+                    saisaisai vì thiếu tân ngữ
+                  </span>
+                </p>
+                <p className="ml-6">
+                  <span className="mr-3 text-stone-400">⋆⭒˚.⋆</span>
+                  想起来 : đã nhớ ra 〔 Nhớ ra sau khi quên 〕 .
+                  <span className="ml-14 block">
+                    我<span className="text-amber-700">想起来</span>了！ Tôi nhớ
+                    ra rồi!
+                  </span>
+                  <span className="ml-14 block">
+                    我把他的名字<span className="text-amber-700">想起来</span>
+                    了。 Tôi nhớ ra tên anh ấy rồi.
+                  </span>
+                </p>
+                <p className="ml-6">
+                  <span className="mr-3 text-stone-400">⋆⭒˚.⋆</span>
+                  想出来 : nghĩ ra, nảy ra ý tưởng, tìm ra cách giải quyết.
+                </p>
+              </li>
+            </ul>
             {NOTES.length === 0 ? (
               <div className="text-gray-400">
                 Sẽ bổ sung sau khi có đoạn văn 综合填空.

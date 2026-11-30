@@ -10,6 +10,11 @@ const lessonSections = [
   { id: "exercises", title: "Bài tập", path: "exercises" },
   { id: "supplementary", title: "补充课文", path: "supplementary" },
   { id: "baitapt4", title: "bt t4", path: "baitapt4" },
+  {
+    id: "phanbiettu",
+    title: "phân biệt từ",
+    path: "phanbiettu",
+  },
 ];
 
 export function createLessonMenu(basePath: string): LessonMenuItem[] {

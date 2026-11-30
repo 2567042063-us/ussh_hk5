@@ -327,7 +327,10 @@ const MAIN: Entry[] = [
         added: true,
       },
     ],
-    notes: ["Trái nghĩa: 穿 chuān (mặc, mang)."],
+    notes: [
+      "Trái nghĩa: 穿 chuān (mặc, mang).",
+      "脱下来 (tuō xià lái) ↔ 穿上 (chuān shàng) hoặc 穿上去 (chuān shàng qù)",
+    ],
   },
   {
     id: 5,
@@ -675,7 +678,7 @@ const MAIN: Entry[] = [
         zh: "舟",
         py: "zhōu",
         hanViet: "CHÂU",
-        vi: "thuyền (văn viết, từ cổ)",
+        vi: "thuyền độc mộc (văn viết, từ cổ)",
         usage: [
           {
             label: "Kết hợp hay gặp",
@@ -732,7 +735,7 @@ const MAIN: Entry[] = [
       },
     ],
     notes: [
-      "Tân ngữ của 充满 thường là tình cảm, bầu không khí hoặc người / vật xuất hiện dày đặc. Câu nói địa điểm thường là: Địa điểm + 充满 + (了) + N.",
+      "Tân ngữ của 充满 thường là Danh từ Trưù tượng (tình cảm, bầu không khí hoặc người / vật xuất hiện dày đặc). Câu nói địa điểm thường là: Địa điểm + 充满 + (了) + N.",
     ],
   },
   {
@@ -846,6 +849,36 @@ const MAIN: Entry[] = [
         hl: ["显得很大"],
         added: true,
       },
+      {
+        zh: "在新认识的朋友面前，她显得很安静。",
+        py: "Zài xīn rènshi de péngyou miànqián, tā xiǎnde hěn ānjìng.",
+        vi: "Trước những người bạn mới quen, cô ấy tỏ ra rất trầm lặng.",
+        hl: ["面前", "显得"],
+      },
+      {
+        zh: "你也去吧，人多点儿显得热闹。",
+        py: "Nǐ yě qù ba, rén duō diǎnr xiǎnde rènao.",
+        vi: "Bạn cũng đi đi, đông người một chút sẽ trông náo nhiệt hơn.",
+        hl: ["显得"],
+      },
+      {
+        zh: "他今天显得很有精神。",
+        py: "Tā jīntiān xiǎnde hěn yǒu jīngshen.",
+        vi: "Hôm nay anh ấy trông rất có tinh thần, rất khỏe khoắn.",
+        hl: ["显得", "有精神"],
+      },
+      {
+        zh: "今天教室没有开灯，所以显得很暗。",
+        py: "Jīntiān jiàoshì méiyǒu kāi dēng, suǒyǐ xiǎnde hěn àn.",
+        vi: "Hôm nay lớp học không bật đèn, vì vậy trông rất tối.",
+        hl: ["显得"],
+      },
+      {
+        zh: "要考试了，大家显得很紧张。",
+        py: "Yào kǎoshì le, dàjiā xiǎnde hěn jǐnzhāng.",
+        vi: "Sắp thi rồi, mọi người trông đều rất căng thẳng.",
+        hl: ["显得", "紧张"],
+      },
     ],
     notes: [
       "显得 phải có thành phần sau (thường là tính từ). Không nói riêng 他显得 mà không có vị ngữ.",
@@ -871,6 +904,36 @@ const MAIN: Entry[] = [
       },
     ],
     examples: [
+      {
+        zh: "洗了个澡，感觉特别轻松。",
+        py: "Xǐ le ge zǎo, gǎnjué tèbié qīngsōng.",
+        vi: "Tắm xong, cảm thấy đặc biệt thoải mái, nhẹ nhõm.",
+        hl: ["轻松"],
+      },
+      {
+        zh: "终于考完试了，我可以轻轻松松地去旅行了。",
+        py: "Zhōngyú kǎo wán shì le, wǒ kěyǐ qīngqīngsōngsōng de qù lǚxíng le.",
+        vi: "Cuối cùng cũng thi xong rồi, mình có thể thoải mái đi du lịch rồi.",
+        hl: ["轻轻松松"],
+      },
+      {
+        zh: "这段时间工作太辛苦了，应该找机会出去轻松轻松。",
+        py: "Zhè duàn shíjiān gōngzuò tài xīnkǔ le, yīnggāi zhǎo jīhuì chūqù qīngsōng qīngsōng.",
+        vi: "Khoảng thời gian này làm việc quá vất vả, nên tìm cơ hội ra ngoài thư giãn một chút.",
+        hl: ["辛苦", "轻松轻松"],
+      },
+      {
+        zh: "考试完以后，同学们显得很轻松。",
+        py: "Kǎoshì wán yǐhòu, tóngxuémen xiǎnde hěn qīngsōng.",
+        vi: "Sau khi thi xong, các bạn học trông đều rất thoải mái.",
+        hl: ["显得", "轻松"],
+      },
+      {
+        zh: "谁都希望愉快而轻松地生活。",
+        py: "Shéi dōu xīwàng yúkuài ér qīngsōng de shēnghuó.",
+        vi: "Ai cũng mong muốn sống một cuộc sống vui vẻ và thoải mái.",
+        hl: ["愉快", "轻松"],
+      },
       {
         zh: "考完试，我觉得很轻松。",
         py: "Kǎo wán shì, wǒ juéde hěn qīngsōng.",
@@ -1050,6 +1113,30 @@ const MAIN: Entry[] = [
       },
     ],
     examples: [
+      {
+        zh: "他向往着北京。",
+        py: "Tā xiàngwǎng zhe Běijīng.",
+        vi: "Anh ấy luôn mong mỏi được đến Bắc Kinh.",
+        hl: ["向往"],
+      },
+      {
+        zh: "我们向往美好的未来。",
+        py: "Wǒmen xiàngwǎng měihǎo de wèilái.",
+        vi: "Chúng ta mong mỏi một tương lai tươi đẹp.",
+        hl: ["向往"],
+      },
+      {
+        zh: "他向往成为一个球星。",
+        py: "Tā xiàngwǎng chéngwéi yí ge qiúxīng.",
+        vi: "Anh ấy mong muốn trở thành một ngôi sao bóng đá.",
+        hl: ["向往", "成为"],
+      },
+      {
+        zh: "那是个很多人都向往的地方。",
+        py: "Nà shì ge hěn duō rén dōu xiàngwǎng de dìfang.",
+        vi: "Đó là một nơi mà rất nhiều người đều mong muốn được đến.",
+        hl: ["向往"],
+      },
       {
         zh: "我从小就向往北京的冬天。",
         py: "Wǒ cóngxiǎo jiù xiàngwǎng Běijīng de dōngtiān.",
@@ -1466,6 +1553,16 @@ const MAIN: Entry[] = [
           },
           { zh: "要数……", py: "yào shǔ…", vi: "nếu kể thì phải kể đến…" },
           { zh: "数一数二", py: "shǔ yī shǔ èr", vi: "hạng nhất nhì" },
+          {
+            zh: "数得上 ",
+            py: "shǔ de shàng",
+            vi: "được tính vào, thuộc hàng, nằm trong số... (có đủ tiêu chuẩn)",
+          },
+          {
+            zh: "数不上 ",
+            py: "shǔ bu shàng",
+            vi: "không được tính vào, không thuộc hàng, không nằm trong số...(không đủ tiêu chuẩn)",
+          },
         ],
       },
     ],
@@ -1483,6 +1580,13 @@ const MAIN: Entry[] = [
         py: "Běijīng de qiūtiān zuì měi, yào shǔ Xiāngshān de hóngyè le.",
         vi: "Mùa thu Bắc Kinh đẹp nhất, phải kể đến lá đỏ ở Hương Sơn.",
         hl: ["要数"],
+        added: true,
+      },
+      {
+        zh: "这点钱对他来说根本数不上什么。",
+        py: "Zhè diǎn qián duì tā lái shuō gēnběn shǔ bu shàng shénme.",
+        vi: "Chút tiền này đối với anh ấy căn bản chẳng đáng kể / không là gì cả.",
+        hl: ["数不上"],
         added: true,
       },
     ],
@@ -1547,6 +1651,11 @@ const MAIN: Entry[] = [
             desc: "Đại lộ, đường rộng, trang trọng; hay làm tên đường.",
             eg: [
               { zh: "长安大道", py: "Cháng’ān Dàdào", vi: "đại lộ Trường An" },
+              {
+                zh: "东西大道",
+                py: "Dōng xī Dàdào",
+                vi: "Đại lộ Đông Tây _ tuyến đường Võ Văn Kiệt – Mai Chí Thọ",
+              },
             ],
           },
           {
@@ -2109,6 +2218,24 @@ const MAIN: Entry[] = [
         vi: "Trước đây nơi này là nông thôn, nay đã thành thành phố lớn.",
         hl: ["过去", "如今"],
         added: true,
+      },
+      {
+        zh: "以前一起玩的小朋友，如今大部分/多半都没有联系了。",
+        py: "Yǐqián yìqǐ wán de xiǎopéngyou, rújīn dàbùfen/duōbàn dōu méiyǒu liánxì le.",
+        vi: "Những đứa trẻ từng chơi cùng nhau trước đây, giờ đây phần lớn đều không còn liên lạc nữa.",
+        hl: ["如今", "大部分", "多半", "联系"],
+      },
+      {
+        zh: "20年前那个爱哭的小女孩，如今已经变成两个孩子的妈妈了。",
+        py: "Èrshí nián qián nàge ài kū de xiǎo nǚhái, rújīn yǐjīng biànchéng liǎng gè háizi de māma le.",
+        vi: "Cô bé hay khóc 20 năm trước, giờ đây đã trở thành mẹ của hai đứa trẻ rồi.",
+        hl: ["如今", "变成"],
+      },
+      {
+        zh: "以前这里那些老房子，如今都看不见了。",
+        py: "Yǐqián zhèlǐ nàxiē lǎo fángzi, rújīn dōu kàn bú jiàn le.",
+        vi: "Những ngôi nhà cũ ở đây trước kia, giờ đây đều không còn nhìn thấy nữa.",
+        hl: ["如今", "看不见"],
       },
     ],
     compare: [
@@ -2775,17 +2902,17 @@ function Hl({ text, words }: { text: string; words?: string[] }) {
     "gi",
   );
   return (
-    <>
+    <span className="ztai__zh">
       {text.split(re).map((part, i) =>
         i % 2 === 1 ? (
-          <span key={i} className="font-semibold text-sky-700">
+          <span key={i} className="text-sky-700">
             {part}
           </span>
         ) : (
           <React.Fragment key={i}>{part}</React.Fragment>
         ),
       )}
-    </>
+    </span>
   );
 }
 
@@ -2812,7 +2939,7 @@ function SentenceBlock({ s }: { s: Sentence }) {
       <div className="text-sm text-slate-500">
         <Hl text={s.py} words={s.hlPy} />
       </div>
-      <div className="text-base text-slate-800">
+      <div className="ztai__vi text-base text-slate-800">
         <Hl text={s.vi} words={s.hlVi} />
         {s.added && (
           <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 align-middle text-[10px] uppercase tracking-wide text-slate-400">
@@ -2846,7 +2973,7 @@ function Usage({ groups }: { groups?: UsageGroup[] }) {
           <ul className="grid gap-x-6 gap-y-0.5 sm:grid-cols-2">
             {g.items.map((it, ii) => (
               <li key={ii} className="leading-snug">
-                <span className="font-semibold">{it.zh}</span>{" "}
+                <span className="ztai__zh text-xl">{it.zh}</span>{" "}
                 {it.py && (
                   <span className="text-sm text-slate-500">{it.py}</span>
                 )}{" "}
@@ -2926,7 +3053,7 @@ function EntryBody({ e }: { e: Entry }) {
         </td>
         <td rowSpan={2} className={cell}>
           <div id={`vocab-${e.id}`} className="scroll-mt-42 lg:scroll-mt-36">
-            <ruby className="ztai__zh text-4xl leading-tight">
+            <ruby className="ztai__zh text-2xl leading-tight">
               {e.zh}
               <rt className="text-sm font-normal text-slate-600">
                 <ZhText text={e.py} />
@@ -2962,10 +3089,10 @@ function EntryBody({ e }: { e: Entry }) {
             <PosTag pos={r.pos} />
           </td>
           <td className={cell}>
-            <div className="text-xl font-semibold">
-              {r.zh}{" "}
+            <div className="text-xl">
+              <span className="ztai__zh">{r.zh} </span>
               {r.hanViet && (
-                <span className="text-lg uppercase">{r.hanViet}</span>
+                <span className="text-sm uppercase">[{r.hanViet}]</span>
               )}
             </div>
             {r.py && <div className="text-sm text-slate-500">{r.py}</div>}

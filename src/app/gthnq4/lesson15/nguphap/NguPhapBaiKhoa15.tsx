@@ -88,7 +88,7 @@ const lessons: Lesson[] = [
         pinyin:
           "Shàngshēn chuānzhe yí jiàn hóngsè de xīfú, xiàbian chuānzhe yì tiáo hēisè de qúnzi.",
         vietnamese:
-          "Phần trên mặc một chiếc áo vest màu đỏ, phần dưới mặc một chiếc váy màu đen.",
+          "Bên trên mặc một chiếc áo vest đỏ, bên dưới mặc một chiếc váy màu đen.",
         marks: ["穿着", "穿着"],
       },
       {
@@ -321,7 +321,7 @@ const grammar: GrammarPoint[] = [
         pinyin:
           "Shàngshēn chuānzhe yí jiàn hóngsè de xīfú, xiàbian chuānzhe yì tiáo hēisè de qúnzi.",
         vietnamese:
-          "Phần trên mặc một chiếc áo vest màu đỏ, phần dưới mặc một chiếc váy màu đen.",
+          "Bên trên mặc một chiếc áo vest đỏ, bên dưới mặc một chiếc váy màu đen.",
         marks: ["穿着", "穿着"],
       },
       {
