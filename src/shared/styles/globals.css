@@ -204,8 +204,8 @@ button:focus {
 
 .ztai__table caption {
   color: #99a1af;
-  margin-bottom: 12px;
-  font-size: 1.25em;
+  /* margin-bottom: 12px; */
+  /* font-size: 1.25em; */
 }
 .ztai__table th,
 .ztai__table td {
@@ -217,13 +217,13 @@ button:focus {
 
 .ztai__table th {
   background: #f1f5f9;
-  color: #6b7280;
-  letter-spacing: 1.1px;
-  font-size: 0.75em;
+  /* color: #6b7280; */
+  /* letter-spacing: 1.1px; */
+  /* font-size: 0.75em; */
 }
 
 .dark .ztai__table th {
-  background: inherit;
+  /* background: inherit; */
   color: #94a3b8;
 }
 

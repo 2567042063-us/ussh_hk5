@@ -235,4 +235,12 @@ export const idiomsList = [
     meaning: "LỤC LỤC ĐẠI THUẬN (Lời chúc mọi việc thuận lợi, suôn sẻ).",
     example: "",
   },
+  {
+    id: "kao_pengyou",
+    title: "在家靠父母,出门靠朋友",
+    pinyin: "zài jiā kào fùmǔ, chū mén kào péngyou",
+    meaning:
+      "在家靠父母,出门靠朋友 <br />Ở nhà nhờ cha mẹ, ra ngoài nhờ bạn bè.",
+    example: "",
+  },
 ];

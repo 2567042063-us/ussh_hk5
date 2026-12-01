@@ -1,8 +1,8 @@
 import TranslationQuiz from "@shared/components/quizdich/TranslationQuiz";
-import { dataBai16Yi } from "@shared/data/dich/bai16";
 
 import LessonLayout from "../../LessonLayout";
 import { lesson16 } from "../../lessons/lesson16";
+import { dataBai16Yi } from "../data";
 
 const translationLesson: Lesson = {
   id: "gthnq4-lesson16-1",

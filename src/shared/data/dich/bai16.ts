@@ -101,7 +101,7 @@ export const dataBai16Er: Sentence[] = [
     zh: "我们的汉语越来越好,觉得越学越有意思了。",
     pinyin: "Wǒmen de Hànyǔ yuèláiyuè hǎo, juéde yuè xué yuè yǒu yìsi le.",
     vietnamese:
-      "Tiếng Hán của chúng ta ngày càng tốt, em thấy càng học càng thú vị.",
+      "Tiếng Trung của tụi em ngày càng tốt, em thấy càng học càng thú vị.",
   },
   {
     speaker: "Mary",

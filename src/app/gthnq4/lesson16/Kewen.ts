@@ -95,7 +95,7 @@ export const dialogue1: Dialogue = {
       [
         "我虽然也舍不得离开我们家的小院儿，但还是希望快点儿搬进现代化的楼房里去住。",
         "Wǒ suīrán yě shěbude líkāi wǒmen jiā de xiǎo yuànr, dàn háishi xīwàng kuàidiǎnr bānjìn xiàndàihuà de lóufáng li qù zhù.",
-        "Tuy mình cũng không nỡ rời xa cái sân nhỏ của nhà mình, nhưng vẫn mong sớm chuyển vào chung cư hiện đại.",
+        "Tuy mình cũng không nỡ rời xa cái sân nhỏ của nhà mình, nhưng vẫn mong sớm chuyển vào chung cư hiện đại sống.",
       ],
     ]),
   ],
