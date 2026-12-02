@@ -45,10 +45,10 @@ export const idiomsList = [
   },
   {
     id: "tie-thep",
-    title: "贴 (Thếp)",
+    title: "贴",
     pinyin: "Tiē",
     meaning:
-      "(v) Dán, thếp. <br />朱红贴金 /zhū hóng tiē jīn/ Sơn son thếp vàng.",
+      "(v) ［ THIẾP ］ Dán; thếp. <br />朱红贴金 /zhū hóng tiē jīn/ Sơn son thếp vàng.",
     image: "/images/idioms/tie.webp",
     example: "",
   },
@@ -73,8 +73,9 @@ export const idiomsList = [
     pinyin: "Gè zhǒng gè yàng",
     meaning:
       "Đủ mọi loại, nhiều kiểu khác nhau (tập trung vào chủng loại nói chung, sắc thái trung tính).",
+    image: "/images/idioms/ge-zhong-ge-yang.webp",
     example:
-      "超市里有**各种各样**的水果。\nChāoshì lǐ yǒu **gèzhǒng-gèyàng** de shuǐguǒ.\nTrong siêu thị có đủ mọi loại trái cây.",
+      "DIY商店里有**各种各样**的工具。\nDIY shāngdiàn lǐ yǒu **gèzhǒng gèyàng** de gōngjù.\nTrong cửa hàng DIY có đủ các loại dụng cụ/đồ nghề.",
   },
   {
     id: "nam-mau-sac",
@@ -190,13 +191,6 @@ export const idiomsList = [
     pinyin: "Èr liú zi",
     meaning:
       "Kẻ lông bông lêu lổng, vô công rỗi nghề; dân anh chị / du côn (cách nói suồng sã, mang ý chê bai).",
-    example: "",
-  },
-  {
-    id: "o-nha-nho-cha-me",
-    title: "在家靠父母，出门靠朋友",
-    pinyin: "Zài jiā kào fù mǔ, chū mén kào péng yǒu",
-    meaning: "Ở nhà nhờ cha mẹ, ra ngoài nhờ bạn bè.",
     example: "",
   },
   {

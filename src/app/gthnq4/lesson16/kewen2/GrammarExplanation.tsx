@@ -52,8 +52,8 @@ export default function GrammarExplanation() {
               <table className="ztai__table">
                 <thead>
                   <tr>
-                    <th className="ztai__zh font-nomal text-2xl">体会</th>
-                    <th className="ztai__zh font-nomal text-2xl">经历</th>
+                    <th className="ztai__zh text-2xl font-normal">体会</th>
+                    <th className="ztai__zh text-2xl font-normal">经历</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -100,8 +100,8 @@ export default function GrammarExplanation() {
             <table className="ztai__table">
               <thead>
                 <tr>
-                  <th className="ztai__zh font-nomal text-2xl">意见</th>
-                  <th className="ztai__zh font-nomal text-2xl">建议</th>
+                  <th className="ztai__zh text-2xl font-normal">意见</th>
+                  <th className="ztai__zh text-2xl font-normal">建议</th>
                 </tr>
               </thead>
               <tbody>
@@ -112,6 +112,80 @@ export default function GrammarExplanation() {
                 <tr>
                   <td>ý kiến</td>
                   <td>đề xuất </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section className="mt-5">
+            <h2 className="flex items-center text-xl font-semibold">
+              <span className="mr-2 text-gray-500">3.</span>
+              <span className="ztai__zh text-2xl text-stone-600">一般</span>
+            </h2>
+            <p className="ztai__zh my-2 text-xl">
+              <span className="text-rose-700">一般家庭</span>是不过圣诞节的。
+              <br />
+            </p>
+            <p>
+              <span> Gia đình bình thường</span>
+            </p>
+            <table className="ztai__table">
+              <tbody>
+                <tr>
+                  <th className="ztai__zh middle text-2xl font-normal">
+                    一般家庭
+                    <span className="ztai__py block text-sm text-gray-500">
+                      yībān jiātíng
+                    </span>
+                  </th>
+                  <td className="align-middle">
+                    《 hợp ngữ cảnh nhất 》
+                    <br /> Gia đình bình thường (ko phải là theo Đạo Thiên Chúa
+                    hay...)
+                  </td>
+                </tr>
+                <tr>
+                  <td colSpan={2} className="align-middle">
+                    có thể thay thế bằng từ khác, nhưng sắc thái ý nghĩa khác
+                    nhau một chút.
+                  </td>
+                </tr>
+                <tr>
+                  <th className="ztai__zh text-2xl font-normal">
+                    普通家庭
+                    <span className="ztai__py block text-sm text-gray-500">
+                      pǔtōng jiātíng
+                    </span>
+                  </th>
+                  <td className="align-middle">
+                    Gia đình bình thường ở đây (ý là ko giàu có...)
+                  </td>
+                </tr>
+                <tr>
+                  <th className="font-normal">
+                    <span className="ztai__zh text-2xl">
+                      大多数 / 大部分家庭
+                    </span>
+                    <span className="ztai__py block text-sm text-gray-500">
+                      dàduōshù / dàbùfèn jiātíng
+                    </span>
+                  </th>
+                  <td className="align-middle">
+                    <strong>Đa số</strong> / <strong>Phần lớn</strong> các gia
+                    đình
+                  </td>
+                </tr>
+                <tr>
+                  <th className="font-normal">
+                    <span className="ztai__zh text-2xl">传统家庭</span>
+                    <span className="ztai__py block text-sm text-gray-500">
+                      chuántǒng jiātíng
+                    </span>
+                  </th>
+                  <td className="align-middle">
+                    Gia đình <strong>truyền thống</strong> (giữ nếp văn hóa Á
+                    Đông)
+                  </td>
                 </tr>
               </tbody>
             </table>

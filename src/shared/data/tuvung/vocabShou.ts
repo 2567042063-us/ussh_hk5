@@ -63,6 +63,27 @@ export const vocab: Word[] = [
     ],
   },
   {
+    hanzi: "预报",
+    pinyin: "yùbào",
+    pos: "động từ / danh từ",
+    meanings: ["dự báo"],
+    lesson: 6,
+    usage:
+      "Chữ 报 có bộ 扌. Thường dùng nhất trong 天气预报 (dự báo thời tiết); làm động từ: 预报天气, 预报说…. Chữ 报 còn có trong 报名, 报纸.",
+    examples: [
+      {
+        zh: "天气预报说明天有雪。",
+        py: "Tiānqì yùbào shuō míngtiān yǒu xuě.",
+        vi: "Dự báo thời tiết nói ngày mai có tuyết.",
+      },
+      {
+        zh: "你看了天气预报吗？",
+        py: "Nǐ kànle tiānqì yùbào ma?",
+        vi: "Bạn xem dự báo thời tiết chưa?",
+      },
+    ],
+  },
+  {
     hanzi: "摆",
     pinyin: "bǎi",
     pos: "động từ",
@@ -645,6 +666,14 @@ export const vocab: Word[] = [
     examples: [],
   },
   {
+    hanzi: "主持人",
+    pinyin: "zhǔchírén",
+    pos: "danh từ",
+    meanings: ["MC; người dẫn chương trình"],
+    usage: "",
+    examples: [],
+  },
+  {
     hanzi: "揉",
     pinyin: "róu",
     pos: "động từ",
@@ -1011,27 +1040,6 @@ export const vocab: Word[] = [
         zh: "你考过托福吗？",
         py: "Nǐ kǎoguo Tuōfú ma?",
         vi: "Bạn đã từng thi TOEFL chưa?",
-      },
-    ],
-  },
-  {
-    hanzi: "预报",
-    pinyin: "yùbào",
-    pos: "động từ / danh từ",
-    meanings: ["dự báo"],
-    lesson: 6,
-    usage:
-      "Chữ 报 có bộ 扌. Thường dùng nhất trong 天气预报 (dự báo thời tiết); làm động từ: 预报天气, 预报说…. Chữ 报 còn có trong 报名, 报纸.",
-    examples: [
-      {
-        zh: "天气预报说明天有雪。",
-        py: "Tiānqì yùbào shuō míngtiān yǒu xuě.",
-        vi: "Dự báo thời tiết nói ngày mai có tuyết.",
-      },
-      {
-        zh: "你看了天气预报吗？",
-        py: "Nǐ kànle tiānqì yùbào ma?",
-        vi: "Bạn xem dự báo thời tiết chưa?",
       },
     ],
   },

@@ -185,7 +185,7 @@ export const dialogue2: Dialogue = {
       [
         "不过，中国最大的节日还是春节。",
         "Búguò, Zhōngguó zuì dà de jiérì háishi Chūnjié.",
-        "Có điều, ngày lễ lớn nhất của Trung Quốc vẫn là Tết Xuân.",
+        "Có điều, ngày lễ lớn nhất của Trung Quốc vẫn là Tết.",
       ],
     ]),
     turn(MIKE, [

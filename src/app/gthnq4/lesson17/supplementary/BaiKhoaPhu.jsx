@@ -201,7 +201,7 @@ function Toggle({ all, setAll }) {
   return (
     <button
       onClick={() => setAll(!all)}
-      className="mb-3 rounded-full border border-sky-300 px-3 py-1 text-sm text-sky-700 hover:bg-sky-50"
+      className="mb-3 cursor-pointer rounded-full border border-sky-300 px-3 py-1 text-sm text-sky-700 hover:bg-sky-50"
     >
       {all ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}
     </button>
@@ -281,7 +281,20 @@ function DocTab({ all, setAll }) {
   const [open, setOpen] = useState({});
   return (
     <div>
-      <div className="mb-2 p-3 text-xl text-sky-800">
+      <Toggle all={all} setAll={setAll} />
+      {T11.map((r, i) => (
+        <Sent
+          key={i}
+          zh={r[0]}
+          py={r[1]}
+          vi={r[2]}
+          all={all}
+          open={open[i]}
+          onToggle={() => setOpen((s) => ({ ...s, [i]: !s[i] }))}
+        />
+      ))}
+
+      <div className="mt-2 p-3 text-xl text-sky-800">
         补充生词 – Từ mới bổ sung
       </div>
       <div className="mb-4 grid grid-cols-2 gap-2">
@@ -297,18 +310,6 @@ function DocTab({ all, setAll }) {
           </div>
         ))}
       </div>
-      <Toggle all={all} setAll={setAll} />
-      {T11.map((r, i) => (
-        <Sent
-          key={i}
-          zh={r[0]}
-          py={r[1]}
-          vi={r[2]}
-          all={all}
-          open={open[i]}
-          onToggle={() => setOpen((s) => ({ ...s, [i]: !s[i] }))}
-        />
-      ))}
     </div>
   );
 }

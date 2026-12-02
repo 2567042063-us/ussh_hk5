@@ -495,7 +495,7 @@ function Toggle({ all, setAll }) {
   return (
     <button
       onClick={() => setAll(!all)}
-      className="mb-3 rounded-full border border-sky-300 px-3 py-1 text-sm text-sky-700 hover:bg-sky-50"
+      className="mb-3 cursor-pointer rounded-full border border-sky-300 px-3 py-1 text-sm text-sky-700 hover:bg-sky-50"
     >
       {all ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}
     </button>

@@ -18,7 +18,7 @@ function ExampleItem({ children, pinyin, translation }: ExampleItemProps) {
       <div>{children}</div>
       {open && (
         <div className="mt-1 border-l-4 border-stone-200 pl-4 text-sm text-slate-600">
-          <p className="italic text-slate-500">{pinyin}</p>
+          <p className="mb-1 text-sm text-stone-500">{pinyin}</p>
           <p>{translation}</p>
         </div>
       )}
@@ -37,10 +37,15 @@ export default function GrammarExplanation() {
         <div className="p-4">
           {/* ===== 1. BNXH · 趋向补语 ===== */}
           <section>
-            <h2 className="flex items-center text-xl font-semibold">
-              <span className="mr-2 text-gray-500">1.</span>
-              <span className="text-2xl text-stone-600">BNXH · 趋向补语</span>
-            </h2>
+            <div className="ztai__zh mb-3 text-xl font-semibold text-gray-900">
+              <h2 className="relative inline-block">
+                <span className="pl-3 pr-5">
+                  <span className="mr-2">1.</span>
+                  <span className="text-2xl">BNXH · 趋向补语</span>
+                </span>
+                <span className="bg-linear-to-r bg-size-[160%_auto] absolute -bottom-1 left-0 h-0.5 w-full from-sky-400 via-yellow-400 to-sky-400"></span>
+              </h2>
+            </div>
 
             <div className="space-y-3">
               <div>
@@ -49,11 +54,11 @@ export default function GrammarExplanation() {
                   <span className="ztai__zh ml-2 text-2xl text-sky-700">
                     开过来
                   </span>{" "}
-                  <span className="text-sm italic text-slate-500">
+                  <span className="mr-3 text-sm text-stone-500">
                     kāi guòlai
                   </span>{" "}
-                  <span className="text-sm text-slate-500">BNXH kép</span> –
-                  chạy tới
+                  <span className="text-sm text-slate-500">〔 BNXH kép 〕</span>{" "}
+                  – chạy tới
                 </p>
                 <ExampleItem
                   pinyin="Zhèbiān zhènghǎo kāi guòlai yí liàng kōngchē."
@@ -74,9 +79,9 @@ export default function GrammarExplanation() {
                   <span className="ztai__zh ml-2 text-2xl text-sky-700">
                     搬走
                   </span>{" "}
-                  <span className="text-sm italic text-slate-500">bān zǒu</span>{" "}
-                  <span className="text-sm text-slate-500">BNXH đơn</span> –
-                  chuyển đi
+                  <span className="mr-3 text-sm text-stone-500">bān zǒu</span>{" "}
+                  <span className="text-sm text-slate-500">〔 BNXH đơn 〕</span>{" "}
+                  – chuyển đi
                 </p>
 
                 <ExampleItem
@@ -98,13 +103,15 @@ export default function GrammarExplanation() {
                   <span className="ztai__zh ml-2 text-2xl text-sky-700">
                     搬进……去
                   </span>{" "}
-                  <span className="text-sm italic text-slate-500">
+                  <span className="mr-3 text-sm text-stone-500">
                     bān jìn……qù
                   </span>{" "}
-                  <span className="text-sm text-slate-500">BNXH kép</span> –
-                  chuyển vào đó
+                  <span className="text-sm text-slate-500">
+                    {" "}
+                    〔 BNXH kép 〕{" "}
+                  </span>{" "}
+                  – chuyển vào đó
                 </p>
-
                 <ExampleItem
                   pinyin="Hěnduō rén dōu bān jìn lóufáng lǐ qù zhù le."
                   translation="Rất nhiều người đều chuyển vào ở chung cư rồi. "
@@ -117,7 +124,6 @@ export default function GrammarExplanation() {
                     </span>
                   </p>
                 </ExampleItem>
-
                 <ExampleItem
                   pinyin="Xīwàng kuài diǎnr bān jìn xiàndàihuà de lóufáng lǐ qù zhù."
                   translation="Hy vọng mau chóng chuyển vào chung cư hiện đại sống."
@@ -130,24 +136,40 @@ export default function GrammarExplanation() {
                     </span>
                   </p>
                 </ExampleItem>
+                <div className="mt-2 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+                  <p>
+                    <span className="ztai__zh text-xl text-amber-800">
+                      搬进……去住
+                    </span>{" "}
+                    là câu liên động (连动句) chỉ mục đích. <br />
+                    Hai động từ “搬进” (dọn vào) và “住” (ở) cùng một chủ ngữ.
+                    Hành động thứ nhất (dọn vào) là <strong>phương thức</strong>
+                    , hành động thứ hai (ở) là <strong>mục đích</strong>.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
 
           {/* ===== 2. BNKQ · 结果补语 ===== */}
-          <section className="mt-5">
-            <h2 className="flex items-center text-xl font-semibold">
-              <span className="mr-2 text-gray-500">2.</span>
-              <span className="text-2xl text-stone-600">BNKQ · 结果补语</span>
-            </h2>
+          <section className="mt-10">
+            <div className="ztai__zh mb-3 text-xl font-semibold text-gray-900">
+              <h2 className="relative inline-block">
+                <span className="pl-3 pr-5">
+                  <span className="mr-2">2.</span>
+                  <span className="text-2xl">BNKQ · 结果补语</span>
+                </span>
+                <span className="bg-linear-to-r bg-size-[160%_auto] absolute -bottom-1 left-0 h-0.5 w-full from-sky-400 via-yellow-400 to-sky-400"></span>
+              </h2>
+            </div>
 
             <div>
               <p>
                 <span className="ztai__zh text-2xl">看见</span>{" "}
-                <span className="text-sm italic text-slate-500">(kànjiàn)</span>{" "}
-                và <span className="ztai__zh text-2xl">看到</span>{" "}
-                <span className="text-sm italic text-slate-500">(kàndào)</span>{" "}
-                – nhìn thấy
+                <span className="mr-3 text-sm text-stone-500">kànjiàn</span> và{" "}
+                <span className="ztai__zh text-2xl">看到</span>{" "}
+                <span className="mr-3 text-sm text-stone-500">kàndào</span> –
+                nhìn thấy
               </p>
               <p className="mt-2 bg-stone-100/90 p-1 font-mono text-sm text-stone-800">
                 Động từ 看 (nhìn) + Bổ ngữ kết quả 见 / 到 (thấy).
@@ -167,19 +189,69 @@ export default function GrammarExplanation() {
             </div>
           </section>
 
-          {/* ===== 3. Trợ từ động thái 着 ===== */}
-          <section className="mt-5">
-            <h2 className="flex items-center text-xl font-semibold">
-              <span className="mr-2 text-gray-500">3.</span>
-              <span className="text-2xl text-stone-600">
-                Trợ từ động thái 着
-              </span>
-            </h2>
+          {/* ===== 3. BNKN · 可能补语 ===== */}
+          <section className="mt-10">
+            <div className="ztai__zh mb-3 text-xl font-semibold text-gray-900">
+              <h2 className="relative inline-block">
+                <span className="pl-3 pr-5">
+                  <span className="mr-2">3.</span>
+                  <span className="text-2xl">BNKN · 可能补语</span>
+                </span>
+                <span className="bg-linear-to-r bg-size-[160%_auto] absolute -bottom-1 left-0 h-0.5 w-full from-sky-400 via-yellow-400 to-sky-400"></span>
+              </h2>
+            </div>
+
+            <div>
+              <p>
+                <span className="ztai__zh text-2xl">舍不得</span>{" "}
+                <span className="mr-3 text-sm text-stone-500">
+                  shěbùdé
+                </span>{" "}
+              </p>
+              <ExampleItem
+                pinyin="Wǒ suīrán yě shěbude líkāi wǒmen jiā de xiǎo yuànr, dàn háishi xīwàng kuàidiǎnr bānjìn xiàndàihuà de lóufáng li qù zhù."
+                translation="Tuy mình cũng không nỡ rời xa cái sân nhỏ của nhà mình, nhưng vẫn mong sớm chuyển vào chung cư hiện đại sống."
+              >
+                <p>
+                  <span className="mx-2 text-stone-500">↳</span>
+                  <span className="ztai__zh text-2xl">
+                    我虽然也<span className="text-sky-700">舍不得</span>
+                    离开我们家的小院儿，但还是希望快点儿搬进现代化的楼房里去住。
+                  </span>
+                </p>
+              </ExampleItem>
+              <div className="mt-2 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+                <p>
+                  cặp quan hệ từ
+                  <span className="ztai__zh text-xl text-amber-800">
+                    虽然……但(是)/可是……
+                  </span>{" "}
+                  gọi là{" "}
+                  <span className="text-sm text-slate-500">
+                    〔 câu phức chuyển tiếp 〕
+                  </span>
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* ===== 4. Trợ từ động thái 着 ===== */}
+          <section className="mt-10">
+            <div className="ztai__zh mb-3 text-xl font-semibold text-gray-900">
+              <h2 className="relative inline-block">
+                <span className="pl-3 pr-5">
+                  <span className="mr-2">4.</span>
+                  <span className="text-2xl">Trợ từ động thái 着</span>
+                </span>
+                <span className="bg-linear-to-r bg-size-[160%_auto] absolute -bottom-1 left-0 h-0.5 w-full from-sky-400 via-yellow-400 to-sky-400"></span>
+              </h2>
+            </div>
+
             <div>
               <p>
                 <span className="ztai__zh text-2xl">种着</span> /{" "}
                 <span className="ztai__zh text-2xl">结着</span>{" "}
-                <span className="text-sm italic text-slate-500">
+                <span className="mr-3 text-sm text-stone-500">
                   (zhòngzhe / jiēzhe)
                 </span>
               </p>
@@ -201,14 +273,17 @@ export default function GrammarExplanation() {
             </div>
           </section>
 
-          {/* ===== 4. 越 + Động từ + 越 + Tính từ ===== */}
-          <section className="mt-5">
-            <h2 className="flex items-center text-xl font-semibold">
-              <span className="mr-2 text-gray-500">4.</span>
-              <span className="text-2xl text-stone-600">
-                越 + Động từ + 越 + Tính từ
-              </span>
-            </h2>
+          {/* ===== 5. 越 + Động từ + 越 + Tính từ ===== */}
+          <section className="mt-10">
+            <div className="ztai__zh mb-3 text-xl font-semibold text-gray-900">
+              <h2 className="relative inline-block">
+                <span className="pl-3 pr-5">
+                  <span className="mr-2">5.</span>
+                  <span className="text-2xl">越 + Động từ + 越 + Tính từ</span>
+                </span>
+                <span className="bg-linear-to-r bg-size-[160%_auto] absolute -bottom-1 left-0 h-0.5 w-full from-sky-400 via-yellow-400 to-sky-400"></span>
+              </h2>
+            </div>
 
             <div className="space-y-3">
               <p>
