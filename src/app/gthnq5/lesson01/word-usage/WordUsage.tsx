@@ -1285,7 +1285,7 @@ function ListTab() {
             return (
               <details
                 key={s.id}
-                className="group mb-1.5 rounded-lg border border-stone-200 bg-white px-3 py-2"
+                className="group mb-1.5 rounded-sm border border-stone-200 bg-white px-3 py-2"
               >
                 <summary className="cursor-pointer list-none text-lg text-stone-800">
                   {bad && (

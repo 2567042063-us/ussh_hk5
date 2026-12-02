@@ -37,7 +37,7 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "我们就这样愉快地聊了一路。临下飞机，他还给了我一张名片，邀请我有空儿到他家去玩儿。",
         py: "Wǒmen jiù zhèyàng yúkuài de liáo le yí lù. Lín xià fēijī, tā hái gěi le wǒ yì zhāng míngpiàn, yāoqǐng wǒ yǒu kòngr dào tā jiā qù wánr.",
-        vi: "Chúng tôi cứ thế vui vẻ trò chuyện suốt chặng đường. Trước khi xuống máy bay, anh ấy còn đưa tôi một tấm danh thiếp, mời tôi khi nào rảnh đến nhà chơi.",
+        vi: "Chúng tôi cứ thế vui vẻ trò chuyện suốt chuyến đi. Trước khi xuống máy bay, anh ấy còn đưa tôi một tấm danh thiếp, mời tôi khi nào rảnh đến nhà chơi.",
       },
     ],
   },
@@ -46,7 +46,7 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "到北京后的第二个周末，我给飞机上认识的这位先生打电话。",
         py: "Dào Běijīng hòu de dì-èr ge zhōumò, wǒ gěi fēijī shang rènshi de zhè wèi xiānsheng dǎ diànhuà.",
-        vi: "Cuối tuần thứ hai sau khi đến Bắc Kinh, tôi gọi điện cho vị tiên sinh quen trên máy bay này.",
+        vi: "Cuối tuần thứ hai sau khi đến Bắc Kinh, tôi gọi điện cho anh quen trên máy bay này.",
       },
       {
         zh: "他在电话里热情地说：“有时间来家里玩儿吧。”",
@@ -61,12 +61,12 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "他停了一会儿说：“这一段工作太忙，回头再说吧。”",
         py: "Tā tíng le yíhuìr shuō: “Zhè yí duàn gōngzuò tài máng, huítóu zàishuō ba.”",
-        vi: "Anh ấy ngừng một lát rồi nói: “Dạo này công việc bận quá, để sau rồi nói吧.”",
+        vi: "Anh ấy ngừng một lát rồi nói: Đợt này công việc bận quá, để sau rồi tính đi.”",
       },
       {
         zh: "可是，几乎每次打电话，他都说欢迎我去他家，同时又带上一句“回头再说”。",
         py: "Kěshì, jīhū měi cì dǎ diànhuà, tā dōu shuō huānyíng wǒ qù tā jiā, tóngshí yòu dài shàng yí jù “huítóu zàishuō”.",
-        vi: "Nhưng, gần như lần nào gọi điện, anh ấy đều nói hoan nghênh tôi đến nhà, đồng thời lại kèm thêm một câu “để sau rồi nói”.",
+        vi: "Nhưng, gần như lần nào gọi điện, anh ấy đều nói hoan nghênh tôi đến nhà, đồng thời lại kèm thêm một câu “để sau rồi tính”.",
       },
     ],
   },
@@ -100,12 +100,12 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "他平淡地说：“这些书都是你用得着的，至于钱，回头再说吧。”",
         py: "Tā píngdàn de shuō: “Zhèxiē shū dōu shì nǐ yòng de zháo de, zhìyú qián, huítóu zàishuō ba.”",
-        vi: "Anh ấy bình thản nói: “Những sách này đều là thứ bạn dùng được, còn tiền thì để sau rồi nói吧.”",
+        vi: "Anh ấy bình thản nói: “Những sách này đều là thứ bạn dùng được, còn tiền thì để sau rồi tính.”",
       },
       {
         zh: "之后我多次提起给他书钱的事，他都说：“回头再说吧。”",
         py: "Zhīhòu wǒ duō cì tíqǐ gěi tā shū qián de shì, tā dōu shuō: “Huítóu zàishuō ba.”",
-        vi: "Sau đó tôi nhiều lần nhắc đến chuyện trả tiền sách cho anh ấy, anh ấy đều nói: “Để sau rồi nói吧.”",
+        vi: "Sau đó tôi nhiều lần nhắc đến chuyện trả tiền sách cho anh ấy, anh ấy đều nói: “để sau rồi tính đi.”",
       },
     ],
   },
@@ -157,12 +157,12 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "当他们知道我要回学校时，就说：“上车吧，我们正好要去颐和园方向，可以带你一段。”",
         py: "Dāng tāmen zhīdào wǒ yào huí xuéxiào shí, jiù shuō: “Shàng chē ba, wǒmen zhènghǎo yào qù Yíhéyuán fāngxiàng, kěyǐ dài nǐ yí duàn.”",
-        vi: "Khi họ biết tôi muốn về trường, liền nói: “Lên xe吧, chúng tôi đúng là đi về hướng Di Hòa Viên, có thể chở bạn một đoạn.”",
+        vi: "Khi họ biết tôi muốn về trường, liền nói: “Lên xe đi, đúng lúc chúng tôi phải đi về hướng Di Hòa Viên, có thể chở bạn một đoạn.”",
       },
       {
         zh: "我犹豫了一下儿才上了他们的车。一路上我没有说话，因为我不想跟不认识的人打交道。",
         py: "Wǒ yóuyù le yíxiàr cái shàng le tāmen de chē. Yílù shang wǒ méiyǒu shuōhuà, yīnwèi wǒ bù xiǎng gēn bù rènshi de rén dǎ jiāodào.",
-        vi: "Tôi do dự một chút mới lên xe của họ. Suốt chặng đường tôi không nói gì, vì tôi không muốn giao thiệp với người không quen.",
+        vi: "Tôi do dự một chút mới lên xe của họ. Suốt chuyến đi tôi không nói gì, vì tôi không muốn giao thiệp với người không quen.",
       },
       {
         zh: "到了学校门口我下了车，掏出钱来要给他们的时侯，两个小伙子笑着说：“我们又不是出租车，只是顺路送送你，怎么能要钱呢？”",
@@ -172,7 +172,7 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "听了他们的话，我心里一热，忙向他们表示感谢，问他们叫什么名字，住在哪儿，可是他们已经把车发动起来，对我招招手说：“没准儿以后我们还会见面呢，回头再说吧。”",
         py: "Tīng le tāmen de huà, wǒ xīnlǐ yí rè, máng xiàng tāmen biǎoshì gǎnxiè, wèn tāmen jiào shénme míngzi, zhù zài nǎr, kěshì tāmen yǐjīng bǎ chē fādòng qǐlai, duì wǒ zhāozhao shǒu shuō: “Méizhǔnr yǐhòu wǒmen hái huì jiànmiàn ne, huítóu zàishuō ba.”",
-        vi: "Nghe lời họ, trong lòng tôi nóng lên, vội cảm ơn họ, hỏi họ tên gì, ở đâu, nhưng họ đã khởi động xe, vẫy tay với tôi nói: “Biết đâu sau này chúng ta còn gặp lại, để sau rồi nói吧.”",
+        vi: "Nghe lời họ, trong lòng tôi nóng lên, vội cảm ơn họ, hỏi họ tên gì, ở đâu, nhưng họ đã khởi động xe, vẫy tay với tôi nói: “Biết đâu sau này chúng ta còn gặp lại, để sau rồi tính đi.”",
       },
       {
         zh: "说着就把车开走了。我愣在那里不知道说什么好。",
@@ -191,7 +191,7 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "我还要在北京学习和生活很久，和中国人打交道的日子还长着呢，可能还会遇到更多有意思的事，咱们也“回头再说”吧。",
         py: "Wǒ hái yào zài Běijīng xuéxí hé shēnghuó hěn jiǔ, hé Zhōngguórén dǎ jiāodào de rìzi hái cháng zhe ne, kěnéng hái huì yùdào gèng duō yǒu yìsi de shì, zánmen yě “huítóu zàishuō” ba.",
-        vi: "Tôi còn phải học và sống ở Bắc Kinh lâu nữa, những ngày giao thiệp với người Trung Quốc còn dài lắm, có thể sẽ còn gặp nhiều chuyện thú vị hơn, chúng ta cũng “để sau rồi nói”吧.",
+        vi: "Tôi còn phải học và sống ở Bắc Kinh lâu nữa, những ngày giao thiệp với người Trung Quốc còn dài lắm, có thể sẽ còn gặp nhiều chuyện thú vị hơn, chúng ta cũng “để sau rồi tính” đi.",
       },
     ],
   },
