@@ -35,7 +35,7 @@ export const idiomsList = [
     title: "落汤鸡",
     pinyin: "Luò tāng jī",
     meaning:
-      "Nghĩa đen: Con gà rơi vào nồi nước canh. <br /> Nghĩa: Người ướt sũng như chuột lột.",
+      "Nghĩa đen: Con gà rơi vào nồi canh. <br /> Nghĩa: Người ướt sũng như chuột lột.",
     image: "/images/idioms/luotangji.jpeg",
     example:
       "我淋成落汤鸡了！\nWǒ lín chéng luò tāng jī le!\nTôi bị ướt như chuột lột rồi!\n\n" +

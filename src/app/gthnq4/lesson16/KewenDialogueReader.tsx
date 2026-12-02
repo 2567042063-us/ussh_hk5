@@ -112,7 +112,7 @@ export default function DialogueReader({
             return (
               <div
                 key={turnIndex}
-                className="grid grid-cols-[4.5rem_1fr] gap-x-3 py-1"
+                className="grid grid-cols-[5rem_1fr] gap-x-3 py-1"
               >
                 <div className="pt-1 text-stone-500">
                   <p className="font-serif text-base leading-6 text-stone-700">

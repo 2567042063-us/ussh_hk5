@@ -6,6 +6,7 @@ import Header from "@shared/components/common/Header";
 
 import KhauNgu from "./khaungu";
 import LichThi from "./lichthi";
+import NdthiNPDsc3 from "./NdthiNPDsc3";
 
 export const metadata: Metadata = {
   title: "HK5",
@@ -142,6 +143,10 @@ export default function Page() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div id="m2" className="my-5">
+          <NdthiNPDsc3 />
         </div>
 
         <div id="m2" className="my-5">

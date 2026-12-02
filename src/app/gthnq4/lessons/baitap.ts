@@ -14,9 +14,19 @@ export const baitapq4 = {
   },
   menu: [
     {
-      id: "suacausai-1119",
-      title: "Sửa câu sai 11-19",
-      href: "/gthnq4/baitap/suacausai-1119",
+      id: "suacausai-1125",
+      title: "Sửa câu sai 11-25",
+      href: "/gthnq4/baitap/suacausai-1125",
+    },
+    {
+      id: "sapxepsbt1",
+      title: "Sắp xếp câu SBT1",
+      href: "/gthnq4/baitap/sapxepsbt1",
+    },
+    {
+      id: "sapxepsbt2",
+      title: "Sắp xếp câu SBT2",
+      href: "/gthnq4/baitap/sapxepsbt2",
     },
     { id: "bnkq", title: "Bài tập BNKQ", href: "/gthnq4/baitap/bnkq" },
     // { id: "phonetic", title: "语音", href: "/gthnq4/lesson14/phonetic" },
