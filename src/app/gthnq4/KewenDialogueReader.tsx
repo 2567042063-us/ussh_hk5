@@ -2,7 +2,16 @@
 
 import { useState } from "react";
 
-import type { Dialogue, Sentence } from "./Kewen";
+type Sentence = { zh: string; py: string; vi: string };
+
+type Dialogue = {
+  title: Sentence;
+  intro: Sentence;
+  turns: {
+    speaker: { zh: string; vi: string };
+    sentences: Sentence[];
+  }[];
+};
 
 function Reveal({ sentence }: { sentence: Sentence }) {
   return (
@@ -16,9 +25,11 @@ function Reveal({ sentence }: { sentence: Sentence }) {
 export default function DialogueReader({
   dialogue,
   audioSrc,
+  speakerColumnWidth = "4.5rem",
 }: {
   dialogue: Dialogue;
   audioSrc: string;
+  speakerColumnWidth?: "4.5rem" | "5rem";
 }) {
   const { title, intro, turns } = dialogue;
 
@@ -44,6 +55,11 @@ export default function DialogueReader({
     `ztai__zh text-2xl cursor-pointer rounded-sm text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 ${
       open.has(id) ? "bg-stone-100" : "hover:bg-amber-50"
     }`;
+
+  const speakerColumnClass =
+    speakerColumnWidth === "5rem"
+      ? "grid-cols-[5rem_1fr]"
+      : "grid-cols-[4.5rem_1fr]";
 
   return (
     <main className="px-6 pb-5">
@@ -112,7 +128,7 @@ export default function DialogueReader({
             return (
               <div
                 key={turnIndex}
-                className="grid grid-cols-[4.5rem_1fr] gap-x-3 py-1"
+                className={`grid ${speakerColumnClass} gap-x-3 py-1`}
               >
                 <div className="pt-1 text-stone-500">
                   <p className="font-serif text-base leading-6 text-stone-700">

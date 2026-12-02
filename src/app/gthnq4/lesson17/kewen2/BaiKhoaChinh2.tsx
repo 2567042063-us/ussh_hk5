@@ -1,7 +1,7 @@
 "use client";
 
-import { dialogue2 } from "../Kewen17";
-import DialogueReader from "../KewenDialogueReader";
+import DialogueReader from "../../KewenDialogueReader";
+import { dialogue2 } from "../Kewen";
 
 // TODO: đổi sang link audio thật của 15-1
 const AUDIO_SRC =

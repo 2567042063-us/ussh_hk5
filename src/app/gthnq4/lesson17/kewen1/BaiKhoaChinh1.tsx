@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { paragraphs, type Sentence } from "../Kewen17";
+import { paragraphs, type Sentence } from "../Kewen";
 
 const allIds = paragraphs.flatMap((paragraph, paragraphIndex) =>
   paragraph.map((_, sentenceIndex) => `p${paragraphIndex}-${sentenceIndex}`),

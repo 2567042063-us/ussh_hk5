@@ -1,7 +1,7 @@
 "use client";
 
+import DialogueReader from "../../KewenDialogueReader";
 import { dialogue1 } from "../Kewen";
-import DialogueReader from "../KewenDialogueReader";
 
 const AUDIO_SRC =
   "https://bh9cualrgy9xkq87.public.blob.vercel-storage.com/gthnq4/15-kewen1.mp3";
