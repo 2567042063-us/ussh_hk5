@@ -6,7 +6,7 @@ type Sentence = { zh: string; py: string; vi: string };
 
 type Dialogue = {
   title: Sentence;
-  intro: Sentence;
+  intro?: Sentence | null;
   turns: {
     speaker: { zh: string; vi: string };
     sentences: Sentence[];
@@ -32,9 +32,11 @@ export default function DialogueReader({
   speakerColumnWidth?: "4.5rem" | "5rem";
 }) {
   const { title, intro, turns } = dialogue;
+  const hasIntro =
+    !!intro && Boolean(intro.zh.trim() || intro.py.trim() || intro.vi.trim());
 
   const allIds = [
-    "intro",
+    ...(hasIntro ? ["intro"] : []),
     ...turns.flatMap((t, ti) => t.sentences.map((_, si) => `t${ti}-${si}`)),
   ];
 
@@ -60,7 +62,6 @@ export default function DialogueReader({
     speakerColumnWidth === "5rem"
       ? "grid-cols-[5rem_1fr]"
       : "grid-cols-[4.5rem_1fr]";
-
   return (
     <main className="px-6 pb-5">
       <div className="z-9 sticky top-0 mb-3 w-full bg-white/95 py-2 backdrop-blur dark:bg-slate-800/95">
@@ -98,23 +99,25 @@ export default function DialogueReader({
       </p>
 
       <article>
-        <section className="mb-4 space-y-2">
-          <p>
-            <button
-              type="button"
-              onClick={() => toggle("intro")}
-              aria-expanded={open.has("intro")}
-              className={`${sentenceButtonClass("intro")} !text-lg text-stone-600`}
-            >
-              {intro.zh}
-            </button>
-          </p>
-          {open.has("intro") && (
-            <div className="pl-2">
-              <Reveal sentence={intro} />
-            </div>
-          )}
-        </section>
+        {hasIntro && intro && (
+          <section className="mb-4 space-y-2">
+            <p>
+              <button
+                type="button"
+                onClick={() => toggle("intro")}
+                aria-expanded={open.has("intro")}
+                className={`${sentenceButtonClass("intro")} !text-lg text-stone-600`}
+              >
+                {intro.zh}
+              </button>
+            </p>
+            {open.has("intro") && (
+              <div className="pl-2">
+                <Reveal sentence={intro} />
+              </div>
+            )}
+          </section>
+        )}
 
         <div>
           {turns.map((turn, turnIndex) => {
