@@ -2,85 +2,16 @@
 
 import { useState } from "react";
 
-// [câu sai, câu đúng, pinyin, nghĩa tiếng Việt, giải thích, ghi chú (tuỳ chọn)]
-type Q = [string, string, string, string, string, string?];
-type Lesson = { id: string; title: string; topic: string; qs: Q[] };
-
-const LESSONS: Lesson[] = [
-  {
-    id: "11",
-    title: "Bài 11",
-    topic: "Câu 是…的 (tr.226)",
-    qs: [
-      [
-        "你是什么时候来了中国?",
-        "你是什么时候来的中国?",
-        "Nǐ shì shénme shíhou lái de Zhōngguó?",
-        "Bạn đến Trung Quốc khi nào vậy?",
-        "Câu 是…的 nhấn mạnh thời gian/địa điểm/cách thức của hành động đã xảy ra. Cuối câu dùng 的, không dùng 了. Đổi 了 → 的.",
-      ],
-    ],
-  },
-];
-
-// Các đáp án khác cũng được chấp nhận
-const ALTS: Record<string, string[]> = {
-  "我的自行车被朋友借走了。": ["我的自行车被朋友借了。"],
-  "我的汉语越说越流利了。": ["我的汉语越来越流利了。"],
-  "你是什么时候来的中国?": ["你是什么时候来中国的?"],
-  "我不是坐高铁来的中国。": ["我不是坐高铁来中国的。"],
-  "我是在操场看见玛丽的。": ["我是在操场看见的玛丽。"],
-  "他是今年九月来中国的。": ["他是今年九月来的中国。"],
-  "她是前天下午到的上海。": ["她是前天下午到上海的。"],
-  "我是跟朋友一起去的大使馆。": ["我是跟朋友一起去大使馆的。"],
-  "我以前没看见过长城。": ["以前我没看见过长城。"],
-  "你看得懂看不懂中文小说儿?": [
-    "你中文小说儿看得懂看不懂?",
-    "中文小说儿你看得懂看不懂?",
-  ],
-  "我做得完今天的作业。": ["今天的作业我做得完。"],
-  "我查不出来这个词。": ["这个词我查不出来。", "我查不出这个词来。"],
-  "他想出来了一个好办法。": ["他想出了一个好办法。", "他想出来一个好办法。"],
-  "这件事我不想告诉她,但是她已经知道这件事了。": [
-    "这件事我不想告诉她,但是她已经知道了。",
-  ],
-  "哪个题容易,我就做哪个题。": ["哪个题容易,我就做哪个。"],
-  "我刚来中国的时候,一点儿汉语也不会说。": [
-    "我刚来中国的时候,汉语一点儿也不会说。",
-    "我刚来中国的时候,一点儿汉语都不会说。",
-  ],
-  "她对中国画很感兴趣,但是画得不太好。": [
-    "她虽然对中国画很感兴趣,但是画得不太好。",
-  ],
-  "我虽然觉得汉语很难,但是也觉得很有意思。": [
-    "我虽然觉得汉语很难,但是也很有意思。",
-    "我虽然觉得汉语很难,但也很有意思。",
-  ],
-  "因为她的身体不太好,所以她每天锻炼。": [
-    "虽然她的身体不太好,但是她每天锻炼。",
-  ],
-  "只有努力学习才能说好汉语。": ["只要努力学习就能说好汉语。"],
-  "要是你想去,就打电话给我。": ["要是你想去,就给我打电话。"],
-  "你不是要预习预习生词吗?": ["你不是要把生词预习预习吗?"],
-  "我以前连一次中国也没有来过。": ["我以前一次也没有来过中国。"],
-};
+import { ALTS, LESSONS } from "./suaCauSaiData";
+import { norm, shuffle } from "./utils";
 
 type Item = { li: number; qi: number };
 const build = (scope: number): Item[] =>
   scope === -1
     ? LESSONS.flatMap((l, li) => l.qs.map((_, qi) => ({ li, qi })))
     : LESSONS[scope].qs.map((_, qi) => ({ li: scope, qi }));
-const shuffle = <T,>(a: T[]): T[] => {
-  const r = [...a];
-  for (let i = r.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [r[i], r[j]] = [r[j], r[i]];
-  }
-  return r;
-};
-const norm = (s: string) => s.replace(/[\s,，.。?？!！、;；:：“”"']/g, "");
 
-export default function GaiCuoiBaiTap() {
+export default function SuaCauSai() {
   const [scope, setScope] = useState(0); // -1 = tất cả
   const [order, setOrder] = useState<Item[]>(() => build(0));
   const [shuffled, setShuffled] = useState(false);
@@ -144,7 +75,7 @@ export default function GaiCuoiBaiTap() {
 
   return (
     <div className="flex flex-col font-sans text-stone-900">
-      <header className="mx-auto mt-5 flex w-full max-w-xl flex-1 flex-col gap-4 px-4">
+      <header className="mx-auto mt-5 flex w-full flex-1 flex-col gap-4 px-4">
         <div className="flex items-baseline justify-between">
           <h1 className="text-lg font-bold">改错句 · Sửa câu sai</h1>
           <span className="text-sm tabular-nums">
@@ -152,7 +83,7 @@ export default function GaiCuoiBaiTap() {
           </span>
         </div>
         <div
-          className="flex flex-wrap gap-2 overflow-x-auto pb-2 pt-3"
+          className="flex flex-wrap gap-2 pb-2 pt-3"
           style={{ scrollbarWidth: "none" }}
         >
           {tabs.map((t) => (
@@ -171,7 +102,7 @@ export default function GaiCuoiBaiTap() {
         </div>
       </header>
 
-      <main className="mx-auto mt-5 flex w-full max-w-xl flex-1 flex-col gap-4 px-4">
+      <main className="mx-auto mt-5 flex w-full flex-1 flex-col gap-4 px-4">
         <div>
           <div className="mb-2 flex items-center justify-between gap-2 text-sm text-stone-600">
             <span>
@@ -294,7 +225,7 @@ export default function GaiCuoiBaiTap() {
         className="sticky bottom-0 bg-white px-4 py-3"
         style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       >
-        <div className="mx-auto flex max-w-xl gap-3 px-4">
+        <div className="mx-auto flex gap-3 px-4">
           <button
             onClick={() => go(-1)}
             disabled={pos === 0}

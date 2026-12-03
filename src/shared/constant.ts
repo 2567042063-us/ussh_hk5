@@ -26,18 +26,18 @@ export const MAIN_NAV = [
   },
   {
     id: "nguphap",
-    label: "Ngữ Pháp",
+    label: "np",
     href: "/nguphap",
   },
-  {
-    id: "baitap",
-    label: "Bài Tập",
-    href: "/hk5/baitap",
-  },
+  // {
+  //   id: "baitap",
+  //   label: "Bài Tập",
+  //   href: "/hk5/baitap",
+  // },
   {
     id: "gthnq4",
     label: "GTHNq4",
-    href: "/gthnq4/lesson14/vocab",
+    href: "/gthnq4/baitap/suacausai-1125",
   },
   {
     id: "gthnq5",

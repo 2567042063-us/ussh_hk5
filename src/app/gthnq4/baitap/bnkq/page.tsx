@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-import BaiTapBNKQ from "@shared/components/baitap/BaiTapBNKQ";
-import BaiTapBoNguKetQua from "@shared/components/baitap/BaiTapBoNguKetQua";
-import BNKQ from "@shared/components/baitap/BNKQ";
+// import BaiTapBNKQ from "@shared/components/baitap/BaiTapBNKQ";
+import BaiTapBoNguKetQua from "./BaiTapBoNguKetQua";
+import BNKQ from "./BNKQ";
 
 import LessonLayout from "../../LessonLayout";
 import { baitapq4 } from "../../lessons/baitap";
@@ -62,7 +62,7 @@ export default function Page() {
           </p>
 
           <BNKQ />
-          <BaiTapBNKQ />
+          {/* <BaiTapBNKQ /> */}
         </div>
       )}
     </LessonLayout>

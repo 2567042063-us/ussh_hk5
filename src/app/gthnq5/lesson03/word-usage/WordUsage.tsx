@@ -496,7 +496,7 @@ const Info = ({ s }: { s: E }) => (
 );
 
 const Card = ({ children }: { children: React.ReactNode }) => (
-  <div className="border-1 mb-3 w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
+  <div className="mb-3 w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
     {children}
   </div>
 );

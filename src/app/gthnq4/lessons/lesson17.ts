@@ -44,5 +44,10 @@ export const lesson17 = {
       title: "补充课文",
       href: "/gthnq4/lesson17/supplementary",
     },
+    {
+      id: "ccad-dich01",
+      title: "翻译练习 (t4)",
+      href: "/gthnq4/lesson17/ccad-dich01",
+    },
   ],
 } satisfies LessonConfig;

@@ -58,7 +58,7 @@ export default function Page() {
             <div className="mb-4 grid grid-cols-1 gap-3 text-slate-500 dark:text-slate-300 md:grid-cols-[1fr_1fr]">
               <div className="flex flex-col rounded-sm border border-cyan-800/20 p-5 dark:border-slate-700">
                 <div className="flex justify-between border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
-                  <Link
+                  {/* <Link
                     href="/hk5/dich"
                     prefetch={false}
                     // target="_blank"
@@ -66,7 +66,7 @@ export default function Page() {
                     className="text-sky-600 hover:text-yellow-600 dark:text-sky-300 dark:hover:text-yellow-400"
                   >
                     •̀ ᴗ - Luyện Dịch
-                  </Link>
+                  </Link> */}
                   <Link
                     href="/hk5/tuvung/hanzi-review"
                     prefetch={false}
@@ -76,8 +76,6 @@ export default function Page() {
                   >
                     Từ vựng • ˕ •
                   </Link>
-                </div>
-                <div className="flex justify-between border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
                   <Link
                     href="/hk5/baitap"
                     prefetch={false}
@@ -85,7 +83,10 @@ export default function Page() {
                   >
                     Bài tập
                   </Link>
-                  <Link
+                </div>
+                {/* <div className="flex justify-between border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700"> */}
+
+                {/* <Link
                     href="/hk5/gthn"
                     prefetch={false}
                     // target="_blank"
@@ -93,8 +94,8 @@ export default function Page() {
                     className="text-sky-600 hover:text-yellow-600 dark:text-sky-300 dark:hover:text-yellow-400"
                   >
                     GTHN
-                  </Link>
-                </div>
+                  </Link> */}
+                {/* </div> */}
 
                 <ul className="text-slate-800 dark:text-slate-200">
                   <li className="border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
