@@ -6,7 +6,7 @@ import { dataBai23Dialogue1 } from "../Kewen23Dich";
 
 const translationLesson: Lesson = {
   id: "gthnq4-lesson25-1",
-  title: "第二十五课",
+  title: "第二十五课：寒假你打算去哪儿旅行",
   items: dataBai23Dialogue1,
 };
 

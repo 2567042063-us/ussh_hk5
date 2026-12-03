@@ -90,6 +90,18 @@ button:focus {
   flex-shrink: 0;
 }
 
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
 /* animation học tốt thi tốt */
 @keyframes move-out {
   0% {

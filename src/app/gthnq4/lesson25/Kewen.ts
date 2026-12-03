@@ -31,7 +31,7 @@ export const dialogue1: Dialogue = {
   intro: s([
     "（这是联欢会上麦克和爱德华说的小相声）",
     "(Zhè shì liánhuānhuì shang Màikè hé Àidéhuá shuō de xiǎo xiàngsheng)",
-    "(Đây là tiểu phẩm tướng thanh do Mike và Edward biểu diễn trong buổi liên hoan)",
+    "(Đây là tiểu phẩm tấu hài do Mike và Edward biểu diễn trong buổi liên hoan)",
   ]),
   turns: [
     turn(MIKE, [
@@ -98,20 +98,20 @@ export const dialogue1: Dialogue = {
       [
         "这不是说相声吗？你怎么连这也不懂？",
         "Zhè bú shì shuō xiàngsheng ma? Nǐ zěnme lián zhè yě bù dǒng?",
-        "Đây chẳng phải đang diễn tướng thanh sao? Sao đến cái này bạn cũng không hiểu?",
+        "Đây chẳng phải đang diễn tấu hài sao? Sao bạn đến cái này cũng không hiểu?",
       ],
     ]),
     turn(EDWARD, [
-      ["谁说我不懂？", "Shéi shuō wǒ bù dǒng?", "Ai nói mình không hiểu?"],
+      ["谁说我不懂？", "Shéi shuō wǒ bù dǒng?", "Ai bảo mình không hiểu?"],
       [
         "相声是笑的艺术。",
         "Xiàngsheng shì xiào de yìshù.",
-        "Tướng thanh là nghệ thuật của tiếng cười.",
+        "Tấu hài là nghệ thuật của tiếng cười.",
       ],
       [
         "说相声就是要大家笑，“笑一笑，十年少”嘛。",
         "Shuō xiàngsheng jiù shì yào dàjiā xiào, “xiào yi xiào, shí nián shào” ma.",
-        "Diễn tướng thanh là để mọi người cười, “cười một cái, trẻ ra mười năm” mà.",
+        "Diễn tấu hài là để mọi người cười, “cười một cái, trẻ ra mười năm” mà..",
       ],
     ]),
     turn(MIKE, [
@@ -119,7 +119,7 @@ export const dialogue1: Dialogue = {
       [
         "谁听了我们的相声，谁就会笑起来，谁就会变年轻，今年二十，明年十岁。",
         "Shéi tīng le wǒmen de xiàngsheng, shéi jiù huì xiào qǐlai, shéi jiù huì biàn niánqīng, jīnnián èrshí, míngnián shí suì.",
-        "Ai nghe tướng thanh của chúng ta thì người đó sẽ bật cười, sẽ trẻ ra, năm nay hai mươi, sang năm mười tuổi.",
+        "Ai nghe tấu hài của chúng ta sẽ bật cười, người đó sẽ trẻ ra, năm nay hai mươi, sang năm mười tuổi.",
       ],
     ]),
     turn(EDWARD, [["什么？", "Shénme?", "Cái gì?"]]),
@@ -142,7 +142,7 @@ export const dialogue1: Dialogue = {
       [
         "我告诉你，你可别告诉别人。",
         "Wǒ gàosu nǐ, nǐ kě bié gàosu biérén.",
-        "Mình nói cho bạn biết, bạn nhớ đừng nói với người khác nhé.",
+        "Mình nói cho bạn, bạn tuyệt đối đừng nói với người khác.",
       ],
       [
         "这是我的伟大发现，我正准备去申请专利呢。",

@@ -20,8 +20,16 @@ export const flattenText = (paragraphs: Sentence[][]): VocabSentence[] =>
 export const flattenDialogue = (
   dialogue: Dialogue,
   opts: { includeTitle?: boolean; includeIntro?: boolean } = {},
-): VocabSentence[] => [
-  ...(opts.includeTitle ? [toVocab(dialogue.title)] : []),
-  ...(opts.includeIntro ? [toVocab(dialogue.intro)] : []),
-  ...dialogue.turns.flatMap((turn) => turn.sentences.map(toVocab)),
-];
+): VocabSentence[] => {
+  const { includeTitle = true, includeIntro = true } = opts;
+  const hasIntro =
+    dialogue.intro.zh.trim() ||
+    dialogue.intro.py.trim() ||
+    dialogue.intro.vi.trim();
+
+  return [
+    ...(includeTitle ? [toVocab(dialogue.title)] : []),
+    ...(includeIntro && hasIntro ? [toVocab(dialogue.intro)] : []),
+    ...dialogue.turns.flatMap((turn) => turn.sentences.map(toVocab)),
+  ];
+};

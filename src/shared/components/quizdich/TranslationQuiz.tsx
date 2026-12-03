@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import { useQuiz } from "@shared/components/quizdich/useQuiz";
 
+import ExportPdfButton from "./ExportPdfButton";
+
 const BUTTON_PRIMARY =
   "rounded-lg bg-sky-600 px-4 py-2 text-sm text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-40";
 const BUTTON_OUTLINE =
@@ -214,7 +216,7 @@ export default function TranslationQuiz({ lesson }: { lesson: Lesson }) {
   return (
     <div className="mx-auto w-full px-4 py-6">
       {lesson.title && <h1 className={LESSON_TITLE}>{lesson.title}</h1>}
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <label className="text-sm">
           <input
             type="checkbox"
@@ -225,7 +227,15 @@ export default function TranslationQuiz({ lesson }: { lesson: Lesson }) {
           />{" "}
           Xáo trộn câu
         </label>
+
+        {/* Nút xuất file PDF 3 cột */}
+        <ExportPdfButton
+          lesson={lesson}
+          title={lesson.title}
+          className={BUTTON_OUTLINE}
+        />
       </div>
+
       <Session
         key={`${lesson.id}-${shuffled}`}
         lesson={lesson}
