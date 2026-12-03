@@ -12,8 +12,13 @@ const n = (s: string) =>
 type FillItem = Extract<Item, { 0: "f" }>;
 type St = { v: string[]; ok?: boolean; show?: boolean };
 
+// Khi chữ đứng một mình (ví dụ ô từ trong bài sắp xếp câu), thư viện không có ngữ cảnh
+// nên hay đọc sai (了 → liǎo). Ghi đè pinyin cho các chữ đơn hay gặp ở đây.
+const SOLO: Record<string, string> = { 了: "le", 着: "zhe", 的: "de", 得: "de" };
+
 // Chữ Hán kèm pinyin (ruby). Chuỗi đầu vào là dữ liệu tĩnh của mình nên an toàn.
 function Zh({ t, py }: { t: string; py: boolean }) {
+  const rb = SOLO[t] ? `<ruby>${t}<rt>${SOLO[t]}</rt></ruby>` : html(t);
   return (
     <span
       lang="zh-CN"
@@ -22,7 +27,7 @@ function Zh({ t, py }: { t: string; py: boolean }) {
           ? "[&_rt]:text-[0.5em] [&_rt]:font-normal [&_rt]:text-sky-700"
           : "[&_rt]:hidden"
       }
-      dangerouslySetInnerHTML={{ __html: html(t) }}
+      dangerouslySetInnerHTML={{ __html: rb }}
     />
   );
 }
@@ -32,7 +37,7 @@ const fiClass =
 
 export default function OnTapNguPhap() {
   const [ex, setEx] = useState(0);
-  const [py, setPy] = useState(true);
+  const [py, setPy] = useState(false);
   const [st, setSt] = useState<Record<string, St>>({});
 
   const E = EXS[ex];

@@ -47,7 +47,7 @@ export const MAIN_NAV = [
   {
     id: "dochieusc",
     label: "Đọc hiểu SC",
-    href: "/dochieusc",
+    href: "/dochieusc/noidungontap",
   },
   // {
   //   id: "about",
