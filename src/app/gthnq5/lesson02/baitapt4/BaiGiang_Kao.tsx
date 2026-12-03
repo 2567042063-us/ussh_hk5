@@ -110,25 +110,6 @@ function Highlight({ text }: { text: string }) {
   );
 }
 
-function Chevron({ open }: { open: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      className={`h-5 w-5 shrink-0 transition-transform ${
-        open ? "rotate-180" : ""
-      }`}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M5 8l5 5 5-5" />
-    </svg>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /*  PHẦN 1: NỘI DUNG GIẢNG                                             */
 /* ------------------------------------------------------------------ */
@@ -225,7 +206,7 @@ function Exercise() {
   const score = states.filter((s, i) => s.checked && isCorrect(i)).length;
 
   return (
-    <section>
+    <section className="mt-5">
       <div className="mb-1 flex flex-wrap items-center justify-between gap-3 p-4">
         <div>
           <p className="text-base font-semibold text-stone-900">
@@ -257,7 +238,7 @@ function Exercise() {
           return (
             <li
               key={i}
-              className="rounded-sm border border-stone-200 bg-white p-4"
+              className="mb-3 w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50"
             >
               <div className="mb-3 flex items-center gap-3">
                 <span className="text-md w-3 shrink-0 pt-1 text-right font-semibold text-stone-400">
@@ -351,19 +332,18 @@ function Exercise() {
                 <button
                   onClick={() => update(i, { revealed: !s.revealed })}
                   aria-expanded={s.revealed}
-                  className="ml-auto flex items-center gap-1 rounded-lg border border-stone-300 bg-stone-100 px-4 py-2 text-sm text-stone-800 hover:bg-stone-200"
+                  className="ml-auto text-sm text-sky-700 hover:underline"
                 >
                   {s.revealed ? "Ẩn đáp án" : "Xem đáp án"}
-                  <Chevron open={s.revealed} />
                 </button>
               </div>
 
               {s.revealed && (
-                <div className="mt-4 rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <div className="mt-4 rounded-sm bg-stone-50 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                     Đáp án
                   </p>
-                  <p className="mt-1 text-2xl text-stone-900">
+                  <p className="ztai__zh mt-1 text-2xl text-stone-900">
                     <Highlight text={q.answer + "。"} />
                   </p>
 

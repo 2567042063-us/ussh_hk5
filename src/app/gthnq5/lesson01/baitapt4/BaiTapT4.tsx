@@ -558,7 +558,7 @@ function Exercise2() {
 
               {/* Đáp án */}
               {s.revealed && (
-                <div className="mt-4 rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <div className="mt-4 rounded-sm border border-stone-200 bg-stone-50 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                     Đáp án
                   </p>

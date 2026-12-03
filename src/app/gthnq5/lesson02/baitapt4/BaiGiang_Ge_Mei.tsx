@@ -359,7 +359,7 @@ function GmExerciseBlock() {
           return (
             <li
               key={i}
-              className="rounded-sm border border-stone-200 bg-white p-4"
+              className="mb-3 w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50"
             >
               <div className="mb-3 flex items-center gap-3">
                 <span className="w-4 shrink-0 pt-0 text-right text-xl font-semibold text-stone-400">
@@ -450,14 +450,14 @@ function GmExerciseBlock() {
                 <button
                   onClick={() => update(i, { revealed: !s.revealed })}
                   aria-expanded={s.revealed}
-                  className="ml-auto rounded-lg border border-stone-300 bg-stone-100 px-4 py-2 text-sm text-stone-800 hover:bg-stone-200"
+                  className="ml-auto text-sm text-sky-700 hover:underline"
                 >
                   {s.revealed ? "Ẩn đáp án" : "Xem đáp án"}
                 </button>
               </div>
 
               {s.revealed && (
-                <div className="mt-4 rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <div className="mt-4 rounded-sm bg-stone-50 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                     Đáp án
                   </p>

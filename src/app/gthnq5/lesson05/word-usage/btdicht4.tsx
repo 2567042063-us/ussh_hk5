@@ -185,7 +185,7 @@ export default function TranslationExercises() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl p-4">
+    <div className="mx-auto p-4">
       {EXERCISE_DATA.map((section, idx) => (
         <div key={idx} className="mb-8">
           <h2 className="mb-3 text-xl font-semibold text-sky-800">
@@ -200,13 +200,15 @@ export default function TranslationExercises() {
                 className="mb-3 w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50"
               >
                 <div className="text-stone-800">{item.question}</div>
-                <button
-                  type="button"
-                  onClick={() => toggleAnswer(item.id)}
-                  className="mt-2 text-sm text-sky-700 hover:underline"
-                >
-                  {isOpen ? "Ẩn đáp án" : "Hiện đáp án"}
-                </button>
+                <div className="text-right">
+                  <button
+                    type="button"
+                    onClick={() => toggleAnswer(item.id)}
+                    className="ml-auto mt-2 text-sm text-sky-700 hover:underline"
+                  >
+                    {isOpen ? "Ẩn đáp án" : "Xem đáp án"}
+                  </button>
+                </div>
                 {isOpen && (
                   <div className="mt-1">
                     <div className="ztai__zh text-2xl text-stone-800">

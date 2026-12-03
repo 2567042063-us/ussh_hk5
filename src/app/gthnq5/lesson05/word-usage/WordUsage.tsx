@@ -2,6 +2,8 @@
 
 import { JSX, useMemo, useState } from "react";
 
+import BaiTapShiZaiDiQue from "./BaiTap_ShiZai_DiQue";
+import BaiTapYongBuZhao from "./BaiTap_YongBuZhao";
 import BtDichT4 from "./btdicht4";
 
 // ===== DỮ LIỆU =====
@@ -754,12 +756,14 @@ function MCTab() {
             })}
           </div>
           {!done(i) && (
-            <button
-              onClick={() => setShown({ ...shown, [i]: true })}
-              className="mt-2 text-sm text-sky-700 hover:underline"
-            >
-              Xem đáp án
-            </button>
+            <div className="text-right">
+              <button
+                onClick={() => setShown({ ...shown, [i]: true })}
+                className="mt-2 text-sm text-sky-700 hover:underline"
+              >
+                Xem đáp án
+              </button>
+            </div>
           )}
           {done(i) && (
             <div className="mt-3 text-lg text-stone-800">
@@ -1019,12 +1023,14 @@ function TrTab() {
           <div className="text-stone-800">
             {i + 1}. {v}
           </div>
-          <button
-            onClick={() => setOpen({ ...open, [i]: !open[i] })}
-            className="mt-2 text-sm text-sky-700 hover:underline"
-          >
-            {open[i] ? "Ẩn đáp án" : "Xem đáp án"}
-          </button>
+          <div className="text-right">
+            <button
+              onClick={() => setOpen({ ...open, [i]: !open[i] })}
+              className="mt-2 text-sm text-sky-700 hover:underline"
+            >
+              {open[i] ? "Ẩn đáp án" : "Xem đáp án"}
+            </button>
+          </div>
           {open[i] && (
             <div className="mt-1">
               <div className="text-lg text-stone-800">
@@ -1087,14 +1093,10 @@ function ListTab() {
   );
 }
 
-// ===== 7-8. TAB TRỐNG (nội dung thêm sau) =====
-const Empty = ({ name }: { name: string }) => (
-  <div className="rounded-xl border border-dashed border-stone-300 bg-white p-10 text-center text-stone-400">
-    {name}: chưa có nội dung
-  </div>
-);
+// ===== 7-8-9. bt cô ChT =====
 const BtDichTab = () => <BtDichT4 />;
-const BtDienTuTab = () => <Empty name="bt điền từ" />;
+const BtShiZaiDiQueTab = () => <BaiTapShiZaiDiQue />;
+const BtYongBuZhaoTab = () => <BaiTapYongBuZhao />;
 
 // ===== APP =====
 const TABS: [string, () => JSX.Element][] = [
@@ -1105,7 +1107,8 @@ const TABS: [string, () => JSX.Element][] = [
   ["Đặt từ", PlaceTab],
   ["Dịch", TrTab],
   ["BT dịch (t4)", BtDichTab],
-  ["BT điền từ (t4)", BtDienTuTab],
+  ["BT điền từ: “实在” 还是 “的确 (t4)", BtShiZaiDiQueTab],
+  ["BT điền từ: 用不着 (t4)", BtYongBuZhaoTab],
 ];
 
 export default function App() {
