@@ -67,6 +67,9 @@ const points: GrammarPoint[] = [
     notes: [
       "Không nói: *楼上下来了王老师。 → Phải nói: 楼上下来了一个人。",
       "Tân ngữ là danh từ không xác định: 一个人, 一辆出租车, 两个学生…",
+      "So sánh 楼下走上来一个人 và 楼下上来一个人: ",
+      "  ↳ 楼下走上来一个人 __ nhấn mạnh hành động đi bộ (走) và hướng di chuyển lên phía người nói (上来).",
+      "  ↳ 楼下上来一个人 __ nhấn mạnh sự xuất hiện và hướng di chuyển lên phía người nói (上来).",
     ],
   },
   {

@@ -117,7 +117,7 @@ export const idiomsList = [
     title: "身强力壮",
     pinyin: "Shēn qiáng lì zhuàng",
     meaning:
-      "THÂN CƯỜNG LỰC TRÁNG<br /> Sức dài vai rộng<br />Thân thể khỏe mạnh, lực lượng dồi dào.",
+      "THÂN CƯỜNG LỰC TRÁNG<br /> Sức dài vai rộng<br />Thân thể khỏe mạnh, sức lực dồi dào.",
     example: "",
   },
   {

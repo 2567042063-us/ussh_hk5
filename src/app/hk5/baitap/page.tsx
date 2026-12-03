@@ -18,7 +18,10 @@ const btNptc1aHrefs = [
     name: "nptc1a __ sắp xếp câu",
     href: "/hk5/baitap/nptc1a-sxc",
   },
-
+  {
+    name: "nptc1a __ tổng hợp",
+    href: "/hk5/baitap/nptc1a-tonghop",
+  },
   {
     name: "〔 draft 〕 ccad __ 第十七课翻译练习",
     href: "/hk5/baitap/ccad-dich01",
