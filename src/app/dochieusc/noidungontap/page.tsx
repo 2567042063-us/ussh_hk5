@@ -18,14 +18,31 @@ export default function Page() {
             <tbody>
               <tr>
                 <td className="flex flex-col gap-4 text-slate-800 dark:text-slate-200">
-                  <p>- Điền từ/cụm từ vào chỗ trống</p>
-                  <p>- Chọn giải thích đúng cho các từ ngữ được gạch chân</p>
+                  <p>
+                    -{" "}
+                    <span className="text-rose-700 dark:text-rose-300">
+                      Điền khuyết (từ/cụm từ)
+                    </span>{" "}
+                    vào chỗ trống (từ cho sẵn; số từ # số ô trống) 《 nội dung
+                    trong bài 》
+                  </p>
+                  <p>
+                    -{" "}
+                    <span className="text-rose-700 dark:text-rose-300">
+                      Trắc nghiệm
+                    </span>{" "}
+                    _ chọn giải thích đúng cho các từ ngữ được gạch chân. 《 nội
+                    dung trong bài 》
+                  </p>
                   <p>
                     - Dựa vào nội dung bài đọc chọn đáp án đúng, phán đoán đúng
                     sai, điền từ ngữ/thông tin phù hợp… <br />
-                    (2-3 đoạn văn, 400-500 chữ/đoạn)
+                    {/* (2-3 đoạn văn, 400-500 chữ/đoạn) */}
                   </p>
-                  <p className="text-rose-700 dark:text-rose-300">
+                  <p className="text-orange-700 dark:text-orange-300">
+                    5 đoạn: 2 trong sách; 3 bên ngoài
+                  </p>
+                  <p className="text-orange-700 dark:text-orange-300">
                     (Ôn tập đơn nguyên 2, 3)
                   </p>
                 </td>

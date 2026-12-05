@@ -295,8 +295,12 @@ function MCTab({ items }: { items: MC[] }) {
                   >
                     <span>
                       {L[j]}. {zh}
-                      {picked && j === m.a && "  ✓"}
-                      {picked && sel[i] === j && j !== m.a && "  ✗"}
+                      {picked && j === m.a && (
+                        <span className="ml-3 text-green-700">✓</span>
+                      )}
+                      {picked && sel[i] === j && j !== m.a && (
+                        <span className="ml-3 text-red-700">✗</span>
+                      )}
                     </span>
                     {picked && (
                       <>
