@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useEffect, useState } from "react";
+import { Fragment, JSX, useEffect, useState } from "react";
 
 import { CATEGORIES, WORDS, type Word } from "./familyWordsData";
 
@@ -75,22 +75,45 @@ function TableTab({ words }: { words: Word[] }) {
                 </td>
               </tr>
               {rows.map((r, i) => (
-                <tr key={r.zh} className={i % 2 ? "bg-stone-50" : "bg-white"}>
-                  <td className="ztai__zh px-3 py-2 text-2xl text-stone-900">
-                    {r.zh}
-                  </td>
-                  <td className="ztai__py px-3 py-2 text-stone-500">{r.py}</td>
-                  <td className="ztai__vi px-3 py-2 text-stone-800">{r.vi}</td>
-                  <td className="px-3 py-2 text-xs text-stone-500">
-                    {r.ext ? (
-                      <span className="rounded bg-stone-200 px-1.5 py-0.5 text-stone-600">
-                        mở rộng
-                      </span>
-                    ) : (
-                      r.src
-                    )}
-                  </td>
-                </tr>
+                <Fragment key={r.zh}>
+                  <tr
+                    className={i % 2 ? "bg-stone-50" : "bg-white"}
+                  >
+                    <td className="ztai__zh px-3 py-2 text-2xl text-stone-900">
+                      {r.zh}
+                    </td>
+                    <td className="ztai__py px-3 py-2 text-stone-500">
+                      {r.py}
+                    </td>
+                    <td className="ztai__vi px-3 py-2 text-stone-800">
+                      {r.vi}
+                    </td>
+                    <td className="px-3 py-2 text-xs text-stone-500">
+                      {r.ext ? (
+                        <span className="rounded bg-stone-200 px-1.5 py-0.5 text-stone-600">
+                          mở rộng
+                        </span>
+                      ) : (
+                        r.src
+                      )}
+                    </td>
+                  </tr>
+                  {r.example && (
+                    <tr
+                      className={i % 2 ? "bg-stone-50" : "bg-white"}
+                    >
+                      <td
+                        colSpan={4}
+                        className="border-t border-stone-100 px-3 py-2"
+                      >
+                        <div
+                          className="text-sm text-stone-600"
+                          dangerouslySetInnerHTML={{ __html: r.example }}
+                        />
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
               ))}
             </tbody>
           ))}

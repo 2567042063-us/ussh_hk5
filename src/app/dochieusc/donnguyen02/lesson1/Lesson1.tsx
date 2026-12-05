@@ -20,7 +20,7 @@ const lesson: Lesson = {
       {
         zh: "整理房间,去超市给公婆买礼物。",
         py: "Zhěnglǐ fángjiān, qù chāoshì gěi gōngpó mǎi lǐwù.",
-        vi: "Dọn dẹp phòng ốc, đi siêu thị mua quà cho bố mẹ chồng.",
+        vi: "Dọn dẹp nhà cửa, đi siêu thị mua quà cho bố mẹ chồng.",
       },
       {
         zh: "孩子穿着一身漂亮的新衣服,在她身边跑来跑去,非常兴奋地等待着。",
@@ -173,6 +173,13 @@ const lesson: Lesson = {
       syn: "哭, 掉眼泪",
     },
     {
+      zh: "打架",
+      py: "dǎjià",
+      hv: "đả giá",
+      vi: "đánh nhau",
+      syn: "",
+    },
+    {
       zh: "神态",
       py: "shéntài",
       hv: "thần thái",
@@ -193,6 +200,13 @@ const lesson: Lesson = {
       hv: "đoàn viên phạn",
       vi: "bữa cơm đoàn viên",
       syn: "年夜饭",
+    },
+    {
+      zh: "称呼",
+      py: "chēnghu",
+      hv: "xưng hô",
+      vi: "gọi; xưng hô; gọi là; ",
+      syn: "叫",
     },
   ],
   usage: {
@@ -499,7 +513,7 @@ const lesson: Lesson = {
       py: "Háizi pǎo lái pǎo qù, suǒyǐ hěn xīngfèn.",
       vi: "Đứa bé chạy tới chạy lui nên rất hào hứng.",
       a: false,
-      why: "Nhân quả bị đảo: bé hào hứng chờ đi nên mới chạy tới chạy lui, không phải chạy rồi mới hào hứng.",
+      why: "Bé hào hứng chờ đi nên mới chạy tới chạy lui, không phải chạy rồi mới hào hứng.",
     },
     {
       q: "她是一位家庭妇女,每天只是在家做家务。",

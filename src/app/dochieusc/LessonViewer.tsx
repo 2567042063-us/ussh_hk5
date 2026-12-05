@@ -1,6 +1,7 @@
 "use client";
 
 import { JSX, useState } from "react";
+import { CornerDownRight } from "lucide-react";
 
 /* ---------- Kiểu dữ liệu ---------- */
 export type Sent = { zh: string; py: string; vi: string };
@@ -346,7 +347,7 @@ function TFTab({ items }: { items: TF[] }) {
         return (
           <div
             key={i}
-            className={`rounded-lg border px-4 py-3 ${!picked ? "border-stone-200 bg-white" : ok ? "border-emerald-200 bg-emerald-50" : "border-stone-400 bg-stone-100"}`}
+            className={`rounded-lg border px-4 py-3 ${!picked ? "border-stone-200 bg-white" : ok ? "border-emerald-200 bg-emerald-50" : "border-red-200 bg-red-50"}`}
           >
             <div className="flex items-center justify-between gap-3">
               <p className="text-stone-900">
@@ -358,9 +359,9 @@ function TFTab({ items }: { items: TF[] }) {
                     key={String(b)}
                     disabled={picked}
                     onClick={() => setSel({ ...sel, [i]: b })}
-                    className={`h-9 w-9 rounded-md border text-lg disabled:opacity-60 ${picked && b === t.a ? "border-emerald-500 bg-emerald-200 text-emerald-700" : "border-stone-300 hover:bg-sky-100"}`}
+                    className={`h-9 w-9 rounded-md border text-lg ${picked && b === t.a ? "border-cyan-700 bg-cyan-700 text-white" : "border-stone-300 hover:bg-sky-100 disabled:opacity-60"}`}
                   >
-                    {b ? "对" : "错"}
+                    {b ? "对" : "错"}{" "}
                   </button>
                 ))}
               </div>
@@ -368,15 +369,16 @@ function TFTab({ items }: { items: TF[] }) {
             {picked && (
               <>
                 <Gloss py={t.py} vi={t.vi} />
-                <p className="mt-2 text-sm text-stone-700">
-                  {ok ? (
+                <p className="mt-2 flex items-center text-sm text-sky-700">
+                  {/* {ok ? (
                     <span className="font-medium text-emerald-600">Đúng. </span>
                   ) : (
                     <span className="font-medium text-rose-600">Sai. </span>
-                  )}
+                  )} */}
+                  <CornerDownRight className="mr-2 h-4 w-4" />
                   <span className="font-medium">
                     {ok ? "" : ` — đáp án: ${t.a ? "对" : "错"}. `}
-                  </span>
+                  </span>{" "}
                   {t.why}
                 </p>
               </>

@@ -71,10 +71,21 @@ export default function Page() {
         <div className="flex flex-col rounded-sm border border-cyan-800/20 p-3 dark:border-slate-700">
           <div className="border-b border-dashed border-cyan-800/20 py-1 last:border-0 dark:border-slate-700">
             <Link
+              href="/hk5/yuedu-2-1-guonian"
+              prefetch={false}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block px-5 text-slate-500 hover:text-yellow-500 dark:text-sky-400 dark:hover:text-yellow-300"
+            >
+              Đọc hiểu _ yuedu-2-1-guonian
+            </Link>
+          </div>
+          <div className="border-b border-dashed border-cyan-800/20 py-1 last:border-0 dark:border-slate-700">
+            <Link
               href="/hk5/yuedu/dy21-guonian"
               prefetch={false}
-              // target="_blank"
-              // rel="noopener noreferrer"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block px-5 text-slate-500 hover:text-yellow-500 dark:text-sky-400 dark:hover:text-yellow-300"
             >
               Đọc hiểu _ dy21-guonian
@@ -84,8 +95,8 @@ export default function Page() {
             <Link
               href="/hk5/yuedu/dy22-zouqinqi"
               prefetch={false}
-              // target="_blank"
-              // rel="noopener noreferrer"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block px-5 text-slate-500 hover:text-yellow-500 dark:text-sky-400 dark:hover:text-yellow-300"
             >
               Đọc hiểu _ dy22-zouqinqi
@@ -95,6 +106,8 @@ export default function Page() {
             <Link
               href="/hk5/self-study"
               prefetch={false}
+              target="_blank"
+              rel="noopener noreferrer"
               className="ml-3 text-lg text-sky-600 hover:text-yellow-600 dark:text-sky-300 dark:hover:text-yellow-400"
             >
               {`₊·*◟(˶╹̆ꇴ╹̆˵)◜‧*･`}
