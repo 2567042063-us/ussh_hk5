@@ -1,8 +1,11 @@
 import LessonLayout from "../../LessonLayout";
 import { demauhks5 } from "../../lessons/demauhks5";
-
-// import HskReading from "./HskReading";
+import HskReading from "./HskReading";
 
 export default function Page() {
-  return <LessonLayout lesson={demauhks5}>in progress</LessonLayout>;
+  return (
+    <LessonLayout lesson={demauhks5}>
+      <HskReading />
+    </LessonLayout>
+  );
 }

@@ -5,7 +5,7 @@ export const tuvung = {
   menu: [
     {
       id: "tuvung_family",
-      title: "家庭、亲戚",
+      title: "家庭称呼",
       href: "/dochieusc/tuvung/family",
     },
   ],

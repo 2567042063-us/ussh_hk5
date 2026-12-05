@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, JSX, useEffect, useState } from "react";
+import { Fragment, JSX, useEffect, useRef, useState } from "react";
 
 import { CATEGORIES, WORDS, type Word } from "./familyWordsData";
 
@@ -50,8 +50,8 @@ function TableTab({ words }: { words: Word[] }) {
         />
         <p className="text-sm text-stone-500">{shown.length} từ</p>
       </div>
-      <div className="overflow-x-auto rounded-lg border border-stone-200">
-        <table className="w-full text-left text-sm">
+      <div className="overflow-x-auto rounded-md border border-stone-200">
+        <table id="shengci23" className="w-full min-w-max text-left text-sm">
           <thead className="bg-stone-100 text-stone-700">
             <tr>
               {["Chữ Hán", "Pinyin", "Nghĩa tiếng Việt", "Nguồn"].map((h) => (
@@ -76,10 +76,8 @@ function TableTab({ words }: { words: Word[] }) {
               </tr>
               {rows.map((r, i) => (
                 <Fragment key={r.zh}>
-                  <tr
-                    className={i % 2 ? "bg-stone-50" : "bg-white"}
-                  >
-                    <td className="ztai__zh px-3 py-2 text-2xl text-stone-900">
+                  <tr className={i % 2 ? "bg-stone-50" : "bg-white"}>
+                    <td className="ztai__zh whitespace-nowrap px-3 py-2 text-2xl text-stone-900">
                       {r.zh}
                     </td>
                     <td className="ztai__py px-3 py-2 text-stone-500">
@@ -99,9 +97,7 @@ function TableTab({ words }: { words: Word[] }) {
                     </td>
                   </tr>
                   {r.example && (
-                    <tr
-                      className={i % 2 ? "bg-stone-50" : "bg-white"}
-                    >
+                    <tr className={i % 2 ? "bg-stone-50" : "bg-white"}>
                       <td
                         colSpan={4}
                         className="border-t border-stone-100 px-3 py-2"
@@ -138,6 +134,148 @@ type Game = {
   wrong: Word[];
 };
 
+const GAME_STORAGE_KEY = "dochieusc-family-words-game-v1";
+
+type SavedGame = {
+  version: 1;
+  deckKey: string;
+  limit: number;
+  queue: string[];
+  opts: string[];
+  picked: number | null;
+  right: number;
+  total: number;
+  wrong: string[];
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return (
+    Array.isArray(value) &&
+    value.every((item: unknown) => typeof item === "string")
+  );
+}
+
+function restoreWords(value: unknown, deck: Word[]): Word[] | null {
+  if (!isStringArray(value)) return null;
+
+  const wordByZh = new Map(deck.map((word) => [word.zh, word]));
+  const words = value.map((zh) => wordByZh.get(zh));
+  return words.every((word): word is Word => word !== undefined) ? words : null;
+}
+
+function restoreGame(
+  value: unknown,
+  deck: Word[],
+  deckKey: string,
+  limit: number,
+): Game | null {
+  if (!isRecord(value)) return null;
+
+  const { version, deckKey: savedDeckKey, limit: savedLimit } = value;
+  const { opts, picked, right, total } = value;
+  if (
+    version !== 1 ||
+    savedDeckKey !== deckKey ||
+    savedLimit !== limit ||
+    !isStringArray(opts) ||
+    typeof right !== "number" ||
+    !Number.isInteger(right) ||
+    right < 0 ||
+    typeof total !== "number" ||
+    !Number.isInteger(total) ||
+    total < right ||
+    (picked !== null &&
+      (typeof picked !== "number" ||
+        !Number.isInteger(picked) ||
+        picked < 0 ||
+        picked >= opts.length))
+  ) {
+    return null;
+  }
+
+  const queue = restoreWords(value.queue, deck);
+  const wrong = restoreWords(value.wrong, deck);
+  if (!queue || !wrong) return null;
+
+  const current = queue[0];
+  if (
+    (current && !opts.includes(current.vi)) ||
+    (!current && (picked !== null || opts.length > 0))
+  ) {
+    return null;
+  }
+
+  return {
+    queue,
+    opts,
+    picked,
+    right,
+    total,
+    wrong,
+  };
+}
+
+function readSavedGame(
+  deck: Word[],
+  deckKey: string,
+  limit: number,
+): Game | null {
+  let saved: string | null;
+  try {
+    saved = localStorage.getItem(GAME_STORAGE_KEY);
+  } catch (error) {
+    console.error("Không thể đọc tiến độ game đã lưu.", error);
+    return null;
+  }
+
+  if (!saved) return null;
+
+  let value: unknown;
+  try {
+    value = JSON.parse(saved);
+  } catch (error) {
+    console.error("Tiến độ game đã lưu không hợp lệ.", error);
+    clearSavedGame();
+    return null;
+  }
+
+  const game = restoreGame(value, deck, deckKey, limit);
+  if (!game) clearSavedGame();
+  return game;
+}
+
+function saveGame(game: Game, deckKey: string, limit: number) {
+  const saved: SavedGame = {
+    version: 1,
+    deckKey,
+    limit,
+    queue: game.queue.map((word) => word.zh),
+    opts: game.opts,
+    picked: game.picked,
+    right: game.right,
+    total: game.total,
+    wrong: game.wrong.map((word) => word.zh),
+  };
+
+  try {
+    localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify(saved));
+  } catch (error) {
+    console.error("Không thể lưu tiến độ game.", error);
+  }
+}
+
+function clearSavedGame() {
+  try {
+    localStorage.removeItem(GAME_STORAGE_KEY);
+  } catch (error) {
+    console.error("Không thể xóa tiến độ game đã lưu.", error);
+  }
+}
+
 function makeOpts(cur: Word, pool: Word[]): string[] {
   const seen = new Set([cur.vi]);
   const ds: string[] = [];
@@ -153,6 +291,7 @@ function makeOpts(cur: Word, pool: Word[]): string[] {
 
 function GameTab({ deck, limit }: { deck: Word[]; limit: number }) {
   const [g, setG] = useState<Game | null>(null);
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
   const deckKey = deck.map((w) => w.zh).join("|");
 
   const begin = (words: Word[]) =>
@@ -165,22 +304,42 @@ function GameTab({ deck, limit }: { deck: Word[]; limit: number }) {
       wrong: [],
     });
 
+  const reset = () => {
+    clearSavedGame();
+    begin(shuffle(deck).slice(0, limit === 0 ? deck.length : limit));
+  };
+
   // Khởi tạo sau khi mount (tránh lệch dữ liệu ngẫu nhiên giữa server và client)
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
-      const words = shuffle(deck).slice(0, limit === 0 ? deck.length : limit);
-      setG({
-        queue: words,
-        opts: words.length ? makeOpts(words[0], deck) : [],
-        picked: null,
-        right: 0,
-        total: 0,
-        wrong: [],
-      });
+      const savedGame = readSavedGame(deck, deckKey, limit);
+      if (savedGame) {
+        setG(savedGame);
+      } else {
+        const words = shuffle(deck).slice(0, limit === 0 ? deck.length : limit);
+        setG({
+          queue: words,
+          opts: words.length ? makeOpts(words[0], deck) : [],
+          picked: null,
+          right: 0,
+          total: 0,
+          wrong: [],
+        });
+      }
     }, 0);
 
     return () => window.clearTimeout(timeoutId);
   }, [deck, deckKey, limit]);
+
+  useEffect(() => {
+    if (g) saveGame(g, deckKey, limit);
+  }, [g, deckKey, limit]);
+
+  useEffect(() => {
+    if (g?.picked !== null && g?.picked !== undefined) {
+      nextButtonRef.current?.focus();
+    }
+  }, [g?.picked]);
 
   if (!g) return null;
   if (deck.length === 0)
@@ -248,12 +407,10 @@ function GameTab({ deck, limit }: { deck: Word[]; limit: number }) {
         )}
         <div className="flex flex-wrap justify-center gap-2">
           <button
-            onClick={() =>
-              begin(shuffle(deck).slice(0, limit === 0 ? deck.length : limit))
-            }
+            onClick={reset}
             className="rounded-full bg-sky-700 px-5 py-2 text-sm text-white hover:bg-sky-800"
           >
-            Chơi lại
+            Reset
           </button>
           {g.wrong.length > 0 && (
             <button
@@ -275,16 +432,22 @@ function GameTab({ deck, limit }: { deck: Word[]; limit: number }) {
         <p>
           Đúng {g.right}/{g.total}
         </p>
-        <p>Còn {g.queue.length} từ</p>
+        <div className="flex items-center gap-3">
+          <p>Còn {g.queue.length} từ</p>
+          <button
+            onClick={reset}
+            className="rounded-full border border-stone-300 px-3 py-1 text-sm text-stone-700 hover:bg-stone-100"
+          >
+            Reset
+          </button>
+        </div>
       </div>
-      <div className="w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
-        <p className="ztai__zh text-center text-7xl font-bold text-stone-900">
+      <div className="mb-30 w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
+        <p className="ztai__zh text-center text-3xl text-stone-900 md:text-5xl">
           {cur.zh}
         </p>
-        <p className="ztai__py mt-2 text-center text-xl text-stone-500">
-          {cur.py}
-        </p>
-        <div className="mt-6 grid gap-3">
+
+        <div className="mt-3 grid gap-3 md:mt-5">
           {g.opts.map((o, j) => {
             const done = g.picked !== null;
             const cls = !done
@@ -299,7 +462,7 @@ function GameTab({ deck, limit }: { deck: Word[]; limit: number }) {
                 key={j}
                 disabled={done}
                 onClick={() => pick(j)}
-                className={`ztai__vi w-full rounded-xl border px-4 py-4 text-center text-lg ${cls}`}
+                className={`ztai__vi text-md w-full rounded-xl border px-4 py-2 text-center ${cls}`}
               >
                 {o}
                 {done && o === cur.vi && (
@@ -314,11 +477,15 @@ function GameTab({ deck, limit }: { deck: Word[]; limit: number }) {
         </div>
         {g.picked !== null && (
           <div className="mt-4 space-y-3">
+            <p className="ztai__py mt-2 text-center text-xl text-sky-800">
+              {cur.py}
+            </p>
             <p className="text-center text-sm text-stone-500">
               {g.opts[g.picked] !== cur.vi && "Từ này sẽ được hỏi lại. "}
               {cur.ext ? "Từ mở rộng" : `Xuất hiện ở: ${cur.src}`}
             </p>
             <button
+              ref={nextButtonRef}
               onClick={next}
               className="w-full rounded-xl bg-sky-700 px-4 py-3 text-white hover:bg-sky-800"
             >
