@@ -61,6 +61,13 @@ export const WORDS: Word[] = [
     [
       ["老公", "lǎogōng", "chồng (cách gọi thân mật)"],
       ["老婆", "lǎopo", "vợ (cách gọi thân mật)"],
+      [
+        "那口子",
+        "nà kǒu zi",
+        "nhà tôi, ông xã, bà xã (khẩu ngữ chỉ vợ hoặc chồng)",
+        "",
+        "Ví dụ: 他们两口子感情真好。(Hai vợ chồng họ tình cảm thật tốt.)",
+      ],
       ["家庭主妇", "jiātíng zhǔfù", "bà nội trợ"],
     ],
     true,

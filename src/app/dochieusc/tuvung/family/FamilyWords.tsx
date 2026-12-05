@@ -2,6 +2,7 @@
 
 import { Fragment, JSX, useEffect, useRef, useState } from "react";
 
+import DistinguishWords from "./DistinguishWords";
 import { CATEGORIES, WORDS, type Word } from "./familyWordsData";
 
 /* ---------- Tiện ích ---------- */
@@ -511,6 +512,7 @@ export default function FamilyWords() {
   const tabs: { label: string; node: JSX.Element }[] = [
     { label: "Game ôn nghĩa", node: <GameTab deck={DECK} limit={GAME_SIZE} /> },
     { label: "Bảng từ", node: <TableTab words={DECK} /> },
+    { label: "Phân biệt từ", node: <DistinguishWords /> },
   ];
 
   return (
