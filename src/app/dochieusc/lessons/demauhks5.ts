@@ -1,6 +1,6 @@
 export const demauhks5 = {
   id: "demauhks5",
-  title: "汉语水平考试 HSK五级 答题指南",
+  title: "汉语水平考试HSK五级 答题指南",
   basePath: "/dochieusc/demauhks5/kaoshi01",
   menu: [
     {

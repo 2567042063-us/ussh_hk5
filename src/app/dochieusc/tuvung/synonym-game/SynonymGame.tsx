@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useEffect, useState } from "react";
+import { JSX, useState, useSyncExternalStore } from "react";
 
 import {
   ALL_GROUPS,
@@ -54,6 +54,22 @@ type State = {
   wrong: Group[];
 };
 
+const createState = (groups: Group[]): State => ({
+  queue: groups,
+  cur: groups.length ? makeQ(groups[0]) : null,
+  picked: null,
+  hint: false,
+  right: 0,
+  total: 0,
+  wrong: [],
+});
+
+const pickGroups = () =>
+  shuffle(ALL_GROUPS).slice(
+    0,
+    GAME_SIZE === 0 ? ALL_GROUPS.length : GAME_SIZE,
+  );
+
 function makeQ(g: Group): Q {
   const q = g.terms[Math.floor(Math.random() * g.terms.length)];
   const a = shuffle(g.terms.filter((t) => t.zh !== q.zh))[0];
@@ -74,35 +90,19 @@ function makeQ(g: Group): Q {
   return { g, q, a, opts: shuffle([a, ...ds]) };
 }
 
+const subscribe = () => () => {};
+
 function GameTab() {
-  const [s, setS] = useState<State | null>(null);
+  const isClient = useSyncExternalStore(subscribe, () => true, () => false);
+  return isClient ? <Game /> : null;
+}
 
-  const begin = (groups: Group[]) =>
-    setS({
-      queue: groups,
-      cur: groups.length ? makeQ(groups[0]) : null,
-      picked: null,
-      hint: false,
-      right: 0,
-      total: 0,
-      wrong: [],
-    });
+function Game() {
+  const [s, setS] = useState<State>(() => createState(pickGroups()));
 
-  const fresh = () =>
-    begin(
-      shuffle(ALL_GROUPS).slice(
-        0,
-        GAME_SIZE === 0 ? ALL_GROUPS.length : GAME_SIZE,
-      ),
-    );
+  const begin = (groups: Group[]) => setS(createState(groups));
+  const fresh = () => begin(pickGroups());
 
-  // Khởi tạo sau khi mount (tránh lệch dữ liệu ngẫu nhiên giữa server và client)
-  useEffect(() => {
-    fresh();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  if (!s) return null;
   const cur = s.cur;
 
   /* Màn hình kết quả */

@@ -197,7 +197,7 @@ export default function DistinguishWords() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 md:space-y-12 md:py-10">
+      <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 md:space-y-3 md:py-10">
         <section className="w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
           <h2 className="mb-2 flex items-center gap-2 text-xl font-bold text-slate-900">
             {/* <span className="inline-block h-6 w-2 rounded-full bg-indigo-600" /> */}

@@ -140,7 +140,7 @@ function Text({ lesson }: { lesson: Lesson }) {
             setAll(!all);
             setActive(null);
           }}
-          className="rounded-md border border-sky-300 px-3 py-1 text-sm text-sky-800 hover:bg-sky-50"
+          className="cursor-pointer rounded-md border border-sky-300 px-3 py-1 text-sm text-sky-800 hover:bg-sky-50"
         >
           {all ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}
         </button>
@@ -406,7 +406,7 @@ function FillTab({ items }: { items: Fill[] }) {
               allOn ? {} : Object.fromEntries(items.map((_, i) => [i, true])),
             )
           }
-          className="rounded-md border border-sky-300 px-3 py-1 text-sm text-sky-800 hover:bg-sky-50"
+          className="cursor-pointer rounded-md border border-sky-300 px-3 py-1 text-sm text-sky-800 hover:bg-sky-50"
         >
           {allOn ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}
         </button>
@@ -542,7 +542,7 @@ function OrderTab({ sents, answer }: { sents: Opt[]; answer: number[] }) {
       ))}
       <button
         onClick={() => setShow(!show)}
-        className="rounded-md border border-sky-300 px-3 py-1 text-sm text-sky-800 hover:bg-sky-50"
+        className="cursor-pointer rounded-md border border-sky-300 px-3 py-1 text-sm text-sky-800 hover:bg-sky-50"
       >
         {show ? "Ẩn đáp án" : "Xem đáp án"}
       </button>

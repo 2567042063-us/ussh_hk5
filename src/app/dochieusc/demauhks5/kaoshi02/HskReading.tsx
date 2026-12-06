@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Eye } from "lucide-react";
+
+import ToggleButton from "../../ToggleButton";
 
 type Sentence = { zh: string; py: string; vi: string };
 
@@ -414,45 +417,15 @@ const PASSAGES: Passage[] = [
   },
 ];
 
-const ZH_FONT =
-  '"KaiTi", "Kaiti SC", "STKaiti", "AR PL UKai CN", "Noto Serif SC", serif';
-
-function ToggleButton({
-  pressed,
-  onClick,
-  children,
-}: {
-  pressed: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={
-        "rounded-xl px-4 py-2 text-sm font-medium transition-colors " +
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 " +
-        (pressed
-          ? "bg-stone-600 text-white hover:bg-stone-700"
-          : "bg-stone-200 text-stone-600 hover:bg-stone-300")
-      }
-    >
-      {children}
-    </button>
-  );
-}
-
 export default function HskReading2() {
   const [activeId, setActiveId] = useState<string>(PASSAGES[0].id);
-  const [showPinyin, setShowPinyin] = useState(true);
-  const [showVi, setShowVi] = useState(true);
+  const [showPinyin, setShowPinyin] = useState(false);
+  const [showVi, setShowVi] = useState(false);
 
   const passage = PASSAGES.find((p) => p.id === activeId) ?? PASSAGES[0];
 
   return (
-    <main className="min-h-screen px-4 py-8 sm:px-6">
+    <main className="min-h-screen px-4">
       <div className="mx-auto">
         <nav aria-label="Chọn bài đọc" className="mb-4 flex flex-wrap gap-2">
           {PASSAGES.map((p) => {
@@ -471,9 +444,7 @@ export default function HskReading2() {
                     : "border-stone-300 bg-white text-stone-600 hover:bg-stone-50")
                 }
               >
-                <span style={{ fontFamily: ZH_FONT }} className="text-base">
-                  {p.title}
-                </span>
+                <span className="ztai__zh text-md">{p.title}</span>
                 <span className="ml-2 text-xs opacity-70">Câu {p.range}</span>
               </button>
             );
@@ -481,17 +452,26 @@ export default function HskReading2() {
         </nav>
 
         <section>
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-stone-200 pb-4">
-            <h2 className="text-2xl font-bold text-stone-700 sm:text-3xl">
+          <header className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b-2 border-stone-200 pb-4">
+            <h2 className="flex items-center text-2xl text-stone-700 sm:text-3xl">
               <span aria-hidden="true">📖 </span>
-              Bài đọc (课文)
+              <span className="ztai__zh ml-2 text-3xl">{passage.title}</span>
+              <span className="ml-3 font-sans text-sm font-normal text-stone-500">
+                {passage.titleVi}
+              </span>
             </h2>
             <div className="flex gap-3">
               <ToggleButton
                 pressed={showPinyin}
                 onClick={() => setShowPinyin((v) => !v)}
               >
-                <span aria-hidden="true">👁️ </span>Pinyin
+                <span aria-hidden="true">
+                  <Eye
+                    strokeWidth={2.5}
+                    className="inline h-4 w-4 text-gray-500"
+                  />{" "}
+                </span>
+                Pinyin
               </ToggleButton>
               <ToggleButton
                 pressed={showVi}
@@ -502,27 +482,14 @@ export default function HskReading2() {
             </div>
           </header>
 
-          <div className="mb-6 mt-8">
-            <h3
-              style={{ fontFamily: ZH_FONT }}
-              className="text-xl font-semibold text-stone-800"
-            >
-              {passage.title}
-              <span className="ml-3 font-sans text-sm font-normal text-stone-500">
-                {passage.titleVi}
-              </span>
-            </h3>
-          </div>
-
-          <div className="space-y-12">
+          <div className="space-y-3">
             {passage.paragraphs.map((para, pi) => (
-              <div key={pi} className="space-y-7">
+              <div key={pi} className="space-y-3">
                 {para.map((sen, si) => (
                   <div key={si}>
                     <p
                       lang="zh-CN"
-                      style={{ fontFamily: ZH_FONT }}
-                      className="text-2xl leading-relaxed text-stone-900 sm:text-3xl sm:leading-relaxed"
+                      className="ztai__zh text-2xl leading-relaxed text-stone-900 sm:text-2xl sm:leading-relaxed"
                     >
                       {sen.zh}
                     </p>
@@ -532,7 +499,7 @@ export default function HskReading2() {
                       </p>
                     )}
                     {showVi && (
-                      <p className="mt-1 text-lg leading-snug text-slate-600">
+                      <p className="mt-1 text-base leading-snug text-slate-600">
                         {sen.vi}
                       </p>
                     )}
