@@ -229,7 +229,13 @@ export const WORDS: Word[] = [
     [
       ["大家庭", "dàjiātíng", "đại gia đình"],
       ["小家庭", "xiǎojiātíng", "gia đình nhỏ (hai vợ chồng và con)"],
-      ["全家福", "quánjiāfú", "ảnh cả nhà"],
+      [
+        "全家福",
+        "quánjiāfú",
+        "ảnh cả nhà (bức ảnh cả nhà sum vầy hạnh phúc)",
+        "",
+        `过年的时候，我们全家人拍了一张全家福。(Guònián de shíhou, wǒmen quánjiārén pāile yī zhāng quánjiāfú.)→ Vào dịp Tết, cả nhà chúng tôi đã chụp một tấm ảnh gia đình.`,
+      ],
     ],
     true,
   ),

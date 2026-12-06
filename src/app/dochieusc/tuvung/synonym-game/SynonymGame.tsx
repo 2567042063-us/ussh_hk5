@@ -65,10 +65,7 @@ const createState = (groups: Group[]): State => ({
 });
 
 const pickGroups = () =>
-  shuffle(ALL_GROUPS).slice(
-    0,
-    GAME_SIZE === 0 ? ALL_GROUPS.length : GAME_SIZE,
-  );
+  shuffle(ALL_GROUPS).slice(0, GAME_SIZE === 0 ? ALL_GROUPS.length : GAME_SIZE);
 
 function makeQ(g: Group): Q {
   const q = g.terms[Math.floor(Math.random() * g.terms.length)];
@@ -93,7 +90,11 @@ function makeQ(g: Group): Q {
 const subscribe = () => () => {};
 
 function GameTab() {
-  const isClient = useSyncExternalStore(subscribe, () => true, () => false);
+  const isClient = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   return isClient ? <Game /> : null;
 }
 
@@ -180,14 +181,14 @@ function Game() {
 
   /* Màn hình câu hỏi */
   return (
-    <div>
+    <div className="max-w-130 mx-auto w-full">
       <div className="mb-2 flex items-center justify-between text-stone-500">
         <p>
           Đúng {s.right}/{s.total}
         </p>
         <p>Còn {s.queue.length} nhóm</p>
       </div>
-      <div className="mb-30 w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
+      <div className="mb-30 rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
         <p className="text-center text-sm text-stone-500">
           Chọn từ đồng nghĩa / gần nghĩa với
         </p>

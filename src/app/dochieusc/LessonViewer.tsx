@@ -199,7 +199,7 @@ function Text({ lesson }: { lesson: Lesson }) {
 function VocabTab({ v }: { v: Vocab[] }) {
   return (
     <div className="overflow-x-auto rounded-lg border border-stone-200">
-      <table className="w-full text-left text-sm">
+      <table className="w-full min-w-max text-left text-sm">
         <thead className="bg-stone-100 text-stone-700">
           <tr>
             {[
@@ -218,7 +218,7 @@ function VocabTab({ v }: { v: Vocab[] }) {
         <tbody>
           {v.map((r, i) => (
             <tr key={r.zh} className={i % 2 ? "bg-stone-50" : "bg-white"}>
-              <td className="ztai__zh px-3 py-2 text-3xl text-stone-900">
+              <td className="ztai__zh px-3 py-2 text-2xl text-stone-900">
                 {r.zh}
               </td>
               <td className="px-3 py-2 text-stone-500">{r.py}</td>

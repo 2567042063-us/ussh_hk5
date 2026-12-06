@@ -428,7 +428,7 @@ function GameTab({ deck, limit }: { deck: Word[]; limit: number }) {
 
   /* Màn hình câu hỏi */
   return (
-    <div>
+    <div className="max-w-130 mx-auto w-full">
       <div className="mb-2 flex items-center justify-between text-stone-500">
         <p>
           Đúng {g.right}/{g.total}
@@ -443,7 +443,7 @@ function GameTab({ deck, limit }: { deck: Word[]; limit: number }) {
           </button>
         </div>
       </div>
-      <div className="mb-30 w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
+      <div className="mb-30 rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
         <p className="ztai__zh text-center text-3xl text-stone-900 md:text-5xl">
           {cur.zh}
         </p>

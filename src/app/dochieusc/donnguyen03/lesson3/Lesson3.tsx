@@ -108,6 +108,20 @@ const lesson: Lesson = {
   ],
   vocab: [
     {
+      zh: "吵闹",
+      py: "chǎonào",
+      hv: "sảo náo",
+      vi: "cãi om sòm; tranh cãi ầm ĩ",
+      syn: "",
+    },
+    {
+      zh: "不是A就是B",
+      py: "bú shì A jiù shì B",
+      hv: "",
+      vi: "không phải A thì là B, 不是吵就是闹,",
+      syn: "",
+    },
+    {
       zh: "容不下",
       py: "róng bu xià",
       hv: "dung bất hạ",
