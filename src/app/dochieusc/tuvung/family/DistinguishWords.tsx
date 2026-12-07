@@ -56,7 +56,7 @@ const terms = [
     py: "jiārén",
     meaning: "Người nhà, thành viên trong gia đình",
     badge: "Gia đình hạt nhân",
-    accent: "border-rose-500",
+    // accent: "border-rose-500",
     pinyinClass: "text-rose-600",
     badgeClass: "bg-rose-100 text-rose-700",
     description:
@@ -70,7 +70,7 @@ const terms = [
     py: "qīnrén",
     meaning: "Người thân, người ruột thịt",
     badge: "Giàu tình cảm",
-    accent: "border-amber-500",
+    // accent: "border-amber-500",
     pinyinClass: "text-amber-600",
     badgeClass: "bg-amber-100 text-amber-700",
     description:
@@ -86,7 +86,7 @@ const terms = [
     py: "qīnqi",
     meaning: "Họ hàng, bà con thân thích",
     badge: "Họ tộc nội/ngoại",
-    accent: "border-emerald-500",
+    // accent: "border-emerald-500",
     pinyinClass: "text-emerald-600",
     badgeClass: "bg-emerald-100 text-emerald-700",
     description:
@@ -100,7 +100,7 @@ const terms = [
     py: "shúrén",
     meaning: "Người quen",
     badge: "Quan hệ xã hội",
-    accent: "border-sky-500",
+    // accent: "border-sky-500",
     pinyinClass: "text-sky-600",
     badgeClass: "bg-sky-100 text-sky-700",
     description:
@@ -115,7 +115,7 @@ const terms = [
     py: "mòshēngrén",
     meaning: "Người lạ, người xa lạ",
     badge: "Trái nghĩa với 熟人",
-    accent: "border-slate-500",
+    // accent: "border-slate-500",
     pinyinClass: "text-slate-600",
     badgeClass: "bg-slate-200 text-slate-700",
     description:
@@ -199,7 +199,7 @@ export default function DistinguishWords() {
 
       <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 md:space-y-3 md:py-10">
         <section className="w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
-          <h2 className="mb-2 flex items-center gap-2 text-xl font-bold text-slate-900">
+          <h2 className="mb-2 mt-3 flex items-center gap-2 text-xl font-bold text-slate-900">
             {/* <span className="inline-block h-6 w-2 rounded-full bg-indigo-600" /> */}
             Thang đo mức độ gần gũi &amp; tình cảm
           </h2>
@@ -232,8 +232,8 @@ export default function DistinguishWords() {
           </div>
         </section>
 
-        <section className="space-y-6">
-          <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900">
+        <section className="mt-6 space-y-6">
+          <h2 className="mt-3 flex items-center gap-2 text-xl font-bold text-slate-900">
             <span className="inline-block h-6 w-1 bg-sky-600" />
             Phân tích chi tiết từng từ vựng
           </h2>
@@ -242,7 +242,8 @@ export default function DistinguishWords() {
             {terms.map((term) => (
               <article
                 key={term.zh}
-                className={`rounded-sm border-slate-200 bg-white p-5 shadow-lg shadow-slate-50 ${term.accent} ${term.zh === "陌生人" ? "md:col-span-2" : ""}`}
+                // w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50
+                className={`rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50 ${term.zh === "陌生人" ? "md:col-span-2" : ""}`}
               >
                 <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -283,7 +284,7 @@ export default function DistinguishWords() {
         </section>
 
         <section className="w-full rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
-          <div className="border-b border-slate-200 p-5 md:p-6">
+          <div className="border-b border-slate-200 pb-5 md:pb-6">
             <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900">
               {/* <span className="inline-block h-6 w-2 rounded-full bg-rose-500" /> */}
               Bảng phân biệt nhanh: 家人 vs 亲人 vs 亲戚
@@ -326,8 +327,8 @@ export default function DistinguishWords() {
             </table>
           </div>
         </section>
-        <section className="space-y-6">
-          <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900">
+        <section className="mt-6 space-y-6">
+          <h2 className="mt-3 flex items-center gap-2 text-xl font-bold text-slate-900">
             <span className="inline-block h-6 w-1 bg-sky-600" />
             <span className="ztai__zh text-3xl font-bold text-slate-900">
               走动
@@ -365,7 +366,7 @@ export default function DistinguishWords() {
           </table>
         </section>
 
-        <section className="rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
+        <section className="mt-6 rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50">
           <h2 className="mb-1 text-xl font-bold text-indigo-950">
             Luyện tập nhanh (Điền từ thích hợp)
           </h2>
