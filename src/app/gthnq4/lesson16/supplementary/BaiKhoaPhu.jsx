@@ -10,7 +10,7 @@ const P = [
     [
       "昨天我们到田芳家去做客。",
       "Zuótiān wǒmen dào Tián Fāng jiā qù zuòkè.",
-      "Hôm qua chúng tôi đến nhà Điền Phương làm khách.",
+      "Hôm qua chúng tôi đến nhà Điền Phương chơi.",
     ],
     [
       "去的时候,雨下{1|得}很大,不过我们一到田芳家雨就停了。",
@@ -39,14 +39,14 @@ const P = [
     [
       "田芳的爸爸妈妈一看我们来了,就走出来笑着说:“欢迎你们来我家做客,请到屋里坐吧。”",
       "Tián Fāng de bàba māma yí kàn wǒmen lái le, jiù zǒu chūlái xiào zhe shuō: “Huānyíng nǐmen lái wǒ jiā zuòkè, qǐng dào wū lǐ zuò ba.”",
-      "Bố mẹ Điền Phương vừa thấy chúng tôi đến liền bước ra, cười nói: “Chào mừng các cháu đến nhà làm khách, mời vào nhà ngồi nhé.”",
+      "Bố mẹ Điền Phương vừa thấy chúng tôi đến liền bước ra, cười nói: “《Chào mừng》 các cháu đến nhà bác chơi, 《mời》 vào nhà ngồi nha.”",
     ],
   ],
   [
     [
       "田芳给我们介绍了她的爸爸妈妈。",
       "Tián Fāng gěi wǒmen jièshào le tā de bàba māma.",
-      "Điền Phương giới thiệu bố mẹ cô ấy cho chúng tôi.",
+      "Điền Phương giới thiệu ba má cô ấy cho chúng tôi.",
     ],
   ],
   [
@@ -75,12 +75,12 @@ const P = [
     [
       "田芳说:“先参观参观我爸爸的书房吧。”",
       "Tián Fāng shuō: “Xiān cānguān cānguān wǒ bàba de shūfáng ba.”",
-      "Điền Phương nói: “Trước hết tham quan phòng sách của bố mình nhé.”",
+      "Điền Phương nói: “Trước hết tham quan phòng sách của ba mình xíu nha.”",
     ],
     [
       "她带着我们走进了她爸爸的书房。",
       "Tā dài zhe wǒmen zǒu jìn le tā bàba de shūfáng.",
-      "Cô ấy dẫn chúng tôi đi vào phòng sách của bố.",
+      "Cô ấy dẫn chúng tôi đi vào phòng sách của ba cô ấy.",
     ],
     [
       "房间不太大,周围摆着几个大书架。",
@@ -270,7 +270,7 @@ const V = [
     "去 / 到 + nơi + 做客 · 在…做客 · từ li hợp: 做过客, 做一次客",
     "周末我们去老师家做客。",
     "Zhōumò wǒmen qù lǎoshī jiā zuòkè.",
-    "Cuối tuần chúng tôi đến nhà thầy giáo làm khách.",
+    "Cuối tuần chúng tôi đến nhà thầy giáo chơi.",
     "拜访 bàifǎng: thăm viếng (trang trọng, có mục đích) · 串门儿 chuànménr: ghé nhà chơi (khẩu ngữ) · (trái nghĩa) 请客 qǐngkè / 待客 dàikè: mời khách",
     "做 zuò: làm · 客 kè: khách (客人, 客气, 客厅)",
   ],

@@ -36,7 +36,7 @@ export const lesson17 = {
     { id: "nguphap [draft]", title: "语法", href: "/gthnq4/lesson17/nguphap" },
     {
       id: "exercises",
-      title: "练习 [draft]",
+      title: "练习",
       href: "/gthnq4/lesson17/exercises",
     },
     {

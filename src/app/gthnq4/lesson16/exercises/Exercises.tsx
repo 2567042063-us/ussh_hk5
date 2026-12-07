@@ -22,16 +22,16 @@ type Tab = {
   options?: Opt[];
   items: Q[];
 };
-type Multi = {
-  q: string;
-  a: string[];
-  alt?: string[][];
-  word?: string;
-  py: string;
-  vi: string;
-  note: string;
-  warn?: string;
-};
+// type Multi = {
+//   q: string;
+//   a: string[];
+//   alt?: string[][];
+//   word?: string;
+//   py: string;
+//   vi: string;
+//   note: string;
+//   warn?: string;
+// };
 type Fix = {
   wrong: string;
   a: string;
@@ -95,6 +95,11 @@ const TAB3_A: Tab = {
     {
       q: "汉语{}学{}有意思。",
       a: ["越", "越"],
+      choices: [
+        { zh: "越", py: "yuè" },
+        { zh: "越来越", py: "yuèláiyuè" },
+      ],
+      pair: true,
       py: "Hànyǔ yuè xué yuè yǒu yìsi.",
       vi: "Tiếng Trung càng học càng thấy thú vị.",
       note: "越 + V + 越 + A: càng... càng...",
@@ -610,7 +615,9 @@ function MultiFillTab({ items }: { items: Q[] }) {
                   {checked && (
                     <div className="mt-3">
                       {overall[i] === "exact" ? (
-                        <p className="font-semibold text-emerald-700">Khớp đáp án.</p>
+                        <p className="font-semibold text-emerald-700">
+                          Khớp đáp án.
+                        </p>
                       ) : (
                         <p className="font-semibold text-rose-700">
                           Chưa đúng.
