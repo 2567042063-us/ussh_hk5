@@ -1,7 +1,7 @@
+import KewenLesson from "../../components/KewenLesson";
 import LessonLayout from "../../LessonLayout";
 import { lesson04 } from "../../lessons/lesson04";
 import { bai4_1_lixiang } from "../data-kewen";
-import Kewen from "../Kewen";
 
 const AUDIO_1 =
   "https://bh9cualrgy9xkq87.public.blob.vercel-storage.com/gthnq5/04_kewen1.mp3";
@@ -9,7 +9,7 @@ const AUDIO_1 =
 export default function Page() {
   return (
     <LessonLayout lesson={lesson04}>
-      <Kewen
+      <KewenLesson
         audio={AUDIO_1}
         paragraphs={bai4_1_lixiang}
         id="bai4-1"

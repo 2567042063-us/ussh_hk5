@@ -1,7 +1,4 @@
-export type Sentence = { zh: string; py: string; vi: string };
-export type Para = { kind?: "greet" | "sign"; s: Sentence[] };
-
-export const paragraphs: Para[] = [
+export const paragraphs: Para_gthnq5[] = [
   {
     kind: "greet",
     s: [{ zh: "爸爸妈妈：", py: "Bàba māma:", vi: "Gửi bố mẹ:" }],
@@ -250,7 +247,7 @@ export const paragraphs: Para[] = [
   },
 ];
 
-export const questions: Sentence[] = [
+export const questions: Sentence_gthnq5[] = [
   {
     zh: "玛丽现在在哪儿？",
     py: "Mǎlì xiànzài zài nǎr?",

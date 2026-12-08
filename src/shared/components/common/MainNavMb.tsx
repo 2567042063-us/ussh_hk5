@@ -43,7 +43,7 @@ export default function MainNavMb() {
       </div>
 
       <Transition appear show={isModalOpen} as={Fragment}>
-        <Dialog as="div" className="relative z-10" onClose={closeModal}>
+        <Dialog as="div" className="z-100 relative" onClose={closeModal}>
           <TransitionChild
             as={Fragment}
             enter="ease-out duration-300"

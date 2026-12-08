@@ -59,12 +59,12 @@ const P = [
     [
       "李四说:“8跟伤疤的‘疤’同音,不太好。我看6比较合适,六六大顺,你看行不行?”",
       "Lǐ Sì shuō: “Bā gēn shāngbā de ‘bā’ tóngyīn, bú tài hǎo. Wǒ kàn liù bǐjiào héshì, liùliù dàshùn, nǐ kàn xíng bu xíng?”",
-      "Lý Tứ nói: “8 đồng âm với chữ ‘ba’ trong ‘vết sẹo’, không hay lắm. Anh thấy 6 khá hợp, lục lục đại thuận, em thấy được không?”",
+      "Lý Tứ nói: “8 đồng âm với chữ ‘ba’ trong ‘vết sẹo’, không hay lắm. Anh thấy 6 khá hợp, LỤC LỤC ĐẠI THUẬN, em thấy được không?”",
     ],
     [
       "妻子说:“6和‘流’谐音,流氓、流浪,多难听。我看9这个数不错,你说呢?”",
       "Qīzi shuō: “Liù hé ‘liú’ xiéyīn, liúmáng, liúlàng, duō nántīng. Wǒ kàn jiǔ zhège shù búcuò, nǐ shuō ne?”",
-      "Vợ nói: “6 gần âm với ‘lưu’, lưu manh, lưu lạc, nghe khó chịu biết bao. Em thấy số 9 này không tồi, anh nói sao?”",
+      "Vợ nói: “6 gần âm với ‘lưu’, lưu manh, lưu lạc, nghe khó chịu biết bao. Em thấy số 9 này khá tốt, anh nói xem?”",
     ],
     [
       "李四说:“9好什么?九泉,人一死就说去了九泉。9又和‘救’谐音,救济、救命,都是不吉利的词。还是5吧,你看5怎么样?”",
@@ -149,7 +149,7 @@ const P = [
     [
       "李四说:“这个办法不错。”妻子写好10个数字,{6|把}纸团放在一起,随便抓了一个,打开一看……",
       "Lǐ Sì shuō: “Zhège bànfǎ búcuò.” Qīzi xiě hǎo shí ge shùzì, bǎ zhǐtuán fàng zài yìqǐ, suíbiàn zhuā le yí ge, dǎkāi yí kàn……",
-      "Lý Tứ nói: “Cách này không tồi.” Vợ viết xong 10 con số, gom các viên giấy lại một chỗ, bốc bừa một viên, mở ra xem……",
+      "Lý Tứ nói: 'Cách này khá tốt.' Vợ anh viết xong 10 con số, vò thành những viên giấy nhỏ và gom chúng lại với nhau, rồi tùy ý bốc một viên, mở ra xem thì…",
     ],
     ["妻子伤心地哭{7|了}。", "Qīzi shāngxīn de kū le.", "Vợ buồn bã khóc."],
   ],

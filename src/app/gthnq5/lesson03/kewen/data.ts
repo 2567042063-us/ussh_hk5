@@ -1,7 +1,4 @@
-export type Sentence = { zh: string; py: string; vi: string };
-export type Para = { kind?: "greet" | "sign"; s: Sentence[] };
-
-export const paragraphs: Para[] = [
+export const paragraphs: Para_gthnq5[] = [
   {
     s: [
       {
@@ -195,7 +192,7 @@ export const paragraphs: Para[] = [
   },
 ];
 
-export const questions: Sentence[] = [
+export const questions: Sentence_gthnq5[] = [
   {
     zh: "北京一年有几个季节？每个季节从几月到几月？你们国家呢？",
     py: "Běijīng yì nián yǒu jǐ ge jìjié? Měi ge jìjié cóng jǐ yuè dào jǐ yuè? Nǐmen guójiā ne?",

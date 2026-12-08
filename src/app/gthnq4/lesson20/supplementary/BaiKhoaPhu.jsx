@@ -92,7 +92,7 @@ const P8 = [
     [
       "老人觉得这位先生简直不懂道理，{6|就}说：“你的车夫是不错。可是，楚国在南边，你却要他赶着车往北跑，{7|怎么}能到得了楚国呢？”",
       "Lǎorén juéde zhè wèi xiānsheng jiǎnzhí bù dǒng dàolǐ, jiù shuō: “Nǐ de chēfū shì búcuò. Kěshì, Chǔguó zài nánbiān, nǐ què yào tā gǎn zhe chē wǎng běi pǎo, zěnme néng dào de liǎo Chǔguó ne?”",
-      "Cụ già thấy vị tiên sinh này thật không hiểu đạo lý, bèn nói: “Người đánh xe của ông không tồi. Nhưng nước Sở ở phía nam, ông lại bảo anh ta đánh xe chạy về phía bắc, sao đến được nước Sở chứ?”",
+      "Cụ già thấy vị tiên sinh này thật không hiểu đạo lý, bèn nói: “Người đánh xe của ông khá tốt. Nhưng nước Sở ở phía nam, ông lại bảo anh ta đánh xe chạy về phía bắc, sao đến được nước Sở chứ?”",
     ],
     [
       "大富翁听了老人的话，不高兴地说：“我们已经走{8|了}好几百里路了，怎么能再往回走呢？”",
@@ -115,9 +115,19 @@ const NOTES8 = [
   [2, "得", "—", "“跑得飞快” — 得 bổ ngữ trình độ: chạy nhanh như bay."],
   [3, "就", "—", "“看见……就叫……” — 就 nối hành động liền ngay sau."],
   [4, "快", "—", "“跑得很快” — tính từ đi sau 得, bổ ngữ trình độ."],
-  [5, "可", "但是", "可 = 可是 (nhưng), mang sắc thái khẩu ngữ; 但是 cũng đúng nhưng trang trọng hơn."],
+  [
+    5,
+    "可",
+    "但是",
+    "可 = 可是 (nhưng), mang sắc thái khẩu ngữ; 但是 cũng đúng nhưng trang trọng hơn.",
+  ],
   [6, "就", "—", "“觉得……就说……” — 就 nối tiếp hành động."],
-  [7, "怎么", "—", "“怎么能到得了呢?” — câu hỏi tu từ, 怎么 = làm sao, sao có thể."],
+  [
+    7,
+    "怎么",
+    "—",
+    "“怎么能到得了呢?” — câu hỏi tu từ, 怎么 = làm sao, sao có thể.",
+  ],
   [8, "了", "—", "“走了好几百里路” — 了 hoàn thành: đã đi được mấy trăm dặm."],
 ];
 
@@ -156,11 +166,31 @@ const C = [
   [
     "通知 Informing · Thông báo",
     [
-      ["女", "喂，是赵教授吗？", "Wèi, shì Zhào jiàoshòu ma?", "Alô, có phải giáo sư Triệu không ạ?"],
-      ["男", "我是赵文。你是哪位？", "Wǒ shì Zhào Wén. Nǐ shì nǎ wèi?", "Tôi là Triệu Văn. Bạn là ai?"],
+      [
+        "女",
+        "喂，是赵教授吗？",
+        "Wèi, shì Zhào jiàoshòu ma?",
+        "Alô, có phải giáo sư Triệu không ạ?",
+      ],
+      [
+        "男",
+        "我是赵文。你是哪位？",
+        "Wǒ shì Zhào Wén. Nǐ shì nǎ wèi?",
+        "Tôi là Triệu Văn. Bạn là ai?",
+      ],
       ["女", "我是小张。", "Wǒ shì Xiǎo Zhāng.", "Tôi là Tiểu Trương."],
-      ["男", "小张，有什么事儿吗？", "Xiǎo Zhāng, yǒu shénme shìr ma?", "Tiểu Trương, có việc gì không?"],
-      ["女", "请您明天上午参加一个会。", "Qǐng nín míngtiān shàngwǔ cānjiā yí ge huì.", "Mời thầy sáng mai tham gia một cuộc họp."],
+      [
+        "男",
+        "小张，有什么事儿吗？",
+        "Xiǎo Zhāng, yǒu shénme shìr ma?",
+        "Tiểu Trương, có việc gì không?",
+      ],
+      [
+        "女",
+        "请您明天上午参加一个会。",
+        "Qǐng nín míngtiān shàngwǔ cānjiā yí ge huì.",
+        "Mời thầy sáng mai tham gia một cuộc họp.",
+      ],
       ["男", "在什么地方？", "Zài shénme dìfang?", "Ở đâu ạ?"],
       ["女", "在三楼会议室。", "Zài sān lóu huìyìshì.", "Ở phòng họp tầng ba."],
       ["男", "几点？", "Jǐ diǎn?", "Mấy giờ?"],
@@ -450,9 +480,7 @@ export default function Lesson20BaiKhoaPhu() {
             <Sent key={i} zh={q[0]} py={q[1]} vi={q[2]} all={all} />
           ))}
 
-          <h2 className="ztai__zh mb-1 mt-8 text-2xl">
-            8 综合填空 · 南辕北辙
-          </h2>
+          <h2 className="ztai__zh mb-1 mt-8 text-2xl">8 综合填空 · 南辕北辙</h2>
           <div className="mb-3 flex flex-wrap gap-2">
             {ANS8.map((a, i) => (
               <span

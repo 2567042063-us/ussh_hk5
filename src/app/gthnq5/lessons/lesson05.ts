@@ -27,11 +27,11 @@ export const lesson05 = {
     },
     { id: "phonetic", title: "语音", href: "/gthnq5/lesson05/phonetic" },
     { id: "phrases", title: "词语", href: "/gthnq5/lesson05/phrases" },
-    // { id: "exercises", title: "练习", href: "/gthnq5/lesson05/exercises" },
-    // {
-    //   id: "supplementary",
-    //   title: "补充课文",
-    //   href: "/gthnq5/lesson05/supplementary",
-    // },
+    { id: "exercises", title: "练习", href: "/gthnq5/lesson05/exercises" },
+    {
+      id: "supplementary",
+      title: "补充课文",
+      href: "/gthnq5/lesson05/supplementary",
+    },
   ],
 } satisfies LessonConfig;

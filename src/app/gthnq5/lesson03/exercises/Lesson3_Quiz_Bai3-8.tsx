@@ -1274,7 +1274,7 @@ function OpenTab({ EX8A, EX8B }: { EX8A: Sit[]; EX8B: Say[] }) {
 // ===== Trang chính =====
 const KEYS = ["3", "4", "5", "6", "7", "8"];
 
-export default function Lesson1Quiz() {
+export default function Lesson3Quiz() {
   const [tab, setTab] = useState("3");
 
   const render = (k: string) => {
