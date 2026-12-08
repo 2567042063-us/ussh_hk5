@@ -80,6 +80,15 @@ export const LIST_USER: Group[] = [
   },
   {
     terms: [
+      U("媳妇", "xífù", "tức phụ", "vợ (khẩu ngữ); cũng có nghĩa con dâu"),
+      U("妻子", "qīzi", "thê tử", "vợ"),
+      A("老婆", "lǎopo", "lão bà", "vợ (thân mật, khẩu ngữ)"),
+      A("太太", "tàitai", "thái thái", "vợ, bà nhà (cách gọi lịch sự)"),
+    ],
+    note: "妻子 trung tính, dùng ở mọi hoàn cảnh; 媳妇 và 老婆 là khẩu ngữ (媳妇 còn có nghĩa “con dâu”); 太太 lịch sự, hay dùng khi nói về vợ người khác hoặc 我太太.",
+  },
+  {
+    terms: [
       U("团圆饭", "tuányuánfàn", "đoàn viên phạn", "bữa cơm đoàn viên"),
       U("年夜饭", "niányèfàn", "niên dạ phạn", "bữa cơm tất niên"),
     ],

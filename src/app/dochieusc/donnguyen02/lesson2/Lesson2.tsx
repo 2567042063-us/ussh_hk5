@@ -10,18 +10,18 @@ const lesson: Lesson = {
       {
         zh: "我们农村别的没有,就是亲戚多。",
         py: "Wǒmen nóngcūn bié de méiyǒu, jiù shì qīnqi duō.",
-        vi: "Nông thôn chúng tôi cái khác không có, chỉ được cái họ hàng nhiều.",
+        vi: "Nông thôn chúng tôi không có gì, chỉ có họ hàng nhiều.",
       },
       { zh: "有多少呢?", py: "Yǒu duōshao ne?", vi: "Nhiều bao nhiêu ư?" },
       {
         zh: "我一时半会儿也数不清。",
         py: "Wǒ yìshí bànhuìr yě shǔ bu qīng.",
-        vi: "Tôi nhất thời cũng không đếm xuể.",
+        vi: "Tôi nhất thời không thể đếm xuể.",
       },
       {
         zh: "记得我第一次带那个城里生城里长的媳妇回老家过年时,我给她讲了一晚上我家的亲戚,可她还是搞不清楚。",
         py: "Jìde wǒ dì-yī cì dài nàge chéng lǐ shēng chéng lǐ zhǎng de xífù huí lǎojiā guònián shí, wǒ gěi tā jiǎng le yì wǎnshang wǒ jiā de qīnqi, kě tā háishi gǎo bu qīngchu.",
-        vi: "Nhớ lần đầu tôi đưa cô vợ sinh ra lớn lên ở thành phố về quê ăn Tết, tôi kể cả buổi tối về họ hàng nhà tôi, vậy mà cô ấy vẫn không rõ.",
+        vi: "Nhớ lần đầu tôi đưa cô vợ sinh ra lớn lên ở thành phố về quê ăn Tết, tôi kể cả buổi tối về họ hàng nhà tôi, vậy mà cô ấy vẫn không sao nhớ hết được.",
       },
       {
         zh: "第二天一大早,我给她画了一张图,把我的亲戚关系列了出来。",
@@ -63,7 +63,7 @@ const lesson: Lesson = {
       {
         zh: "一天下来累得说话的劲儿都没有了。",
         py: "Yì tiān xiàlái lèi de shuōhuà de jìnr dōu méiyǒu le.",
-        vi: "Một ngày trôi qua mệt đến mức sức nói chuyện cũng không còn.",
+        vi: "Một ngày trôi qua mệt đến nỗi chẳng còn chút sức lực nào nói chuyện.",
       },
       {
         zh: "我媳妇对这些倒没抱怨。",
@@ -73,7 +73,7 @@ const lesson: Lesson = {
       {
         zh: "她最怕的是,有人亲亲热热地和她聊家常,而她却不知道怎么称呼对方。",
         py: "Tā zuì pà de shì, yǒu rén qīnqīn rèrè de hé tā liáo jiācháng, ér tā què bù zhīdào zěnme chēnghu duìfāng.",
-        vi: "Điều cô sợ nhất là có người thân mật trò chuyện với mình mà cô lại không biết xưng hô với họ thế nào.",
+        vi: "Điều cô sợ nhất là có người nhiệt tình trò chuyện với mình mà cô lại không biết xưng hô với họ thế nào.",
       },
       {
         zh: "晚上回来对着图找,怎么找也找不到。",
@@ -83,7 +83,7 @@ const lesson: Lesson = {
       {
         zh: "于是,我便指着图中的一个人说,这是我二舅的丈母娘的姐姐的外甥,我们该叫他“舅舅”。",
         py: "Yúshì, wǒ biàn zhǐzhe tú zhōng de yí gè rén shuō, zhè shì wǒ èr jiù de zhàngmuniáng de jiějie de wàisheng, wǒmen gāi jiào tā “jiùjiu”.",
-        vi: "Thế là tôi chỉ vào một người trên sơ đồ nói: đây là cháu ngoại của chị gái mẹ vợ cậu hai tôi, chúng ta nên gọi ông ấy là “cậu”.",
+        vi: "Thế là tôi chỉ vào một người trên sơ đồ nói: đây là con trai của chị gái mẹ vợ của cậu hai tôi, chúng ta nên gọi ông ấy là “cậu”.",
       },
       {
         zh: "哇!我媳妇惊叹道,这样连下去,所有的中国人都会是亲戚呢。",
@@ -603,7 +603,7 @@ const lesson: Lesson = {
   extras: [
     {
       kind: "qa",
-      label: "练习(四) Trả lời",
+      label: "练习(四) 回答问题",
       items: [
         {
           q: "我知道我家有多少亲戚吗?",
@@ -660,7 +660,7 @@ const lesson: Lesson = {
         [
           "亲戚亲戚,只有走动才能显示出“亲”来。",
           "Qīnqi qīnqi, zhǐyǒu zǒudong cái néng xiǎnshì chū “qīn” lái.",
-          "Họ hàng là họ hàng, có qua lại mới thể hiện ra chữ “thân”.",
+          "Họ hàng là họ hàng, có qua lại thăm hỏi mới thể hiện được “tình thân”.",
         ],
         [
           "我媳妇不怕辛苦,就怕不认识她的人和她聊家常。",
