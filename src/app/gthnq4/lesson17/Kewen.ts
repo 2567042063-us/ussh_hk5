@@ -11,9 +11,14 @@ export type Dialogue = {
   turns: Turn[];
 };
 
+export type ParagraphText = {
+  title: Sentence;
+  paragraphs: Sentence[][];
+};
+
 type Raw = [string, string, string];
 
-const MARY = { zh: "玛丽", vi: "Mary" };
+// const MARY = { zh: "玛丽", vi: "Mary" };
 const TIANFANG = { zh: "田芳", vi: "Điền Phương" };
 const MIKE = { zh: "麦克", vi: "Mike" };
 const WANG = { zh: "王老师", vi: "Thầy Vương" };
@@ -43,7 +48,7 @@ const raw1: Raw[][] = [
     [
       "晚会上我们要唱中文歌，用汉语讲故事，表演节目，品尝各国的特色菜。",
       "Wǎnhuì shang wǒmen yào chàng Zhōngwén gē, yòng Hànyǔ jiǎng gùshi, biǎoyǎn jiémù, pǐncháng gèguó de tèsè cài.",
-      "Trong buổi tối, chúng tôi sẽ hát bài hát tiếng Trung, kể chuyện bằng tiếng Hán, biểu diễn tiết mục, nếm thử các món đặc sắc của các nước.",
+      "Buổi tối, chúng tôi sẽ hát bài hát tiếng Trung, dùng tiếng Trung kể chuyện, biểu diễn tiết mục, nếm thử các món đặc sắc của các nước.",
     ],
     [
       "班长要求我们那天把自己亲手做的菜带到晚会上来，让大家品尝。",
@@ -122,9 +127,10 @@ const raw1: Raw[][] = [
   ],
 ];
 
-export const paragraphs: Sentence[][] = raw1.map((p) =>
-  p.map(([zh, py, vi]) => ({ zh, py, vi })),
-);
+export const paragraphs: ParagraphText = {
+  title: text1Title,
+  paragraphs: raw1.map((p) => p.map(s)),
+};
 
 export const text1: Sentence[][] = raw1.map((p) => p.map(s));
 

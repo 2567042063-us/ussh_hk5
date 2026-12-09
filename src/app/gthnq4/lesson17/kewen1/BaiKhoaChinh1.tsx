@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { paragraphs, type Sentence } from "../Kewen";
 
-const allIds = paragraphs.flatMap((paragraph, paragraphIndex) =>
+const allIds = paragraphs.paragraphs.flatMap((paragraph, paragraphIndex) =>
   paragraph.map((_, sentenceIndex) => `p${paragraphIndex}-${sentenceIndex}`),
 );
 
@@ -68,7 +68,14 @@ export default function Page() {
         </p>
 
         <article className="space-y-6">
-          {paragraphs.map((paragraph, paragraphIndex) => {
+          <h2 className="ztai__zh mb-1 text-center font-serif text-3xl text-stone-900">
+            {paragraphs.title.zh}
+          </h2>
+          <p className="mb-5 text-center text-sm text-stone-500">
+            {paragraphs.title.py} — {paragraphs.title.vi}
+          </p>
+
+          {paragraphs.paragraphs.map((paragraph, paragraphIndex) => {
             const opened = paragraph
               .map((sentence, sentenceIndex) => ({
                 sentence,

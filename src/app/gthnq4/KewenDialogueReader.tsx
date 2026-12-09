@@ -106,7 +106,7 @@ export default function DialogueReader({
                 type="button"
                 onClick={() => toggle("intro")}
                 aria-expanded={open.has("intro")}
-                className={`${sentenceButtonClass("intro")} !text-lg text-stone-600`}
+                className={`${sentenceButtonClass("intro")} text-lg! text-stone-600`}
               >
                 {intro.zh}
               </button>

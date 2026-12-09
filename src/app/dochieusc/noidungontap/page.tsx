@@ -10,12 +10,27 @@ export default function Page() {
         <div className="flex flex-col gap-1.5 rounded-sm border border-cyan-800/20 p-3 dark:border-slate-700">
           <p>NỘI DUNG ÔN TẬP - CẤU TRÚC ĐỀ THI</p>
           <table className="ztai__table">
-            <thead>
+            <tbody>
+              <tr>
+                <th>CUỐI KÌ</th>
+              </tr>
+              <tr>
+                <td>
+                  <p>- Điền từ/cụm từ vào chỗ trống</p>
+                  <p>- Chọn giải thích đúng cho các từ/cụm từ</p>
+                  <p>
+                    - Dựa vào nội dung bài đọc chọn đáp án đúng, phán đoán đúng
+                    sai, điền từ ngữ/thông tin phù hợp, trả lời câu hỏi… (3-4
+                    đoạn văn, 400-500 chữ/đoạn)
+                  </p>
+                  <p className="text-orange-700 dark:text-orange-300">
+                    (Ôn tập các đơn nguyên đã học: 2, 3, 4)
+                  </p>
+                </td>
+              </tr>
               <tr>
                 <th>GIỮA KÌ</th>
               </tr>
-            </thead>
-            <tbody>
               <tr>
                 <td className="flex flex-col gap-4 text-slate-800 dark:text-slate-200">
                   <p>
@@ -45,21 +60,6 @@ export default function Page() {
                   <p className="text-orange-700 dark:text-orange-300">
                     (Ôn tập đơn nguyên 2, 3)
                   </p>
-                </td>
-              </tr>
-              <tr>
-                <th>CUỐI KÌ</th>
-              </tr>
-              <tr>
-                <td>
-                  <p>- Điền từ/cụm từ vào chỗ trống</p>
-                  <p>- Chọn giải thích đúng cho các từ/cụm từ</p>
-                  <p>
-                    - Dựa vào nội dung bài đọc chọn đáp án đúng, phán đoán đúng
-                    sai, điền từ ngữ/thông tin phù hợp, trả lời câu hỏi… (3-4
-                    đoạn văn, 400-500 chữ/đoạn)
-                  </p>
-                  <p>(Ôn tập các đơn nguyên đã học: 2, 3, 4)</p>
                 </td>
               </tr>
             </tbody>

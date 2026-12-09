@@ -70,5 +70,10 @@ export const baitapq4 = {
       title: "nptc1a __ tổng hợp",
       href: "/gthnq4/baitap/nptc1a-tonghop",
     },
+    {
+      id: "dicht4",
+      title: "Bt dịch t4",
+      href: "/gthnq4/baitap/dicht4",
+    },
   ],
 } satisfies LessonConfig;
