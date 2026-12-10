@@ -1,5 +1,5 @@
-import LessonLayout from "../../LessonLayout";
-import { lesson02 } from "../../lessons/lesson02";
+import LessonLayout from "../../_components/LessonLayout";
+import { lesson02 } from "../../_lessons/lesson02";
 import PhanBietTuVung from "./PhanBietTuVung";
 
 export function generateMetadata() {

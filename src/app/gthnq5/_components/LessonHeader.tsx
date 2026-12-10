@@ -1,4 +1,4 @@
-import type { LessonHeaderConfig } from "./lessons/types";
+import type { LessonHeaderConfig } from "../_lessons/types";
 
 export default function LessonHeader({
   lesson,

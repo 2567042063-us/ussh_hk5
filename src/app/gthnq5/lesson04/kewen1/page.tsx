@@ -1,6 +1,6 @@
-import KewenLesson from "../../components/KewenLesson";
-import LessonLayout from "../../LessonLayout";
-import { lesson04 } from "../../lessons/lesson04";
+import KewenLesson from "../../_components/KewenLesson";
+import LessonLayout from "../../_components/LessonLayout";
+import { lesson04 } from "../../_lessons/lesson04";
 import { bai4_1_lixiang } from "../data-kewen";
 
 const AUDIO_1 =

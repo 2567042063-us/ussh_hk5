@@ -1,5 +1,5 @@
-import LessonLayout from "../../LessonLayout";
-import { lesson04 } from "../../lessons/lesson04";
+import LessonLayout from "../../_components/LessonLayout";
+import { lesson04 } from "../../_lessons/lesson04";
 import KewenQuestions from "./KewenQuestions";
 
 export function generateMetadata() {

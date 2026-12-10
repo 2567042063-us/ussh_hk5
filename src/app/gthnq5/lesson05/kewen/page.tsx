@@ -1,6 +1,7 @@
-import LessonLayout from "../../LessonLayout";
-import { lesson05 } from "../../lessons/lesson05";
-import Lesson5Kewen from "./Kewen";
+import KewenLesson from "../../_components/KewenLesson";
+import LessonLayout from "../../_components/LessonLayout";
+import { paragraphs, questions } from "../../_data/lesson05/kewen";
+import { lesson05 } from "../../_lessons/lesson05";
 
 export function generateMetadata() {
   return { title: "GTHN q5 - Bài 05 - 课文" };
@@ -9,7 +10,11 @@ export function generateMetadata() {
 export default function Page() {
   return (
     <LessonLayout lesson={lesson05}>
-      <Lesson5Kewen />
+      <KewenLesson
+        lessonNumber={5}
+        paragraphs={paragraphs}
+        questions={questions}
+      />
     </LessonLayout>
   );
 }

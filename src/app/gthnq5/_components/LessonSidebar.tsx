@@ -13,7 +13,7 @@ import {
 
 import { classNameActive } from "@shared/constant";
 
-import type { LessonConfig } from "./lessons/types";
+import type { LessonConfig } from "../_lessons/types";
 
 export default function LessonSidebar({
   children,

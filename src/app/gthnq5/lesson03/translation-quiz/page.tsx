@@ -1,7 +1,7 @@
 import TranslationQuiz from "@shared/components/quizdich/TranslationQuiz";
 
-import LessonLayout from "../../LessonLayout";
-import { lesson03 } from "../../lessons/lesson03";
+import LessonLayout from "../../_components/LessonLayout";
+import { lesson03 } from "../../_lessons/lesson03";
 import { paragraphs, questions } from "../kewen/data";
 
 const translationLesson: Lesson = {

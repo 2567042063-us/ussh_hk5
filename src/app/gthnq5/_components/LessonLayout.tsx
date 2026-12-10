@@ -1,9 +1,9 @@
 import Footer from "@shared/components/common/Footer";
 import Header from "@shared/components/common/Header";
 
+import { lessons } from "../_lessons";
+import type { LessonConfig } from "../_lessons/types";
 import LessonHeader from "./LessonHeader";
-import { lessons } from "./lessons";
-import type { LessonConfig } from "./lessons/types";
 import LessonSidebar from "./LessonSidebar";
 
 export default function LessonLayout({

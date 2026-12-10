@@ -90,7 +90,7 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "临了儿，他还送我好多书。",
         py: "Línliǎor, tā hái sòng wǒ hǎoduō shū.",
-        vi: "Cuối cùng, anh ấy còn tặng tôi rất nhiều sách.",
+        vi: "Gần ra về, anh ấy còn tặng tôi rất nhiều sách.",
       },
       {
         zh: "我粗粗一看价钱，要五百多块钱呢，就说：“你给我这么贵的书，我一定要付钱。”",

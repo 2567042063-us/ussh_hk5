@@ -1,5 +1,5 @@
-import LessonLayout from "../../LessonLayout";
-import { lesson03 } from "../../lessons/lesson03";
+import LessonLayout from "../../_components/LessonLayout";
+import { lesson03 } from "../../_lessons/lesson03";
 
 export function generateMetadata() {
   return { title: "GTHN q5 - Bài 03 - 语音" };
@@ -51,9 +51,7 @@ export default function Page() {
                   <td className="px-4 py-3 text-stone-600">bộ phận, phần</td>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">不分</td>
                   <td className="px-4 py-3">bù fēn</td>
-                  <td className="px-4 py-3 text-stone-600">
-                    không phân biệt
-                  </td>
+                  <td className="px-4 py-3 text-stone-600">không phân biệt</td>
                 </tr>
                 <tr>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">旅游</td>
@@ -71,7 +69,9 @@ export default function Page() {
                   </td>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">商量</td>
                   <td className="px-4 py-3">shāngliang</td>
-                  <td className="px-4 py-3 text-stone-600">bàn bạc, thương lượng</td>
+                  <td className="px-4 py-3 text-stone-600">
+                    bàn bạc, thương lượng
+                  </td>
                 </tr>
                 <tr>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">鲜花</td>

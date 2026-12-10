@@ -1,4 +1,4 @@
-import KewenLesson from "../../components/KewenLesson";
+import KewenLesson from "../../_components/KewenLesson";
 import { paragraphs, questions } from "./data";
 
 export default function Lesson3Kewen() {

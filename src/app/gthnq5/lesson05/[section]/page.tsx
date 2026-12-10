@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
-import LessonLayout from "../../LessonLayout";
-import { lesson03 } from "../../lessons/lesson03";
+import LessonLayout from "../../_components/LessonLayout";
+import { lesson03 } from "../../_lessons/lesson03";
 
 export default async function Page({
   params,

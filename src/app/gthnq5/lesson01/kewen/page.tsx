@@ -1,7 +1,7 @@
 "use client";
 
-import KewenLesson from "../../components/KewenLesson";
-import { paragraphs, questions } from "./data";
+import KewenLesson from "../../_components/KewenLesson";
+import { paragraphs, questions } from "../../_data/lesson01/kewen";
 
 export default function Page() {
   return (

@@ -1,5 +1,5 @@
-import LessonLayout from "../../LessonLayout";
-import { lesson05 } from "../../lessons/lesson05";
+import LessonLayout from "../../_components/LessonLayout";
+import { lesson05 } from "../../_lessons/lesson05";
 import VocabBai2 from "./Vocab";
 
 export function generateMetadata() {

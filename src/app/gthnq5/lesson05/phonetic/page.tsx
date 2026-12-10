@@ -1,5 +1,5 @@
-import LessonLayout from "../../LessonLayout";
-import { lesson05 } from "../../lessons/lesson05";
+import LessonLayout from "../../_components/LessonLayout";
+import { lesson05 } from "../../_lessons/lesson05";
 
 export function generateMetadata() {
   return { title: "GTHN q5 - Bài 05 - 语音" };
@@ -58,30 +58,34 @@ export default function Page() {
                 <tr>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">民航</td>
                   <td className="px-4 py-3">mínháng</td>
-                  <td className="px-4 py-3 text-stone-600">hàng không dân dụng</td>
+                  <td className="px-4 py-3 text-stone-600">
+                    hàng không dân dụng
+                  </td>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">迷航</td>
                   <td className="px-4 py-3">míháng</td>
-                  <td className="px-4 py-3 text-stone-600">lạc đường, mất phương hướng</td>
+                  <td className="px-4 py-3 text-stone-600">
+                    lạc đường, mất phương hướng
+                  </td>
                 </tr>
                 <tr>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">招手</td>
                   <td className="px-4 py-3">zhāo shǒu</td>
-                  <td className="px-4 py-3 text-stone-600">
-                    vẫy tay
-                  </td>
+                  <td className="px-4 py-3 text-stone-600">vẫy tay</td>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">招收</td>
                   <td className="px-4 py-3">zhāoshōu</td>
-                  <td className="px-4 py-3 text-stone-600">tuyển sinh, chiêu mộ</td>
+                  <td className="px-4 py-3 text-stone-600">
+                    tuyển sinh, chiêu mộ
+                  </td>
                 </tr>
                 <tr>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">地道</td>
                   <td className="px-4 py-3">dìdao</td>
-                  <td className="px-4 py-3 text-stone-600">thuần chất, chính cống</td>
+                  <td className="px-4 py-3 text-stone-600">
+                    thuần chất, chính cống
+                  </td>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">地道</td>
                   <td className="px-4 py-3">dìdào</td>
-                  <td className="px-4 py-3 text-stone-600">
-                    đường hầm
-                  </td>
+                  <td className="px-4 py-3 text-stone-600">đường hầm</td>
                 </tr>
                 <tr>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">熟悉</td>
@@ -89,9 +93,7 @@ export default function Page() {
                   <td className="px-4 py-3 text-stone-600">quen thuộc</td>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">梳洗</td>
                   <td className="px-4 py-3">shūxǐ</td>
-                  <td className="px-4 py-3 text-stone-600">
-                    rửa mặt chải đầu
-                  </td>
+                  <td className="px-4 py-3 text-stone-600">rửa mặt chải đầu</td>
                 </tr>
                 <tr>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">犹豫</td>
@@ -107,7 +109,9 @@ export default function Page() {
                   <td className="px-4 py-3 text-stone-600">mặt đất</td>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">体面</td>
                   <td className="px-4 py-3">tǐmiàn</td>
-                  <td className="px-4 py-3 text-stone-600">thể diện, đàng hoàng</td>
+                  <td className="px-4 py-3 text-stone-600">
+                    thể diện, đàng hoàng
+                  </td>
                 </tr>
                 <tr>
                   <td className="ztai__zh p-3 px-4 py-3 text-2xl">打听</td>
@@ -129,9 +133,7 @@ export default function Page() {
             <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
               <p className="ztai__zh text-2xl leading-loose">入乡随俗</p>
               <p className="mt-2 text-sm text-stone-500">rùxiāng-suísú</p>
-              <p className="mt-1 text-sm text-stone-600">
-                nhập gia tùy tục
-              </p>
+              <p className="mt-1 text-sm text-stone-600">nhập gia tùy tục</p>
             </article>
             <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
               <p className="ztai__zh text-2xl leading-loose">事在人为</p>
@@ -143,9 +145,7 @@ export default function Page() {
             <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
               <p className="ztai__zh text-2xl leading-loose">熟能生巧</p>
               <p className="mt-2 text-sm text-stone-500">shúnéngshēngqiǎo</p>
-              <p className="mt-1 text-sm text-stone-600">
-                quen tay hay việc
-              </p>
+              <p className="mt-1 text-sm text-stone-600">quen tay hay việc</p>
             </article>
             <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
               <p className="ztai__zh text-2xl leading-loose">勤能补拙</p>
@@ -155,8 +155,12 @@ export default function Page() {
               </p>
             </article>
             <article className="col-span-1 rounded-sm border border-stone-200 bg-white p-6 text-center lg:col-span-2">
-              <p className="ztai__zh text-2xl leading-loose">己所不欲，勿施于人。</p>
-              <p className="mt-2 text-sm text-stone-500">Jǐsuǒbúyù, wùshīyúrén.</p>
+              <p className="ztai__zh text-2xl leading-loose">
+                己所不欲，勿施于人。
+              </p>
+              <p className="mt-2 text-sm text-stone-500">
+                Jǐsuǒbúyù, wùshīyúrén.
+              </p>
               <p className="mt-1 text-sm text-stone-600">
                 Điều gì mình không muốn thì đừng làm cho người khác.
               </p>
