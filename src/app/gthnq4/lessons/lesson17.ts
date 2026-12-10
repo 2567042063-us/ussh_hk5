@@ -15,6 +15,12 @@ export const lesson17 = {
   menu: [
     { id: "vocab", title: "生词", href: "/gthnq4/lesson17/vocab" },
     { id: "kewen1", title: "课文（一）", href: "/gthnq4/lesson17/kewen1" },
+    {
+      id: "kewen1-hightlight",
+      title: "课文（一）hightlight chữ 把",
+      href: "/gthnq4/lesson17/kewen1-hightlight",
+    },
+
     { id: "kewen2", title: "课文（二）", href: "/gthnq4/lesson17/kewen2" },
     { id: "kewen3", title: "课文（三）", href: "/gthnq4/lesson17/kewen3" },
     { id: "phonetic", title: "语音", href: "/gthnq4/lesson17/phonetic" },
