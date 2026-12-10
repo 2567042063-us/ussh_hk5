@@ -14,6 +14,12 @@ export const lesson06 = {
   },
   menu: [
     { id: "vocab", title: "生词", href: "/gthnq5/lesson06/vocab" },
+    {
+      id: "vocabshouhuo",
+      title: "生词 _ 收获",
+      href: "/gthnq5/lesson06/vocab-shouhuo",
+    },
+
     { id: "kewen", title: "课文", href: "/gthnq5/lesson06/kewen" },
     {
       id: "translation",

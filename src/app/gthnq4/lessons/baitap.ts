@@ -75,5 +75,10 @@ export const baitapq4 = {
       title: "Bt dịch t4",
       href: "/gthnq4/baitap/dicht4",
     },
+    {
+      id: "dichthu",
+      title: "Bt dịch thử",
+      href: "/gthnq4/baitap/dichthu",
+    },
   ],
 } satisfies LessonConfig;
