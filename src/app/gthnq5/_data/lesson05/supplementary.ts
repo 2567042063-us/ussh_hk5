@@ -364,26 +364,3 @@ export const V = [
     "珍贵 zhēnguì: quý giá · 珍 zhēn: quý · 惜 xī: tiếc",
   ],
 ];
-
-export const stripBlank = (s: string) => s.replace(/\{\d+\|([^}]*)\}/g, "$1");
-
-// Build a translation quiz from the supplementary text and conversations.
-export const QUIZ_LESSON: Lesson = {
-  id: "gthnq5-lesson5-supplementary",
-  title: "",
-  items: [
-    ...P.flat().map(([zh, pinyin, vietnamese]) => ({
-      zh: stripBlank(zh),
-      pinyin,
-      vietnamese,
-    })),
-    ...C.flatMap(([, lines]) =>
-      lines.map(([speaker, zh, pinyin, vietnamese]) => ({
-        speaker,
-        zh,
-        pinyin,
-        vietnamese,
-      })),
-    ),
-  ],
-};

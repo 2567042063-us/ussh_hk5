@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 export interface KewenLessonTitle {
   ordinal: string;
@@ -44,7 +43,8 @@ export default function KewenLesson({
   title,
   children,
 }: KewenLessonProps) {
-  const lessonId = id ?? (lessonNumber ? `gthnq5bai${lessonNumber}kewen` : "kewen");
+  const lessonId =
+    id ?? (lessonNumber ? `gthnq5bai${lessonNumber}kewen` : "kewen");
   const audioSource =
     audio ??
     (lessonNumber !== undefined
@@ -60,8 +60,8 @@ export default function KewenLesson({
   const questionId = (index: number) => `${lessonId}-q${index}`;
   const allIds = [
     ...paragraphs.flatMap((paragraph, paragraphIndex) =>
-      getSentences(paragraph).map(
-        (_, sentenceIndex) => paragraphId(paragraphIndex, sentenceIndex),
+      getSentences(paragraph).map((_, sentenceIndex) =>
+        paragraphId(paragraphIndex, sentenceIndex),
       ),
     ),
     ...questions.map((_, index) => questionId(index)),
@@ -84,10 +84,7 @@ export default function KewenLesson({
     }`;
 
   return (
-    <main
-      id={lessonId}
-      className="px-3 pb-8 pt-3 sm:px-6 sm:pb-10 sm:pt-3"
-    >
+    <main id={lessonId} className="px-3 pb-8 pt-3 sm:px-6 sm:pb-10 sm:pt-3">
       <div className="z-9 sticky top-0 mb-3 w-full bg-white/95 py-2 backdrop-blur dark:bg-slate-800/95">
         <audio controls preload="none" className="lesson-audio h-10 w-full">
           <source src={audioSource} type="audio/mpeg" />
@@ -138,16 +135,12 @@ export default function KewenLesson({
             }))
             .filter(({ id }) => open.has(id));
           const base =
-            "font-serif text-xl leading-10 text-stone-900 " +
-            (kind ? "" : "indent-8");
+            "text-2xl leading-10 text-stone-900 " + (kind ? "" : "indent-8");
 
           return (
-            <section
-              key={paragraphIndex}
-              className="ztai__paragraph space-y-2"
-            >
+            <section key={paragraphIndex} className="ztai__paragraph space-y-2">
               {isSign ? (
-                <div className="text-right font-serif text-xl leading-10 text-stone-900">
+                <div className="text-right text-2xl leading-10 text-stone-900">
                   {sentences.map((sentence, sentenceIndex) => {
                     const id = paragraphId(paragraphIndex, sentenceIndex);
                     return (
@@ -173,7 +166,7 @@ export default function KewenLesson({
                         type="button"
                         onClick={() => toggle(id)}
                         aria-expanded={open.has(id)}
-                        className={`ztai__zh block w-full text-left font-serif text-xl leading-10 text-stone-900 ${sentenceButtonClass(id)}`}
+                        className={`ztai__zh block w-full text-left text-2xl leading-10 text-stone-900 ${sentenceButtonClass(id)}`}
                       >
                         {sentence.zh}
                       </button>

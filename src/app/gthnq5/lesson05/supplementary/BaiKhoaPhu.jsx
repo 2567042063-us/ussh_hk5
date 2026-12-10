@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import TranslationQuiz from "@shared/components/quizdich/TranslationQuiz";
+import { createSupplementaryQuizLesson } from "@shared/data/supplementary-quiz";
 
 import {
   ANS,
@@ -11,9 +12,14 @@ import {
   P,
   Q8A,
   Q8B,
-  QUIZ_LESSON,
   V,
 } from "../../_data/lesson05/supplementary";
+
+export const QUIZ_LESSON = createSupplementaryQuizLesson(
+  "gthnq5-lesson5-supplementary",
+  P,
+  C,
+);
 
 function Zh({ s }) {
   return s.split(/(\{[^}]+\})/).map((p, i) => {

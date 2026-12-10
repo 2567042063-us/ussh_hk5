@@ -1,19 +1,8 @@
 import TranslationQuiz from "@shared/components/quizdich/TranslationQuiz";
 
 import LessonLayout from "../../_components/LessonLayout";
+import { translationLesson2 as translationLesson } from "../../_data/lesson04/translation-quiz";
 import { lesson04 } from "../../_lessons/lesson04";
-import { bai4_2_yaojiancaihong } from "../data-kewen";
-
-const translationLesson: Lesson = {
-  id: "gthnq5-lesson04-2",
-  items: [...bai4_2_yaojiancaihong.flatMap((paragraph) => paragraph.s)].map(
-    ({ zh, py, vi }) => ({
-      zh,
-      pinyin: py,
-      vietnamese: vi,
-    }),
-  ),
-};
 
 export function generateMetadata() {
   return { title: "GTHN q5 - Bài 04 - 越中翻译练习（二" };

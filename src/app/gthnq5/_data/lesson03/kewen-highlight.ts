@@ -1,5 +1,14 @@
-export type Sentence = { zh: string; py: string; vi: string; hl?: string };
-export type Para = { kind?: "greet" | "sign"; s: Sentence[] };
+import type {
+  Gthnq5Lesson03HighlightParagraph as Para,
+  Gthnq5Lesson03HighlightSentence as Sentence,
+  Gthnq5Lesson03HighlightTip as Tip,
+} from "@shared/types/gthnq5";
+
+export type {
+  Gthnq5Lesson03HighlightParagraph as Para,
+  Gthnq5Lesson03HighlightSentence as Sentence,
+  Gthnq5Lesson03HighlightTip as Tip,
+} from "@shared/types/gthnq5";
 
 export const paragraphs: Para[] = [
   {
@@ -236,8 +245,6 @@ export const questions: Sentence[] = [
 
 // Chú thích hover cho các từ được tô màu.
 // Trong `hl` của câu, đánh dấu bằng cú pháp {chữ|key}.
-export type Tip = { kind: "de" | "bian" | "a"; title: string; body: string };
-
 export const tips: Record<string, Tip> = {
   yibian: {
     kind: "bian",

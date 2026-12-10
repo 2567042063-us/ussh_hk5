@@ -16,6 +16,11 @@ export const lesson05 = {
     { id: "vocab", title: "生词", href: "/gthnq5/lesson05/vocab" },
     { id: "kewen", title: "课文", href: "/gthnq5/lesson05/kewen" },
     {
+      id: "kewenslides",
+      title: "课文（t4）",
+      href: "/gthnq5/lesson05/kewen-slides",
+    },
+    {
       id: "translation",
       title: "越中翻译练习",
       href: "/gthnq5/lesson05/translation-quiz",

@@ -75,6 +75,24 @@ export type Gthnq5VocabSection = {
   jumpLinks?: boolean;
 };
 
+export type Gthnq5Lesson03HighlightSentence = {
+  zh: string;
+  py: string;
+  vi: string;
+  hl?: string;
+};
+
+export type Gthnq5Lesson03HighlightParagraph = {
+  kind?: "greet" | "sign";
+  s: Gthnq5Lesson03HighlightSentence[];
+};
+
+export type Gthnq5Lesson03HighlightTip = {
+  kind: "de" | "bian" | "a";
+  title: string;
+  body: string;
+};
+
 export type Gthnq5Baitap4Ex1Item = {
   vi: string;
   zh: string;
@@ -128,6 +146,7 @@ export type Gthnq5QuizPositionItem = {
 export type Gthnq5QuizFillItem = {
   q: string;
   word: Gthnq5QuizOption;
+  chk?: string;
   a: string;
   alt?: string[];
   py: string;
@@ -171,6 +190,13 @@ export type Gthnq5QuizSayItem = {
   py: string;
   vi: string;
   note: string;
+};
+
+export type Gthnq5QuizSayItemWithOptionalWord = Omit<
+  Gthnq5QuizSayItem,
+  "word"
+> & {
+  word?: Gthnq5QuizOption;
 };
 
 export type Gthnq5ExerciseAnswerItem = {

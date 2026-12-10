@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { bai4Questions } from "../data-kewen";
+import { bai4Questions } from "../../_data/lesson04/kewen";
 
 function Reveal({ s }: { s: Sentence_gthnq5 }) {
   return (

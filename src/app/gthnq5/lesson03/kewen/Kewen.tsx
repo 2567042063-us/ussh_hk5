@@ -1,5 +1,5 @@
 import KewenLesson from "../../_components/KewenLesson";
-import { paragraphs, questions } from "./data";
+import { paragraphs, questions } from "../../_data/lesson03/kewen";
 
 export default function Lesson3Kewen() {
   return (

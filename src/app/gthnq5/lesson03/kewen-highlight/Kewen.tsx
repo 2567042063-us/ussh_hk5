@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { paragraphs, questions, tips, type Sentence } from "./data";
+import {
+  paragraphs,
+  questions,
+  tips,
+  type Sentence,
+} from "../../_data/lesson03/kewen-highlight";
 
 const allIds = [
   ...paragraphs.flatMap((paragraph, paragraphIndex) =>
@@ -176,12 +181,12 @@ export default function Lesson3Kewen() {
             .filter((x) => open.has(x.id));
           const isSign = para.kind === "sign";
           const base =
-            "font-serif text-xl leading-10 text-stone-900 " +
+            "text-2xl leading-10 text-stone-900 " +
             (para.kind ? "" : "indent-8");
           return (
             <section key={i} className="ztai__paragraph space-y-2">
               {isSign ? (
-                <div className="text-right font-serif text-xl leading-10 text-stone-900">
+                <div className="text-right text-2xl leading-10 text-stone-900">
                   {para.s.map((s, j) => {
                     const id = `p${i}-${j}`;
                     return (
