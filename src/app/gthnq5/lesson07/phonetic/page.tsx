@@ -20,7 +20,7 @@ export default function Page() {
         <div className="my-3 w-full opacity-80">
           <audio controls preload="none" className="lesson-audio h-10 w-full">
             <source
-              src="https://bh9cualrgy9xkq87.public.blob.vercel-storage.com/gthnq5/06_lianxi.mp3"
+              src="https://bh9cualrgy9xkq87.public.blob.vercel-storage.com/gthnq5/07_lianxi.mp3"
               type="audio/mpeg"
             />
             Trình duyệt của bạn không hỗ trợ phát âm thanh.
@@ -46,56 +46,48 @@ export default function Page() {
               </thead>
               <tbody className="divide-y divide-stone-200">
                 <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">葡萄</td>
-                  <td className="px-4 py-3">pútao</td>
-                  <td className="px-4 py-3 text-stone-600">nho</td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">辅导</td>
-                  <td className="px-4 py-3">fǔdǎo</td>
-                  <td className="px-4 py-3 text-stone-600">
-                    phụ đạo, hướng dẫn
-                  </td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">成语</td>
+                  <td className="px-4 py-3">chéngyǔ</td>
+                  <td className="px-4 py-3 text-stone-600">thành ngữ</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">衬衣</td>
+                  <td className="px-4 py-3">chènyī</td>
+                  <td className="px-4 py-3 text-stone-600">áo sơ mi</td>
                 </tr>
                 <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">生意</td>
-                  <td className="px-4 py-3">shēngyi</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">一齐</td>
+                  <td className="px-4 py-3">yìqí</td>
                   <td className="px-4 py-3 text-stone-600">
-                    kinh doanh, buôn bán
+                    cùng nhau, đồng thời
                   </td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">生疑</td>
-                  <td className="px-4 py-3">shēng yí</td>
-                  <td className="px-4 py-3 text-stone-600">
-                    nảy sinh nghi ngờ
-                  </td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">一起</td>
+                  <td className="px-4 py-3">yìqǐ</td>
+                  <td className="px-4 py-3 text-stone-600">cùng nhau</td>
                 </tr>
                 <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">收获</td>
-                  <td className="px-4 py-3">shōuhuò</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">从前</td>
+                  <td className="px-4 py-3">cóngqián</td>
                   <td className="px-4 py-3 text-stone-600">
-                    thu hoạch, gặt hái
+                    trước đây, ngày xưa
                   </td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">售货</td>
-                  <td className="px-4 py-3">shòu huò</td>
-                  <td className="px-4 py-3 text-stone-600">bán hàng</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">存钱</td>
+                  <td className="px-4 py-3">cún qián</td>
+                  <td className="px-4 py-3 text-stone-600">tiết kiệm tiền</td>
                 </tr>
                 <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">意外</td>
-                  <td className="px-4 py-3">yìwài</td>
-                  <td className="px-4 py-3 text-stone-600">bất ngờ, tai nạn</td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">以外</td>
-                  <td className="px-4 py-3">yǐwài</td>
-                  <td className="px-4 py-3 text-stone-600">
-                    ngoài ra, trở lên
-                  </td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">顾客</td>
+                  <td className="px-4 py-3">gùkè</td>
+                  <td className="px-4 py-3 text-stone-600">khách hàng</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">骨科</td>
+                  <td className="px-4 py-3">gǔkē</td>
+                  <td className="px-4 py-3 text-stone-600">khoa xương khớp</td>
                 </tr>
                 <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">真正</td>
-                  <td className="px-4 py-3">zhēnzhèng</td>
-                  <td className="px-4 py-3 text-stone-600">
-                    chân chính, thực sự
-                  </td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">真诚</td>
-                  <td className="px-4 py-3">zhēnchéng</td>
-                  <td className="px-4 py-3 text-stone-600">chân thành</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">其中</td>
+                  <td className="px-4 py-3">qízhōng</td>
+                  <td className="px-4 py-3 text-stone-600">trong đó</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">期中</td>
+                  <td className="px-4 py-3">qīzhōng</td>
+                  <td className="px-4 py-3 text-stone-600">giữa kỳ</td>
                 </tr>
               </tbody>
             </table>
@@ -107,42 +99,46 @@ export default function Page() {
           <p className="mb-5 text-stone-500">Read out the following sayings</p>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
-              <p className="ztai__zh text-2xl leading-loose">
-                不经一事，不长一智。
-              </p>
+              <p className="ztai__zh text-2xl leading-loose">百闻不如一见。</p>
               <p className="mt-2 text-sm text-stone-500">
-                Bù jīng yí shì, bù zhǎng yí zhì.
+                Bǎi wén bùrú yí jiàn.
               </p>
               <p className="mt-1 text-sm text-stone-600">
-                Không trải qua một việc, không thêm được một trí tuệ.
+                Trăm nghe không bằng một thấy.
               </p>
             </article>
             <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
               <p className="ztai__zh text-2xl leading-loose">
-                不比不知道，一比吓一跳。
+                初生牛犊不怕虎。
               </p>
               <p className="mt-2 text-sm text-stone-500">
-                Bù bǐ bù zhīdào, yì bǐ xià yí tiào.
+                Chū shēng niúdú bú pà hǔ.
               </p>
               <p className="mt-1 text-sm text-stone-600">
-                Không so không biết, vừa so liền giật mình.
+                Trâu mới sinh không sợ hổ (Trẻ người non dạ).
               </p>
             </article>
-            <article className="col-span-1 rounded-sm border border-stone-200 bg-white p-6 text-center lg:col-span-2">
+            <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
               <p className="ztai__zh text-2xl leading-loose">
-                无求到处人情好，
-                <br />
-                不饮随它酒价高。
+                人怕出名猪怕壮。
               </p>
               <p className="mt-2 text-sm text-stone-500">
-                Wú qiú dàochù rénqíng hǎo,
-                <br />
-                Bù yǐn suí tā jiǔjià gāo.
+                Rén pà chū míng zhū pà zhuàng.
               </p>
               <p className="mt-1 text-sm text-stone-600">
-                Không cầu cạnh thì ở đâu tình người cũng tốt,
-                <br />
-                Không uống thì mặc kệ giá rượu cao.
+                Người sợ nổi danh, lợn sợ béo (Nổi danh thường lắm thị phi).
+              </p>
+            </article>
+            <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
+              <p className="ztai__zh text-2xl leading-loose">
+                情人眼里出西施。
+              </p>
+              <p className="mt-2 text-sm text-stone-500">
+                Qíngrén yǎnli chū Xīshī.
+              </p>
+              <p className="mt-1 text-sm text-stone-600">
+                Trong mắt người tình hóa Tây Thi (Tình nhân trong mắt hóa Tây
+                Thi).
               </p>
             </article>
           </div>

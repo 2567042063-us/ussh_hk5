@@ -24,16 +24,16 @@ type Tab = {
   options?: Opt[];
   items: Q[];
 };
-type Multi = {
-  q: string;
-  a: string[];
-  alt?: string[][];
-  word?: string;
-  py: string;
-  vi: string;
-  note: string;
-  warn?: string;
-};
+// type Multi = {
+//   q: string;
+//   a: string[];
+//   alt?: string[][];
+//   word?: string;
+//   py: string;
+//   vi: string;
+//   note: string;
+//   warn?: string;
+// };
 type FixCfg = {
   empty?: boolean; // ô nhập bắt đầu trống (thay vì có sẵn câu đề)
   lenient?: boolean; // bỏ qua chủ ngữ đầu câu và 了/吧 cuối câu khi chấm

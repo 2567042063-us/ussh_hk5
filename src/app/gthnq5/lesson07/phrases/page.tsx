@@ -17,118 +17,155 @@ export default function Page() {
             <span className="text-sm">Read out the following phrases</span>
           </span>
         </div>
+
         <section className="mt-3">
-          <table className="ztai__table w-full border-collapse text-left">
+          {/* Bảng chính 6 hàng đầu tiên */}
+          <table className="ztai__table w-full table-fixed border-collapse text-left">
             <tbody className="divide-y divide-stone-200">
               <tr className="divide-x divide-stone-200">
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">一脸警惕</p>
-                  <p className="ztai__py text-sm text-stone-500">
-                    yì liǎn jǐngtì
-                  </p>
-                  <p className="mt-1 text-sm">vẻ mặt cảnh giác</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">一齐唱</p>
+                  <p className="ztai__py text-sm text-stone-500">yìqí chàng</p>
+                  <p className="mt-1 text-sm">cùng hát</p>
                 </td>
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">一脸汗</p>
-                  <p className="ztai__py text-sm text-stone-500">yì liǎn hàn</p>
-                  <p className="mt-1 text-sm">mặt đầy mồ hôi</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">一齐走</p>
+                  <p className="ztai__py text-sm text-stone-500">yìqí zǒu</p>
+                  <p className="mt-1 text-sm">cùng đi</p>
                 </td>
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">一身汗</p>
-                  <p className="ztai__py text-sm text-stone-500">yì shēn hàn</p>
-                  <p className="mt-1 text-sm">người đầy mồ hôi</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">一齐读</p>
+                  <p className="ztai__py text-sm text-stone-500">yìqí dú</p>
+                  <p className="mt-1 text-sm">cùng đọc</p>
                 </td>
               </tr>
               <tr className="divide-x divide-stone-200">
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">真正的朋友</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">听得入迷</p>
                   <p className="ztai__py text-sm text-stone-500">
-                    zhēnzhèng de péngyou
+                    tīng de rùmí
                   </p>
-                  <p className="mt-1 text-sm">người bạn thực sự</p>
+                  <p className="mt-1 text-sm">nghe say mê</p>
                 </td>
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">真正的友谊</p>
-                  <p className="ztai__py text-sm text-stone-500">
-                    zhēnzhèng de yǒuyì
-                  </p>
-                  <p className="mt-1 text-sm">tình bạn thực sự</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">看得入迷</p>
+                  <p className="ztai__py text-sm text-stone-500">kàn de rùmí</p>
+                  <p className="mt-1 text-sm">xem say mê</p>
                 </td>
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">真正好吃</p>
-                  <p className="ztai__py text-sm text-stone-500">
-                    zhēnzhèng hǎochī
-                  </p>
-                  <p className="mt-1 text-sm">thực sự ngon</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">学得入迷</p>
+                  <p className="ztai__py text-sm text-stone-500">xué de rùmí</p>
+                  <p className="mt-1 text-sm">học say mê</p>
                 </td>
               </tr>
               <tr className="divide-x divide-stone-200">
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">有些意外</p>
-                  <p className="ztai__py text-sm text-stone-500">
-                    yǒuxiē yìwài
-                  </p>
-                  <p className="mt-1 text-sm">hơi bất ngờ</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">任何人</p>
+                  <p className="ztai__py text-sm text-stone-500">rènhé rén</p>
+                  <p className="mt-1 text-sm">bất kỳ ai</p>
                 </td>
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">有些犹豫</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">任何事情</p>
                   <p className="ztai__py text-sm text-stone-500">
-                    yǒuxiē yóuyù
+                    rènhé shìqing
                   </p>
-                  <p className="mt-1 text-sm">hơi do dự</p>
+                  <p className="mt-1 text-sm">bất kỳ việc gì</p>
                 </td>
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">有些尴尬</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">任何地方</p>
                   <p className="ztai__py text-sm text-stone-500">
-                    yǒuxiē gāngà
+                    rènhé dìfang
                   </p>
-                  <p className="mt-1 text-sm">hơi ngượng ngùng</p>
+                  <p className="mt-1 text-sm">bất kỳ nơi nào</p>
                 </td>
               </tr>
               <tr className="divide-x divide-stone-200">
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">分享收获的喜悦</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">根本问题</p>
                   <p className="ztai__py text-sm text-stone-500">
-                    fēnxiǎng shōuhuò de xǐyuè
+                    gēnběn wèntí
                   </p>
-                  <p className="mt-1 text-sm">chia sẻ niềm vui thu hoạch</p>
+                  <p className="mt-1 text-sm">vấn đề cơ bản</p>
                 </td>
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">分享胜利的喜悦</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">根本解决</p>
                   <p className="ztai__py text-sm text-stone-500">
-                    fēnxiǎng shènglì de xǐyuè
+                    gēnběn jiějué
                   </p>
-                  <p className="mt-1 text-sm">chia sẻ niềm vui chiến thắng</p>
+                  <p className="mt-1 text-sm">giải quyết triệt để</p>
                 </td>
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">分享成功的喜悦</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">根本不可能</p>
                   <p className="ztai__py text-sm text-stone-500">
-                    fēnxiǎng chénggōng de xǐyuè
+                    gēnběn bù kěnéng
                   </p>
-                  <p className="mt-1 text-sm">chia sẻ niềm vui thành công</p>
+                  <p className="mt-1 text-sm">căn bản là không thể</p>
                 </td>
               </tr>
               <tr className="divide-x divide-stone-200">
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">结了许多葡萄</p>
-                  <p className="ztai__py text-sm text-stone-500">
-                    jié le xǔduō pútao
-                  </p>
-                  <p className="mt-1 text-sm">kết nhiều nho</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">无比锋利</p>
+                  <p className="ztai__py text-sm text-stone-500">wúbǐ fēnglì</p>
+                  <p className="mt-1 text-sm">vô cùng sắc bén</p>
                 </td>
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">结了很多苹果</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">无比高兴</p>
                   <p className="ztai__py text-sm text-stone-500">
-                    jié le hěn duō píngguǒ
+                    wúbǐ gāoxìng
                   </p>
-                  <p className="mt-1 text-sm">kết nhiều táo</p>
+                  <p className="mt-1 text-sm">vô cùng vui mừng</p>
                 </td>
-                <td className="w-1/3 px-4 py-3 align-top">
-                  <p className="ztai__zh text-xl">结了很多枣</p>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">无比幸福</p>
+                  <p className="ztai__py text-sm text-stone-500">wúbǐ xìngfú</p>
+                  <p className="mt-1 text-sm">vô cùng hạnh phúc</p>
+                </td>
+              </tr>
+              <tr className="divide-x divide-stone-200">
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">混不下去了</p>
                   <p className="ztai__py text-sm text-stone-500">
-                    jié le hěn duō zǎo
+                    hùn bú xiàqù le
                   </p>
-                  <p className="mt-1 text-sm">kết nhiều táo tàu</p>
+                  <p className="mt-1 text-sm">không thể trụ nổi nữa</p>
+                </td>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">说不下去了</p>
+                  <p className="ztai__py text-sm text-stone-500">
+                    shuō bú xiàqù le
+                  </p>
+                  <p className="mt-1 text-sm">không thể nói tiếp được nữa</p>
+                </td>
+                <td className="w-1/3 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">学不下去了</p>
+                  <p className="ztai__py text-sm text-stone-500">
+                    xué bú xiàqù le
+                  </p>
+                  <p className="mt-1 text-sm">không thể học tiếp được nữa</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          {/* Bảng phụ cho 2 cụm từ cuối cùng để chia đôi 50-50 */}
+          <table className="ztai__table mt-0 w-full table-fixed border-collapse border-t border-stone-200 text-left">
+            <tbody>
+              <tr className="divide-x divide-stone-200">
+                <td className="w-1/2 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">一句话也说不出来</p>
+                  <p className="ztai__py text-sm text-stone-500">
+                    yí jù huà yě shuō bù chūlái
+                  </p>
+                  <p className="mt-1 text-sm">một câu cũng không nói ra được</p>
+                </td>
+                <td className="w-1/2 break-words px-4 py-3 align-top">
+                  <p className="ztai__zh text-xl">一个句子也想不出来</p>
+                  <p className="ztai__py text-sm text-stone-500">
+                    yí ge jùzi yě xiǎng bù chūlái
+                  </p>
+                  <p className="mt-1 text-sm">
+                    một câu cũng không nghĩ ra được
+                  </p>
                 </td>
               </tr>
             </tbody>
