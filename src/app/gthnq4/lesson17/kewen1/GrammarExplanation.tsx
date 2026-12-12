@@ -13,12 +13,14 @@ export default function GrammarExplanation() {
         <div className="p-4">
           {/* ===== 1. BNXH · 趋向补语 ===== */}
           <section>
-            <div className="ztai__zh mb-3 text-xl font-semibold text-gray-900">
+            <div className="mb-3 text-lg font-semibold text-gray-900">
               <h2 className="relative inline-block">
                 <span className="pl-3 pr-5">
                   <span className="mr-2">1.</span>
-                  <span className="text-2xl">
-                    Tại sao 准备 lại đứng trước 在圣诞节前 ?
+                  <span>
+                    Tại sao <span className="ztai__zh mx-1 text-2xl">准备</span>
+                    lại đứng trước{" "}
+                    <span className="ztai__zh mx-1 text-2xl">在圣诞节前</span> ?
                   </span>
                 </span>
                 <span className="bg-linear-to-r bg-size-[160%_auto] absolute -bottom-1 left-0 h-0.5 w-full from-sky-400 via-yellow-400 to-sky-400"></span>

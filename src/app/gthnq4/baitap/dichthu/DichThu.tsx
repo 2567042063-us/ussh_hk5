@@ -284,9 +284,7 @@ export default function InterrogativeTranslation() {
   };
 
   return (
-    <div className="mx-auto min-h-screen bg-white px-4 py-8 font-sans text-stone-900">
-      <p className="mb-5 text-sm text-stone-500">Luyện dịch</p>
-
+    <div className="mx-auto min-h-screen bg-white px-4 font-sans text-stone-900">
       {/* Tabs */}
       <div className="grid grid-cols-2 gap-1 rounded-sm bg-stone-200/80 p-1">
         {TABS.map((t) => (

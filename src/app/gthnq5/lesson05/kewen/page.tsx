@@ -11,7 +11,8 @@ export default function Page() {
   return (
     <LessonLayout lesson={lesson05}>
       <KewenLesson
-        lessonNumber={5}
+        lessonId="gthnq5bai5kewen"
+        audioSource="https://bh9cualrgy9xkq87.public.blob.vercel-storage.com/gthnq5/05_kewen.mp3"
         paragraphs={paragraphs}
         questions={questions}
       />

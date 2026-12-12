@@ -92,11 +92,14 @@ export default function DayingTongyiLesson() {
     <section className="space-y-6">
       {/* So sánh trực tiếp */}
       <div>
-        <div className="ztai__zh mb-3 mt-6 text-xl font-semibold text-gray-900">
+        <div className="mb-3 mt-6 text-lg font-semibold text-gray-900">
           <h2 className="relative inline-block">
             <span className="pl-3 pr-5">
               <span className="mr-2">2.</span>
-              <span className="text-2xl">So sánh 答应 và 同意</span>
+              So sánh<span className="ztai__zh mx-1 text-2xl">
+                {" "}
+                答应
+              </span> và <span className="ztai__zh mx-1 text-2xl">同意</span>
             </span>
             <span className="bg-linear-to-r bg-size-[160%_auto] absolute -bottom-1 left-0 h-0.5 w-full from-sky-400 via-yellow-400 to-sky-400" />
           </h2>
@@ -199,7 +202,7 @@ export default function DayingTongyiLesson() {
 
       {/* Bài tập */}
       <div>
-        <div className="ztai__zh mb-3 text-xl font-semibold text-gray-900">
+        <div className="mb-3 font-semibold text-gray-900">
           <p className="text-xl">Bài tập nhỏ</p>
         </div>
 

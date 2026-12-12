@@ -111,7 +111,7 @@ function BaPanel({
         <button
           type="button"
           onClick={onClose}
-          className="rounded bg-white px-2 py-0.5 text-sm text-sky-600 hover:text-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+          className="rounded px-2 py-0.5 text-sm text-sky-600 hover:text-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
         >
           <X strokeWidth={2} />
         </button>

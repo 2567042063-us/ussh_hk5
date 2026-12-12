@@ -5,7 +5,12 @@ import { paragraphs, questions } from "../../_data/lesson01/kewen";
 
 export default function Page() {
   return (
-    <KewenLesson lessonNumber={1} paragraphs={paragraphs} questions={questions}>
+    <KewenLesson
+      lessonId="gthnq5bai1kewen"
+      audioSource="https://bh9cualrgy9xkq87.public.blob.vercel-storage.com/gthnq5/01_kewen.mp3"
+      paragraphs={paragraphs}
+      questions={questions}
+    >
       <section className="mt-10 border-t border-stone-300 pt-6">
         <h2 className="mb-4 text-stone-800">
           <span className="text-sm">Ghi chú ngữ pháp bài khoá</span>

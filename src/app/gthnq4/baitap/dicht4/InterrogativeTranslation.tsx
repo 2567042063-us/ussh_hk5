@@ -280,7 +280,7 @@ export default function InterrogativeTranslation() {
     }));
 
   return (
-    <div className="mx-auto min-h-screen bg-white px-4 py-8 font-sans text-stone-900">
+    <div className="mx-auto min-h-screen bg-white px-4 py-2 font-sans text-stone-900">
       <h1 className="mb-1 text-xl font-semibold">疑问代词特殊用法的翻译练习</h1>
       <p className="mb-5 text-sm text-stone-500">
         Luyện dịch với đại từ nghi vấn (cách dùng đặc biệt) · Yíwèn dàicí tèshū

@@ -10,11 +10,10 @@ export interface KewenLessonTitle {
 }
 
 export interface KewenLessonProps {
-  lessonNumber?: number;
-  audio?: string;
+  lessonId: string;
+  audioSource: string;
   paragraphs?: (Sentence_gthnq5[] | Para_gthnq5)[];
   questions?: Sentence_gthnq5[];
-  id?: string;
   title?: KewenLessonTitle;
   children?: ReactNode;
 }
@@ -35,26 +34,13 @@ function Reveal({ sentence }: { sentence: Sentence_gthnq5 }) {
 }
 
 export default function KewenLesson({
-  lessonNumber,
-  audio,
+  lessonId,
+  audioSource,
   paragraphs = [],
   questions = [],
-  id,
   title,
   children,
 }: KewenLessonProps) {
-  const lessonId =
-    id ?? (lessonNumber ? `gthnq5bai${lessonNumber}kewen` : "kewen");
-  const audioSource =
-    audio ??
-    (lessonNumber !== undefined
-      ? `https://bh9cualrgy9xkq87.public.blob.vercel-storage.com/gthnq5/${String(lessonNumber).padStart(2, "0")}_kewen.mp3`
-      : undefined);
-
-  if (!audioSource) {
-    throw new Error("KewenLesson requires an audio URL or lesson number.");
-  }
-
   const paragraphId = (paragraphIndex: number, sentenceIndex: number) =>
     `${lessonId}-p${paragraphIndex}-${sentenceIndex}`;
   const questionId = (index: number) => `${lessonId}-q${index}`;

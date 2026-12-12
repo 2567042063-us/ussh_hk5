@@ -10,9 +10,9 @@ export default function Page() {
   return (
     <LessonLayout lesson={lesson04}>
       <KewenLesson
-        audio={AUDIO_2}
+        audioSource={AUDIO_2}
         paragraphs={bai4_2_yaojiancaihong}
-        id="bai4-2"
+        lessonId="bai4-2"
         title={{
           ordinal: "（二）",
           titleZh: "要见彩虹",
