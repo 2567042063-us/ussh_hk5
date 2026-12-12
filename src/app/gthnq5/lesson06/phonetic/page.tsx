@@ -33,7 +33,7 @@ export default function Page() {
             Distinguish the pronunciations and tones
           </p>
           <div className="overflow-x-auto rounded-sm border border-stone-200 bg-white">
-            {/* <table className="w-full text-left text-sm">
+            <table className="w-full text-left text-sm">
               <thead className="bg-stone-100 text-stone-600">
                 <tr>
                   <th className="px-4 py-3 font-semibold">左边</th>
@@ -46,127 +46,107 @@ export default function Page() {
               </thead>
               <tbody className="divide-y divide-stone-200">
                 <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">其实</td>
-                  <td className="px-4 py-3">qíshí</td>
-                  <td className="px-4 py-3 text-stone-600">thực ra, kỳ thực</td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">启事</td>
-                  <td className="px-4 py-3">qǐshì</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">葡萄</td>
+                  <td className="px-4 py-3">pútao</td>
+                  <td className="px-4 py-3 text-stone-600">nho</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">辅导</td>
+                  <td className="px-4 py-3">fǔdǎo</td>
                   <td className="px-4 py-3 text-stone-600">
-                    thông báo, cáo thị
+                    phụ đạo, hướng dẫn
                   </td>
                 </tr>
                 <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">民航</td>
-                  <td className="px-4 py-3">mínháng</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">生意</td>
+                  <td className="px-4 py-3">shēngyi</td>
                   <td className="px-4 py-3 text-stone-600">
-                    hàng không dân dụng
+                    kinh doanh, buôn bán
                   </td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">迷航</td>
-                  <td className="px-4 py-3">míháng</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">生疑</td>
+                  <td className="px-4 py-3">shēng yí</td>
                   <td className="px-4 py-3 text-stone-600">
-                    lạc đường, mất phương hướng
-                  </td>
-                </tr>
-                <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">招手</td>
-                  <td className="px-4 py-3">zhāo shǒu</td>
-                  <td className="px-4 py-3 text-stone-600">vẫy tay</td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">招收</td>
-                  <td className="px-4 py-3">zhāoshōu</td>
-                  <td className="px-4 py-3 text-stone-600">
-                    tuyển sinh, chiêu mộ
+                    nảy sinh nghi ngờ
                   </td>
                 </tr>
                 <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">地道</td>
-                  <td className="px-4 py-3">dìdao</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">收获</td>
+                  <td className="px-4 py-3">shōuhuò</td>
                   <td className="px-4 py-3 text-stone-600">
-                    thuần chất, chính cống
+                    thu hoạch, gặt hái
                   </td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">地道</td>
-                  <td className="px-4 py-3">dìdào</td>
-                  <td className="px-4 py-3 text-stone-600">đường hầm</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">售货</td>
+                  <td className="px-4 py-3">shòu huò</td>
+                  <td className="px-4 py-3 text-stone-600">bán hàng</td>
                 </tr>
                 <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">熟悉</td>
-                  <td className="px-4 py-3">shúxi</td>
-                  <td className="px-4 py-3 text-stone-600">quen thuộc</td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">梳洗</td>
-                  <td className="px-4 py-3">shūxǐ</td>
-                  <td className="px-4 py-3 text-stone-600">rửa mặt chải đầu</td>
-                </tr>
-                <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">犹豫</td>
-                  <td className="px-4 py-3">yóuyù</td>
-                  <td className="px-4 py-3 text-stone-600">do dự</td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">由于</td>
-                  <td className="px-4 py-3">yóuyú</td>
-                  <td className="px-4 py-3 text-stone-600">bởi vì, do</td>
-                </tr>
-                <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">地面</td>
-                  <td className="px-4 py-3">dìmiàn</td>
-                  <td className="px-4 py-3 text-stone-600">mặt đất</td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">体面</td>
-                  <td className="px-4 py-3">tǐmiàn</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">意外</td>
+                  <td className="px-4 py-3">yìwài</td>
+                  <td className="px-4 py-3 text-stone-600">bất ngờ, tai nạn</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">以外</td>
+                  <td className="px-4 py-3">yǐwài</td>
                   <td className="px-4 py-3 text-stone-600">
-                    thể diện, đàng hoàng
+                    ngoài ra, trở lên
                   </td>
                 </tr>
                 <tr>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">打听</td>
-                  <td className="px-4 py-3">dǎting</td>
-                  <td className="px-4 py-3 text-stone-600">hỏi thăm, dò la</td>
-                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">大厅</td>
-                  <td className="px-4 py-3">dàtīng</td>
-                  <td className="px-4 py-3 text-stone-600">đại sảnh</td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">真正</td>
+                  <td className="px-4 py-3">zhēnzhèng</td>
+                  <td className="px-4 py-3 text-stone-600">
+                    chân chính, thực sự
+                  </td>
+                  <td className="ztai__zh p-3 px-4 py-3 text-2xl">真诚</td>
+                  <td className="px-4 py-3">zhēnchéng</td>
+                  <td className="px-4 py-3 text-stone-600">chân thành</td>
                 </tr>
               </tbody>
-            </table> */}
+            </table>
           </div>
         </section>
 
-        {/* <section>
+        <section>
           <h2 className="ztai__zh mb-1 mt-3 text-2xl font-bold">(2) 朗读</h2>
-          <p className="mb-5 text-stone-500">Read out the following idioms</p>
+          <p className="mb-5 text-stone-500">Read out the following sayings</p>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
-              <p className="ztai__zh text-2xl leading-loose">入乡随俗</p>
-              <p className="mt-2 text-sm text-stone-500">rùxiāng-suísú</p>
-              <p className="mt-1 text-sm text-stone-600">nhập gia tùy tục</p>
-            </article>
-            <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
-              <p className="ztai__zh text-2xl leading-loose">事在人为</p>
-              <p className="mt-2 text-sm text-stone-500">shìzàirénwéi</p>
+              <p className="ztai__zh text-2xl leading-loose">
+                不经一事，不长一智。
+              </p>
+              <p className="mt-2 text-sm text-stone-500">
+                Bù jīng yí shì, bù zhǎng yí zhì.
+              </p>
               <p className="mt-1 text-sm text-stone-600">
-                sự việc do con người tạo nên
+                Không trải qua một việc, không thêm được một trí tuệ.
               </p>
             </article>
             <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
-              <p className="ztai__zh text-2xl leading-loose">熟能生巧</p>
-              <p className="mt-2 text-sm text-stone-500">shúnéngshēngqiǎo</p>
-              <p className="mt-1 text-sm text-stone-600">quen tay hay việc</p>
-            </article>
-            <article className="rounded-sm border border-stone-200 bg-white p-6 text-center">
-              <p className="ztai__zh text-2xl leading-loose">勤能补拙</p>
-              <p className="mt-2 text-sm text-stone-500">qínnéngbǔzhuō</p>
+              <p className="ztai__zh text-2xl leading-loose">
+                不比不知道，一比吓一跳。
+              </p>
+              <p className="mt-2 text-sm text-stone-500">
+                Bù bǐ bù zhīdào, yì bǐ xià yí tiào.
+              </p>
               <p className="mt-1 text-sm text-stone-600">
-                cần cù bù thông minh
+                Không so không biết, vừa so liền giật mình.
               </p>
             </article>
             <article className="col-span-1 rounded-sm border border-stone-200 bg-white p-6 text-center lg:col-span-2">
               <p className="ztai__zh text-2xl leading-loose">
-                己所不欲，勿施于人。
+                无求到处人情好，
+                <br />
+                不饮随它酒价高。
               </p>
               <p className="mt-2 text-sm text-stone-500">
-                Jǐsuǒbúyù, wùshīyúrén.
+                Wú qiú dàochù rénqíng hǎo,
+                <br />
+                Bù yǐn suí tā jiǔjià gāo.
               </p>
               <p className="mt-1 text-sm text-stone-600">
-                Điều gì mình không muốn thì đừng làm cho người khác.
+                Không cầu cạnh thì ở đâu tình người cũng tốt,
+                <br />
+                Không uống thì mặc kệ giá rượu cao.
               </p>
             </article>
           </div>
-        </section> */}
+        </section>
       </main>
     </LessonLayout>
   );

@@ -134,7 +134,7 @@ function ClickableZh({
       {open && (
         <div
           className={`mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-l-2 border-sky-400 pl-3 font-sans ${
-            compact ? "text-[18px] leading-snug" : "text-[20px] leading-snug"
+            compact ? "text-xl leading-snug" : "text-2xl leading-snug"
           }`}
         >
           <span className="font-medium text-sky-700">{pinyin}</span>
@@ -313,7 +313,7 @@ export default function ChineseLessonSlides() {
 
   return (
     <div
-      className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-white"
+      className="aspect-video w-full overflow-hidden rounded-xl"
       style={
         {
           "--r-link-color": "#334155",

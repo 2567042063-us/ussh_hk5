@@ -32,12 +32,12 @@ export const lesson06 = {
     //   href: "/gthnq5/lesson06/word-usage",
     // },
     { id: "phonetic", title: "语音", href: "/gthnq5/lesson06/phonetic" },
-    // { id: "phrases", title: "词语", href: "/gthnq5/lesson06/phrases" },
-    // { id: "exercises", title: "练习", href: "/gthnq5/lesson06/exercises" },
-    // {
-    //   id: "supplementary",
-    //   title: "补充课文",
-    //   href: "/gthnq5/lesson06/supplementary",
-    // },
+    { id: "phrases", title: "词语", href: "/gthnq5/lesson06/phrases" },
+    { id: "exercises", title: "练习", href: "/gthnq5/lesson06/exercises" },
+    {
+      id: "supplementary",
+      title: "补充课文",
+      href: "/gthnq5/lesson06/supplementary",
+    },
   ],
 } satisfies LessonConfig;
