@@ -195,24 +195,17 @@ export default function Page() {
   return (
     <>
       <main className="px-6 pb-5">
-        <div className="z-9 sticky top-0 mb-3 w-full bg-white/95 py-2 backdrop-blur dark:bg-slate-800/95">
-          <audio controls preload="none" className="lesson-audio h-10 w-full">
-            <source
-              src="https://bh9cualrgy9xkq87.public.blob.vercel-storage.com/gthnq4/17-kewen1.mp3"
-              type="audio/mpeg"
-            />
-            Trình duyệt của bạn không hỗ trợ phát âm thanh.
-          </audio>
-        </div>
-        <div className="mb-2 flex items-center justify-between">
-          <div className="inline-flex items-center gap-3 rounded-lg bg-stone-200 px-3 py-1.5">
-            <span className="text-stone-600">一</span>
-            <span className="rounded bg-stone-500 px-2 py-0.5 text-white">
-              课文 <span className="text-sm">Kèwén</span>{" "}
-              <span className="text-sm">Text</span>
-            </span>
+        <div className="my-3 flex items-center justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm text-stone-500">
+              Bấm vào từng câu để xem pinyin và nghĩa tiếng Việt.
+            </p>
+            <p className="text-sm text-stone-500">
+              Có <b>{baCount}</b> câu dùng chữ{" "}
+              <b className="text-rose-600">{BA}</b> → bấm vào để xem giải thích.
+            </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => {
@@ -220,7 +213,7 @@ export default function Page() {
                 setBaSel(null);
               }}
               aria-pressed={showBa}
-              className={`rounded border px-3 py-1 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+              className={`whitespace-nowrap rounded border px-3 py-1 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
                 showBa
                   ? "border-yellow-400 bg-yellow-100 text-stone-800"
                   : "border-stone-300 text-stone-700 hover:bg-stone-100"
@@ -231,23 +224,12 @@ export default function Page() {
             <button
               type="button"
               onClick={toggleAll}
-              className="rounded border border-stone-300 px-3 py-1 text-sm text-stone-700 hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              className="whitespace-nowrap rounded border border-stone-300 px-3 py-1 text-sm text-stone-700 hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
             >
               {allOpen ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}
             </button>
           </div>
         </div>
-        <p className="mb-6 text-sm text-stone-500">
-          Bấm vào từng câu để xem pinyin và nghĩa tiếng Việt.
-          {showBa && (
-            <>
-              {" "}
-              Có <b>{baCount}</b> câu dùng chữ{" "}
-              <b className="text-rose-600">{BA}</b> (tô vàng). Bấm vào chữ 把
-              màu đỏ để xem giải thích.
-            </>
-          )}
-        </p>
 
         <article className="space-y-6">
           <h2 className="ztai__zh mb-1 text-center font-serif text-3xl text-stone-900">

@@ -1,6 +1,22 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+
+import {
+  formatCueTime,
+  type SubTextItem,
+} from "@shared/components/audiosub/audioSubAlign";
+import {
+  AudioSubPlayer,
+  useAudioSubSync,
+} from "@shared/components/audiosub/AudioSubPlayer";
 
 export interface KewenLessonTitle {
   ordinal: string;
@@ -41,19 +57,38 @@ export default function KewenLesson({
   title,
   children,
 }: KewenLessonProps) {
-  const paragraphId = (paragraphIndex: number, sentenceIndex: number) =>
-    `${lessonId}-p${paragraphIndex}-${sentenceIndex}`;
-  const questionId = (index: number) => `${lessonId}-q${index}`;
-  const allIds = [
-    ...paragraphs.flatMap((paragraph, paragraphIndex) =>
-      getSentences(paragraph).map((_, sentenceIndex) =>
-        paragraphId(paragraphIndex, sentenceIndex),
-      ),
-    ),
-    ...questions.map((_, index) => questionId(index)),
-  ];
-  const [open, setOpen] = useState<Set<string>>(new Set());
+  const paragraphId = useCallback(
+    (paragraphIndex: number, sentenceIndex: number) =>
+      `${lessonId}-p${paragraphIndex}-${sentenceIndex}`,
+    [lessonId],
+  );
+  const questionId = useCallback(
+    (index: number) => `${lessonId}-q${index}`,
+    [lessonId],
+  );
 
+  const subItems = useMemo<SubTextItem[]>(
+    () =>
+      paragraphs.flatMap((paragraph, paragraphIndex) =>
+        getSentences(paragraph).map((sentence, sentenceIndex) => ({
+          id: paragraphId(paragraphIndex, sentenceIndex),
+          zh: sentence.zh,
+          py: sentence.py,
+          vi: sentence.vi,
+        })),
+      ),
+    [paragraphs, paragraphId],
+  );
+
+  const allIds = useMemo(
+    () => [
+      ...subItems.map((item) => item.id),
+      ...questions.map((_, index) => questionId(index)),
+    ],
+    [subItems, questions, questionId],
+  );
+
+  const [open, setOpen] = useState<Set<string>>(new Set());
   const toggle = (id: string) =>
     setOpen((current) => {
       const next = new Set(current);
@@ -61,22 +96,63 @@ export default function KewenLesson({
       else next.add(id);
       return next;
     });
-
-  const allOpen = open.size === allIds.length;
+  const allOpen = open.size === allIds.length && allIds.length > 0;
   const toggleAll = () => setOpen(allOpen ? new Set() : new Set(allIds));
-  const sentenceButtonClass = (id: string) =>
-    `cursor-pointer rounded-sm text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
-      open.has(id) ? "bg-stone-100" : "hover:bg-amber-50"
+
+  const sync = useAudioSubSync({ audioSource, items: subItems });
+  const rowRefs = useRef<Map<string, HTMLElement>>(new Map());
+
+  useEffect(() => {
+    if (
+      !sync.subEnabled ||
+      !sync.autoScrollSub ||
+      !sync.isPlaying ||
+      !sync.activeCue
+    ) {
+      return;
+    }
+    const el = rowRefs.current.get(sync.activeCue.id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [sync.subEnabled, sync.autoScrollSub, sync.isPlaying, sync.activeCue]);
+
+  const sentenceButtonClass = (id: string) => {
+    const isActiveSub = sync.subEnabled && sync.activeCue?.id === id;
+    return `cursor-pointer rounded-sm text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+      isActiveSub
+        ? "bg-amber-100/80 ring-1 ring-amber-300"
+        : open.has(id)
+          ? "bg-stone-100"
+          : "hover:bg-amber-50"
     }`;
+  };
+
+  const renderSeekButton = (id: string) => {
+    if (!sync.subEnabled) return null;
+    const cue = sync.cueById.get(id);
+    if (!cue) return null;
+    const isActive = sync.activeCue?.id === id;
+    return (
+      <button
+        type="button"
+        onClick={() => sync.seekToCue(cue)}
+        title={`Phát câu từ ${formatCueTime(cue.start)}`}
+        className={`mr-1.5 inline-flex items-center gap-1 rounded px-1.5 py-0.5 align-middle font-mono text-xs transition-colors ${
+          isActive
+            ? "bg-amber-200 text-stone-900"
+            : "bg-stone-100 text-stone-500 hover:bg-stone-200 hover:text-stone-800"
+        }`}
+      >
+        <span>▶</span>
+        <span>{formatCueTime(cue.start)}</span>
+      </button>
+    );
+  };
 
   return (
     <main id={lessonId} className="px-3 pb-8 pt-3 sm:px-6 sm:pb-10 sm:pt-3">
-      <div className="z-9 sticky top-0 mb-3 w-full bg-white/95 py-2 backdrop-blur dark:bg-slate-800/95">
-        <audio controls preload="none" className="lesson-audio h-10 w-full">
-          <source src={audioSource} type="audio/mpeg" />
-          Trình duyệt của bạn không hỗ trợ phát âm thanh.
-        </audio>
-      </div>
+      <AudioSubPlayer audioSource={audioSource} sync={sync} />
 
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-3 rounded-lg bg-stone-200 px-3 py-1.5">
@@ -87,6 +163,7 @@ export default function KewenLesson({
             <span className="text-sm">Text</span>
           </span>
         </div>
+
         <button
           type="button"
           onClick={toggleAll}
@@ -130,7 +207,14 @@ export default function KewenLesson({
                   {sentences.map((sentence, sentenceIndex) => {
                     const id = paragraphId(paragraphIndex, sentenceIndex);
                     return (
-                      <p key={id}>
+                      <p
+                        key={id}
+                        ref={(el) => {
+                          if (el) rowRefs.current.set(id, el);
+                          else rowRefs.current.delete(id);
+                        }}
+                      >
+                        {renderSeekButton(id)}
                         <button
                           type="button"
                           onClick={() => toggle(id)}
@@ -147,15 +231,25 @@ export default function KewenLesson({
                 sentences.map((sentence, sentenceIndex) => {
                   const id = paragraphId(paragraphIndex, sentenceIndex);
                   return (
-                    <div key={id} className="space-y-2">
-                      <button
-                        type="button"
-                        onClick={() => toggle(id)}
-                        aria-expanded={open.has(id)}
-                        className={`ztai__zh block w-full text-left text-2xl leading-10 text-stone-900 ${sentenceButtonClass(id)}`}
-                      >
-                        {sentence.zh}
-                      </button>
+                    <div
+                      key={id}
+                      ref={(el) => {
+                        if (el) rowRefs.current.set(id, el);
+                        else rowRefs.current.delete(id);
+                      }}
+                      className="space-y-2"
+                    >
+                      <div className="flex items-baseline gap-1">
+                        {renderSeekButton(id)}
+                        <button
+                          type="button"
+                          onClick={() => toggle(id)}
+                          aria-expanded={open.has(id)}
+                          className={`ztai__zh block w-full text-left text-2xl leading-10 text-stone-900 ${sentenceButtonClass(id)}`}
+                        >
+                          {sentence.zh}
+                        </button>
+                      </div>
                       {open.has(id) && (
                         <div className="pl-2">
                           <Reveal sentence={sentence} />
@@ -165,23 +259,33 @@ export default function KewenLesson({
                   );
                 })
               ) : (
-                <p className={base}>
+                <div className={base}>
                   {sentences.map((sentence, sentenceIndex) => {
                     const id = paragraphId(paragraphIndex, sentenceIndex);
                     return (
-                      <button
+                      <div
                         key={id}
-                        type="button"
-                        onClick={() => toggle(id)}
-                        aria-expanded={open.has(id)}
-                        className={`ztai__zh block w-full text-left ${sentenceButtonClass(id)}`}
+                        ref={(el) => {
+                          if (el) rowRefs.current.set(id, el);
+                          else rowRefs.current.delete(id);
+                        }}
+                        className="flex items-baseline gap-1"
                       >
-                        {sentence.zh}
-                      </button>
+                        {renderSeekButton(id)}
+                        <button
+                          type="button"
+                          onClick={() => toggle(id)}
+                          aria-expanded={open.has(id)}
+                          className={`ztai__zh block w-full text-left ${sentenceButtonClass(id)}`}
+                        >
+                          {sentence.zh}
+                        </button>
+                      </div>
                     );
                   })}
-                </p>
+                </div>
               )}
+
               {!isSimpleParagraph && opened.length > 0 && (
                 <div className="space-y-3 pl-2">
                   {opened.map(({ sentence, id }) => (

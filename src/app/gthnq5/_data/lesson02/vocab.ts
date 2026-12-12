@@ -3,6 +3,21 @@ import type {
   Gthnq5VocabSection,
 } from "@shared/types/gthnq5";
 
+export const POS_LABEL: Record<string, string> = {
+  名: "danh từ",
+  动: "động từ",
+  形: "tính từ",
+  副: "phó từ",
+  连: "liên từ",
+  介: "giới từ",
+  量: "lượng từ",
+  成语: "thành ngữ",
+  助: "trợ từ",
+  代: "đại từ",
+  专名: "tên riêng",
+  谚语: "tục ngữ",
+};
+
 export const MAIN: Gthnq5VocabEntry[] = [
   {
     id: 1,

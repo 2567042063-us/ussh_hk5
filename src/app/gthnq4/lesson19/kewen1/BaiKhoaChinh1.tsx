@@ -1,11 +1,17 @@
 "use client";
 
-import DialogueReader from "../../KewenDialogueReader";
+import KewenDialogueReader from "../../_components/KewenDialogueReader";
 import { dialogue1 } from "../Kewen";
 
 const AUDIO_SRC =
   "https://bh9cualrgy9xkq87.public.blob.vercel-storage.com/gthnq4/19-1.mp3";
 
 export default function Page() {
-  return <DialogueReader dialogue={dialogue1} audioSrc={AUDIO_SRC} />;
+  return (
+    <KewenDialogueReader
+      lessonId="gthnq4bai19kewen1"
+      dialogue={dialogue1}
+      audioSource={AUDIO_SRC}
+    />
+  );
 }

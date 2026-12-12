@@ -9,18 +9,18 @@ interface ExamItem {
 }
 
 const EXAMS: ExamItem[] = [
-  { d: "2026-11-11", t: "GK · Ngữ pháp - Dịch SC3", s: "sc3" },
-  { d: "2026-12-03", t: "GK · Ngữ pháp TC1", s: "tc1" },
-  { d: "2026-12-08", t: "GK · Đọc hiểu sơ cấp", s: "dochieu" },
-  { d: "2026-12-11", t: "GK · Dịch TC1", s: "dich" },
+  // { d: "2026-11-11", t: "GK · Ngữ pháp - Dịch SC3", s: "sc3" },
+  // { d: "2026-12-03", t: "GK · Ngữ pháp TC1", s: "tc1" },
+  // { d: "2026-12-08", t: "GK · Đọc hiểu sơ cấp", s: "dochieu" },
+  // { d: "2026-12-11", t: "GK · Dịch TC1", s: "dich" },
   { d: "2026-12-26", t: "GK · Khẩu ngữ SC2", s: "kn" },
   {
-    d: "2027-01-11",
+    d: "2027-01-4",
     t: "CK · Ngữ pháp - Dịch SC3 (ca 1) + Đọc hiểu sơ cấp (ca 2)",
     s: "sc3",
   },
   {
-    d: "2027-01-12",
+    d: "2027-01-5",
     t: "CK · Ngữ pháp TC1 (ca 1) + Dịch TC1 (ca 2)",
     s: "tc1",
   },

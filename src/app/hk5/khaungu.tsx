@@ -1,3 +1,5 @@
+import KhauNguCKDetails from "./KhauNguCKDetails";
+
 export default function KhauNgu() {
   return (
     <div className="max-w-200 mx-auto mb-10">
@@ -45,7 +47,9 @@ export default function KhauNgu() {
               <tr>
                 <td>1</td>
                 <td>
-                  <span className="ztai__zh text-2xl leading-[1.55]">学习汉语的目标</span>
+                  <span className="ztai__zh text-2xl leading-[1.55]">
+                    学习汉语的目标
+                  </span>
                   <br />
                   <small>Xuéxí Hànyǔ de mùbiāo</small>
                 </td>
@@ -54,7 +58,9 @@ export default function KhauNgu() {
               <tr>
                 <td>2</td>
                 <td>
-                  <span className="ztai__zh text-2xl leading-[1.55]">一次难忘的购物经历</span>
+                  <span className="ztai__zh text-2xl leading-[1.55]">
+                    一次难忘的购物经历
+                  </span>
                   <br />
                   <small>Yí cì nánwàng de gòuwù jīnglì</small>
                 </td>
@@ -63,7 +69,9 @@ export default function KhauNgu() {
               <tr>
                 <td>3</td>
                 <td>
-                  <span className="ztai__zh text-2xl leading-[1.55]">说说你这个假期的计划</span>
+                  <span className="ztai__zh text-2xl leading-[1.55]">
+                    说说你这个假期的计划
+                  </span>
                   <br />
                   <small>Shuōshuo nǐ zhège jiàqī de jìhuà</small>
                 </td>
@@ -72,7 +80,9 @@ export default function KhauNgu() {
               <tr>
                 <td>4</td>
                 <td>
-                  <span className="ztai__zh text-2xl leading-[1.55]">说说你所在城市的季节特点</span>
+                  <span className="ztai__zh text-2xl leading-[1.55]">
+                    说说你所在城市的季节特点
+                  </span>
                   <br />
                   <small>Shuōshuo nǐ suǒzài chéngshì de jìjié tèdiǎn</small>
                 </td>
@@ -81,16 +91,10 @@ export default function KhauNgu() {
             </tbody>
           </table>
         </div>
-        <h4 className="text-center text-xl text-cyan-600 dark:text-cyan-400">
+        <h4 className="mt-5 text-center text-xl text-cyan-600 dark:text-cyan-400">
           CK (15/01)
         </h4>
-        <ul>
-          <li>Khoảng 10 chủ đề (gồm 4 chủ đề của GK).</li>
-          <li>
-            Thi cá nhân, bốc thăm ngẫu nhiên chọn chủ đề, tương tự thi Khẩu ngữ
-            CK ở HK4.
-          </li>
-        </ul>
+        <KhauNguCKDetails />
       </div>
     </div>
   );

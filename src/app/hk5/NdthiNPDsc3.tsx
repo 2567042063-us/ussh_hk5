@@ -2,7 +2,7 @@ export default function NdthiNPDsc3() {
   return (
     <div className="max-w-200 mx-auto rounded-lg bg-white p-5 shadow dark:bg-slate-700">
       <h1 className="text-xl font-bold text-sky-700 dark:text-sky-400">
-        💯 Nội dung Thi GK Ngữ Pháp-Dịch SC3.
+        💯 Nội dung Thi GK Ngữ Pháp-Dịch SC3. (in-progress)
       </h1>
       <div className="text-sky-700 dark:text-sky-400">
         *Nội dung thi môn DỊCH (5 điểm) gồm:

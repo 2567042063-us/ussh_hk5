@@ -20,7 +20,7 @@ export default function Page() {
 
       <div className="container flex-1 px-3 md:px-0">
         <nav className="z-2 sticky top-0 flex flex-wrap justify-center gap-2 bg-white py-2 text-lg font-light dark:bg-slate-800">
-          {["GTHN", "Khẩu ngữ", "Đọc hiểu SC"].map((subject, index) => (
+          {["GTHN", "Khẩu ngữ"].map((subject, index) => (
             <a
               key={index}
               href={`#m${index + 1}`}
@@ -46,56 +46,20 @@ export default function Page() {
                 ٩꒰｡•◡•｡꒱۶
               </Link> */}
               GTHN
-              {/* <Link
+              <Link
                 href="/hk5/gthn"
                 prefetch={false}
                 className="ml-3 text-lg text-sky-600 hover:text-yellow-600 dark:text-sky-300 dark:hover:text-yellow-400"
               >
-                °ʚ(*´꒳`*)ɞ°
-              </Link> */}
+                °ʚ(*´꒳`*)ɞ° Bài tập
+              </Link>
             </h2>
 
             <div className="mb-4 grid grid-cols-1 gap-3 text-slate-500 dark:text-slate-300 md:grid-cols-[1fr_1fr]">
               <div className="flex flex-col rounded-sm border border-cyan-800/20 p-5 dark:border-slate-700">
-                <div className="flex justify-between border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
-                  {/* <Link
-                    href="/hk5/dich"
-                    prefetch={false}
-                    // target="_blank"
-                    // rel="noopener noreferrer"
-                    className="text-sky-600 hover:text-yellow-600 dark:text-sky-300 dark:hover:text-yellow-400"
-                  >
-                    •̀ ᴗ - Luyện Dịch
-                  </Link> */}
-                  <Link
-                    href="/hk5/tuvung/hanzi-review"
-                    prefetch={false}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sky-600 hover:text-yellow-600 dark:text-sky-300 dark:hover:text-yellow-400"
-                  >
-                    Từ vựng • ˕ •
-                  </Link>
-                  <Link
-                    href="/hk5/baitap"
-                    prefetch={false}
-                    className="text-sky-600 hover:text-yellow-600 dark:text-sky-300 dark:hover:text-yellow-400"
-                  >
-                    Bài tập
-                  </Link>
-                </div>
-                {/* <div className="flex justify-between border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700"> */}
-
-                {/* <Link
-                    href="/hk5/gthn"
-                    prefetch={false}
-                    // target="_blank"
-                    // rel="noopener noreferrer"
-                    className="text-sky-600 hover:text-yellow-600 dark:text-sky-300 dark:hover:text-yellow-400"
-                  >
-                    GTHN
-                  </Link> */}
-                {/* </div> */}
+                <p className="text-xl font-bold text-sky-700 dark:text-sky-400">
+                  CK ___ DỊCH
+                </p>
 
                 <ul className="text-slate-800 dark:text-slate-200">
                   <li className="border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
@@ -105,9 +69,9 @@ export default function Page() {
                     Dịch sang Trung: 5 câu, 1 đoạn.
                   </li>
                   <li className="border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
-                    Phạm vi: quyển 4,{" "}
-                    <span className="font-bold text-fuchsia-600">
-                      bài 15-25
+                    Phạm vi:
+                    <span className="ml-3 font-bold text-fuchsia-600">
+                      quyển 4, quyển 5
                     </span>
                     <br />
                     (70% đã học + 30% bên ngoài).
@@ -119,6 +83,9 @@ export default function Page() {
               </div>
 
               <div className="flex flex-col gap-1.5 rounded-sm border border-cyan-800/20 p-3 dark:border-slate-700">
+                <p className="text-xl font-bold text-sky-700 dark:text-sky-400">
+                  CK ___ Ngữ Pháp (in-progress)
+                </p>
                 <ul className="mt-3 text-slate-800 dark:text-slate-200">
                   <li className="border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
                     Câu hỏi trắc nghiệm (25x0.2 = 5 điểm)
@@ -133,9 +100,9 @@ export default function Page() {
                     Điền trống không cho từ (10x0.2 = 2.0 điểm)
                   </li>
                   <li className="border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
-                    Phạm vi: quyển 4,{" "}
+                    Phạm vi:
                     <span className="font-bold text-fuchsia-600">
-                      bài 15-25
+                      quyển 4, quyển 5
                     </span>
                     <br />
                     (70% đã học + 30% bên ngoài).
