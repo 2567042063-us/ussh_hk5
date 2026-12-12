@@ -73,5 +73,40 @@ export const hanyuyuedujiaocheng = {
       title: "课文十四",
       href: "/dochieusc/hanyu-yuedu-jiaocheng/lesson14",
     },
+    {
+      id: "hanyu-yuedu-jiaochenglesson15",
+      title: "课文十五",
+      href: "/dochieusc/hanyu-yuedu-jiaocheng/lesson15",
+    },
+    {
+      id: "hanyu-yuedu-jiaochenglesson16",
+      title: "课文十六",
+      href: "/dochieusc/hanyu-yuedu-jiaocheng/lesson16",
+    },
+    {
+      id: "hanyu-yuedu-jiaochenglesson17",
+      title: "课文十七",
+      href: "/dochieusc/hanyu-yuedu-jiaocheng/lesson17",
+    },
+    {
+      id: "hanyu-yuedu-jiaochenglesson18",
+      title: "课文十八",
+      href: "/dochieusc/hanyu-yuedu-jiaocheng/lesson18",
+    },
+    {
+      id: "hanyu-yuedu-jiaochenglesson19",
+      title: "课文十九",
+      href: "/dochieusc/hanyu-yuedu-jiaocheng/lesson19",
+    },
+    {
+      id: "hanyu-yuedu-jiaochenglesson20",
+      title: "课文二十",
+      href: "/dochieusc/hanyu-yuedu-jiaocheng/lesson20",
+    },
+    {
+      id: "hanyu-yuedu-jiaochenglesson21",
+      title: "课文二十一",
+      href: "/dochieusc/hanyu-yuedu-jiaocheng/lesson21",
+    },
   ],
 } satisfies LessonConfig;
