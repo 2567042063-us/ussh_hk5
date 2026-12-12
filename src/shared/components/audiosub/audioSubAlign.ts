@@ -54,10 +54,18 @@ export function buildFallbackCues<T extends SubTextItem>(
   });
 }
 
+export type AlignMode = "sentence" | "word";
+
+export interface AlignOptions {
+  mode?: AlignMode;
+}
+
 export function alignItemsWithAudioBuffer<T extends SubTextItem>(
   buffer: AudioBuffer,
   items: T[],
+  options: AlignOptions = {},
 ): TimedCue<T>[] {
+  const mode = options.mode ?? "sentence";
   const duration = buffer.duration;
   if (items.length === 0 || !Number.isFinite(duration) || duration <= 0) {
     return [];
@@ -121,15 +129,28 @@ export function alignItemsWithAudioBuffer<T extends SubTextItem>(
     return buildFallbackCues(items, duration, chunks[0]?.start ?? 0);
   }
 
-  // Skip intro announcement before the first long pause (>1.4s in first 15s)
+  // Skip intro announcement before the first long pause:
+  // - In "word" mode (vocab), "二 生词" ends by ~4.2s and the first long pause (>1.15s) marks Word 1.
+  // - In "sentence" mode (kewen), lesson title/section header can span up to ~15s (>1.4s pause).
   let bodyStartIdx = 0;
-  let bestIntroGap = 0;
-  for (let i = 0; i < chunks.length - 1; i++) {
-    if (chunks[i].end > 15) break;
-    const gap = chunks[i + 1].start - chunks[i].end;
-    if (gap > 1.4 && gap > bestIntroGap && chunks.length - (i + 1) >= items.length) {
-      bestIntroGap = gap;
-      bodyStartIdx = i + 1;
+  if (mode === "word") {
+    for (let i = 0; i < chunks.length - 1; i++) {
+      if (chunks[i].end > 4.2) break;
+      const gap = chunks[i + 1].start - chunks[i].end;
+      if (gap > 1.15 && chunks.length - (i + 1) >= items.length) {
+        bodyStartIdx = i + 1;
+        break;
+      }
+    }
+  } else {
+    let bestIntroGap = 0;
+    for (let i = 0; i < chunks.length - 1; i++) {
+      if (chunks[i].end > 15) break;
+      const gap = chunks[i + 1].start - chunks[i].end;
+      if (gap > 1.4 && gap > bestIntroGap && chunks.length - (i + 1) >= items.length) {
+        bestIntroGap = gap;
+        bodyStartIdx = i + 1;
+      }
     }
   }
 
@@ -194,6 +215,7 @@ export function alignItemsWithAudioBuffer<T extends SubTextItem>(
 export async function fetchAndAlignAudio<T extends SubTextItem>(
   audioSource: string,
   items: T[],
+  options: AlignOptions = {},
 ): Promise<{ cues: TimedCue<T>[]; duration: number }> {
   let decoded = decodedBufferCache.get(audioSource);
   if (!decoded) {
@@ -214,7 +236,7 @@ export async function fetchAndAlignAudio<T extends SubTextItem>(
     }
   }
   return {
-    cues: alignItemsWithAudioBuffer(decoded, items),
+    cues: alignItemsWithAudioBuffer(decoded, items, options),
     duration: decoded.duration,
   };
 }

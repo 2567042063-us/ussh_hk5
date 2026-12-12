@@ -40,11 +40,24 @@ function getSentences(
   return Array.isArray(paragraph) ? paragraph : paragraph.s;
 }
 
-function Reveal({ sentence }: { sentence: Sentence_gthnq5 }) {
+function Reveal({
+  sentence,
+  showPy = true,
+  showVi = true,
+}: {
+  sentence: Sentence_gthnq5;
+  showPy?: boolean;
+  showVi?: boolean;
+}) {
+  if (!showPy && !showVi) return null;
   return (
     <div className="border-l-2 border-stone-300 pl-3">
-      <p className="text-sm leading-6 text-stone-500">{sentence.py}</p>
-      <p className="text-base leading-6 text-stone-800">{sentence.vi}</p>
+      {showPy && (
+        <p className="text-sm leading-6 text-stone-500">{sentence.py}</p>
+      )}
+      {showVi && (
+        <p className="text-base leading-6 text-stone-800">{sentence.vi}</p>
+      )}
     </div>
   );
 }
@@ -122,10 +135,19 @@ export default function KewenLesson({
     return `cursor-pointer rounded-sm text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
       isActiveSub
         ? "bg-amber-100/80 ring-1 ring-amber-300"
-        : open.has(id)
+        : !sync.subEnabled && open.has(id)
           ? "bg-stone-100"
           : "hover:bg-amber-50"
     }`;
+  };
+
+  const handleSentenceClick = (id: string) => {
+    if (sync.subEnabled) {
+      const cue = sync.cueById.get(id);
+      if (cue) sync.seekToCue(cue);
+      return;
+    }
+    toggle(id);
   };
 
   const renderSeekButton = (id: string) => {
@@ -138,7 +160,7 @@ export default function KewenLesson({
         type="button"
         onClick={() => sync.seekToCue(cue)}
         title={`Phát câu từ ${formatCueTime(cue.start)}`}
-        className={`mr-1.5 inline-flex items-center gap-1 rounded px-1.5 py-0.5 align-middle font-mono text-xs transition-colors ${
+        className={`mr-1.5 inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 align-middle font-mono text-xs transition-colors ${
           isActive
             ? "bg-amber-200 text-stone-900"
             : "bg-stone-100 text-stone-500 hover:bg-stone-200 hover:text-stone-800"
@@ -152,7 +174,11 @@ export default function KewenLesson({
 
   return (
     <main id={lessonId} className="px-3 pb-8 pt-3 sm:px-6 sm:pb-10 sm:pt-3">
-      <AudioSubPlayer audioSource={audioSource} sync={sync} />
+      <AudioSubPlayer
+        audioSource={audioSource}
+        sync={sync}
+        showActiveSubCard={false}
+      />
 
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-3 rounded-lg bg-stone-200 px-3 py-1.5">
@@ -164,13 +190,15 @@ export default function KewenLesson({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={toggleAll}
-          className="rounded border border-stone-300 px-3 py-1 text-sm text-stone-700 hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-        >
-          {allOpen ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}
-        </button>
+        {!sync.subEnabled && (
+          <button
+            type="button"
+            onClick={toggleAll}
+            className="rounded border border-stone-300 px-3 py-1 text-sm text-stone-700 hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+          >
+            {allOpen ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}
+          </button>
+        )}
       </div>
 
       {title && (
@@ -185,12 +213,11 @@ export default function KewenLesson({
         </div>
       )}
 
-      <article className="space-y-1">
+      <article className="space-y-3">
         {paragraphs.map((paragraph, paragraphIndex) => {
           const sentences = getSentences(paragraph);
           const kind = Array.isArray(paragraph) ? undefined : paragraph.kind;
           const isSign = kind === "sign";
-          const isSimpleParagraph = Array.isArray(paragraph);
           const opened = sentences
             .map((sentence, sentenceIndex) => ({
               sentence,
@@ -200,35 +227,14 @@ export default function KewenLesson({
           const base =
             "text-2xl leading-10 text-stone-900 " + (kind ? "" : "indent-8");
 
-          return (
-            <section key={paragraphIndex} className="ztai__paragraph space-y-2">
-              {isSign ? (
-                <div className="text-right text-2xl leading-10 text-stone-900">
-                  {sentences.map((sentence, sentenceIndex) => {
-                    const id = paragraphId(paragraphIndex, sentenceIndex);
-                    return (
-                      <p
-                        key={id}
-                        ref={(el) => {
-                          if (el) rowRefs.current.set(id, el);
-                          else rowRefs.current.delete(id);
-                        }}
-                      >
-                        {renderSeekButton(id)}
-                        <button
-                          type="button"
-                          onClick={() => toggle(id)}
-                          aria-expanded={open.has(id)}
-                          className={`ztai__zh ${sentenceButtonClass(id)}`}
-                        >
-                          {sentence.zh}
-                        </button>
-                      </p>
-                    );
-                  })}
-                </div>
-              ) : isSimpleParagraph ? (
-                sentences.map((sentence, sentenceIndex) => {
+          // Khi bật Sub: tách từng câu xuống hàng riêng + hiện pinyin & nghĩa ngay bên dưới
+          if (sync.subEnabled) {
+            return (
+              <section
+                key={paragraphIndex}
+                className="ztai__paragraph space-y-3"
+              >
+                {sentences.map((sentence, sentenceIndex) => {
                   const id = paragraphId(paragraphIndex, sentenceIndex);
                   return (
                     <div
@@ -237,56 +243,75 @@ export default function KewenLesson({
                         if (el) rowRefs.current.set(id, el);
                         else rowRefs.current.delete(id);
                       }}
-                      className="space-y-2"
+                      className="space-y-1.5"
                     >
-                      <div className="flex items-baseline gap-1">
+                      <div className="flex items-baseline gap-1.5">
                         {renderSeekButton(id)}
                         <button
                           type="button"
-                          onClick={() => toggle(id)}
-                          aria-expanded={open.has(id)}
-                          className={`ztai__zh block w-full text-left text-2xl leading-10 text-stone-900 ${sentenceButtonClass(id)}`}
+                          onClick={() => handleSentenceClick(id)}
+                          className={`ztai__zh text-2xl leading-10 text-stone-900 ${sentenceButtonClass(id)}`}
                         >
                           {sentence.zh}
                         </button>
                       </div>
-                      {open.has(id) && (
+                      {(sync.showPy || sync.showVi) && (
                         <div className="pl-2">
-                          <Reveal sentence={sentence} />
+                          <Reveal
+                            sentence={sentence}
+                            showPy={sync.showPy}
+                            showVi={sync.showVi}
+                          />
                         </div>
                       )}
                     </div>
                   );
-                })
+                })}
+              </section>
+            );
+          }
+
+          // Khi không bật Sub: hiện đoạn văn liền mạch như sách
+          return (
+            <section key={paragraphIndex} className="ztai__paragraph space-y-2">
+              {isSign ? (
+                <div className="text-right text-2xl leading-10 text-stone-900">
+                  {sentences.map((sentence, sentenceIndex) => {
+                    const id = paragraphId(paragraphIndex, sentenceIndex);
+                    return (
+                      <p key={id}>
+                        <button
+                          type="button"
+                          onClick={() => toggle(id)}
+                          aria-expanded={open.has(id)}
+                          className={`ztai__zh inline ${sentenceButtonClass(id)}`}
+                        >
+                          {sentence.zh}
+                        </button>
+                      </p>
+                    );
+                  })}
+                </div>
               ) : (
                 <div className={base}>
                   {sentences.map((sentence, sentenceIndex) => {
                     const id = paragraphId(paragraphIndex, sentenceIndex);
                     return (
-                      <div
+                      <button
                         key={id}
-                        ref={(el) => {
-                          if (el) rowRefs.current.set(id, el);
-                          else rowRefs.current.delete(id);
-                        }}
-                        className="flex items-baseline gap-1"
+                        type="button"
+                        onClick={() => toggle(id)}
+                        aria-expanded={open.has(id)}
+                        className={`ztai__zh inline ${sentenceButtonClass(id)}`}
                       >
-                        {renderSeekButton(id)}
-                        <button
-                          type="button"
-                          onClick={() => toggle(id)}
-                          aria-expanded={open.has(id)}
-                          className={`ztai__zh block w-full text-left ${sentenceButtonClass(id)}`}
-                        >
-                          {sentence.zh}
-                        </button>
-                      </div>
+                        {sentence.zh}
+                      </button>
                     );
                   })}
                 </div>
               )}
 
-              {!isSimpleParagraph && opened.length > 0 && (
+              {opened.length > 0 && (
                 <div className="space-y-3 pl-2">
                   {opened.map(({ sentence, id }) => (
                     <Reveal key={id} sentence={sentence} />

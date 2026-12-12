@@ -585,7 +585,9 @@ export default function VocabLesson({
       setIsAligning(true);
       setAlignError(null);
       try {
-        const result = await fetchAndAlignAudio(audioSource, subItems);
+        const result = await fetchAndAlignAudio(audioSource, subItems, {
+          mode: "word",
+        });
         if (result.cues.length > 0) {
           alignedKeyRef.current = key;
           setAlignedCues(result.cues);

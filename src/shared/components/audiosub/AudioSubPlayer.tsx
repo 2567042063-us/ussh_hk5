@@ -24,6 +24,8 @@ export function useAudioSubSync<T extends SubTextItem>({
 
   const [subEnabled, setSubEnabled] = useState(false);
   const [autoScrollSub, setAutoScrollSub] = useState(true);
+  const [showPy, setShowPy] = useState(true);
+  const [showVi, setShowVi] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -147,6 +149,10 @@ export function useAudioSubSync<T extends SubTextItem>({
     subEnabled,
     autoScrollSub,
     setAutoScrollSub,
+    showPy,
+    setShowPy,
+    showVi,
+    setShowVi,
     isPlaying,
     setIsPlaying,
     currentTime,
@@ -169,20 +175,23 @@ export function useAudioSubSync<T extends SubTextItem>({
 export interface AudioSubPlayerProps<T extends SubTextItem> {
   audioSource: string;
   sync: ReturnType<typeof useAudioSubSync<T>>;
+  showActiveSubCard?: boolean;
 }
 
 export function AudioSubPlayer<T extends SubTextItem>({
   audioSource,
   sync,
+  showActiveSubCard = true,
 }: AudioSubPlayerProps<T>) {
-  const [showPy, setShowPy] = useState(true);
-  const [showVi, setShowVi] = useState(true);
-
   const {
     audioRef,
     subEnabled,
     autoScrollSub,
     setAutoScrollSub,
+    showPy,
+    setShowPy,
+    showVi,
+    setShowVi,
     isAligning,
     cues,
     activeCueIndex,
@@ -307,7 +316,7 @@ export function AudioSubPlayer<T extends SubTextItem>({
         )}
       </div>
 
-      {subEnabled && activeCue && (
+      {showActiveSubCard && subEnabled && activeCue && (
         <div className="mt-2 rounded-lg border border-stone-200 bg-stone-50 px-3.5 py-2.5 dark:border-slate-700 dark:bg-slate-900/90">
           <p className="ztai__zh text-lg leading-8 text-stone-900 sm:text-xl dark:text-stone-100">
             {activeCue.item.zh}
