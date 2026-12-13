@@ -27,7 +27,7 @@ export const MAIN_NAV = [
   {
     id: "nguphap",
     label: "np",
-    href: "/nguphap",
+    href: "/nguphap/tonghop-np-hk5",
   },
   // {
   //   id: "baitap",
