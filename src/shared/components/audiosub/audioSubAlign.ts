@@ -131,7 +131,8 @@ export function alignItemsWithAudioBuffer<T extends SubTextItem>(
 
   // Skip intro announcement before the first long pause:
   // - In "word" mode (vocab), "二 生词" ends by ~4.2s and the first long pause (>1.15s) marks Word 1.
-  // - In "sentence" mode (kewen), lesson title/section header can span up to ~15s (>1.4s pause).
+  //   Also merge minor intra-word micro-pauses (<0.75s) and trim any trailing "专名" section beyond items.length.
+  // - In "sentence" mode (kewen), lesson title/section/story headers span up to ~15s with >1.15s final pause.
   let bodyStartIdx = 0;
   if (mode === "word") {
     for (let i = 0; i < chunks.length - 1; i++) {
@@ -147,14 +148,29 @@ export function alignItemsWithAudioBuffer<T extends SubTextItem>(
     for (let i = 0; i < chunks.length - 1; i++) {
       if (chunks[i].end > 15) break;
       const gap = chunks[i + 1].start - chunks[i].end;
-      if (gap > 1.4 && gap > bestIntroGap && chunks.length - (i + 1) >= items.length) {
+      if (gap > 1.15 && gap > bestIntroGap && chunks.length - (i + 1) >= items.length) {
         bestIntroGap = gap;
         bodyStartIdx = i + 1;
       }
     }
   }
 
-  const bodyChunks = chunks.slice(bodyStartIdx);
+  let bodyChunks = chunks.slice(bodyStartIdx);
+  if (mode === "word" && bodyChunks.length > items.length) {
+    const merged: Array<{ start: number; end: number }> = [];
+    for (const chunk of bodyChunks) {
+      const prev = merged[merged.length - 1];
+      if (prev && chunk.start - prev.end < 0.75) {
+        prev.end = chunk.end;
+      } else {
+        merged.push({ start: chunk.start, end: chunk.end });
+      }
+    }
+    if (merged.length >= items.length) {
+      bodyChunks = merged.slice(0, items.length);
+    }
+  }
+
   const M = bodyChunks.length;
   const N = items.length;
   if (M < N) {
