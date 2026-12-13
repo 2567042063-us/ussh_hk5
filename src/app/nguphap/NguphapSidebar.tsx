@@ -19,6 +19,11 @@ const topMenus = [
     title: "Tổng hợp NP hk4",
     href: "/nguphap/tonghop-np-hk4",
   },
+  {
+    id: "hk5",
+    title: "Tổng hợp NP hk5",
+    href: "/nguphap/tonghop-np-hk5",
+  },
   { id: "overview", title: "Tổng hợp 2", href: "/nguphap/tonghop2" },
 ];
 

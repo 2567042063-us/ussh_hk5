@@ -505,11 +505,11 @@ export default function Idioms({
                     )}
                   </div>
 
-                  {item.examples.length > 0 && (
+                  {/* {item.examples.length > 0 && (
                     <span className="text-xs tabular-nums text-stone-400 dark:text-slate-500">
                       {item.examples.length} ví dụ
                     </span>
-                  )}
+                  )} */}
                 </div>
 
                 {/* Ảnh minh hoạ nằm ngay dưới từ, giữ nguyên tỉ lệ gốc */}

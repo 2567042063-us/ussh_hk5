@@ -110,8 +110,9 @@ export const idiomsList = [
     title: "南辕北辙",
     pinyin: "Nán yuán běi zhé",
     meaning:
-      "Hướng Nam nhưng lại cho xe đi về hướng Bắc. <br />Nghĩ một đằng, làm một nẻo.",
+      "Muốn đi về hướng Nam nhưng lại cho xe đi về hướng Bắc. <br />Nghĩ một đằng, làm một nẻo / Trống đánh xuôi, kèn thổi ngược.",
     example: "",
+    image: "/images/idioms/noimotdang-lammotneo.jpg",
   },
   {
     id: "than-cuong-luc-trang",
