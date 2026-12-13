@@ -8,6 +8,7 @@ export const idiomsList = [
     pinyin: "Sān tiān dǎ yú, liǎng tiān shài wǎng",
     meaning:
       "Nghĩa đen: 3 ngày đi đánh cá, 2 ngày lại nghỉ phơi lưới. <br />↳ Làm việc không kiên trì, bữa đực bữa cái.",
+    image: "/images/idioms/buaducbuacai.jpg",
     example: "",
   },
   {

@@ -1,82 +1,13 @@
-import React from "react";
+"use client";
 
-import ZhText from "@shared/components/ZhText";
+import React, { useMemo, useState } from "react";
+import Image from "next/image";
+import { ChevronDown, Eye, EyeOff, List, Search, X } from "lucide-react";
 
-/* ============================== DATA =============================== */
-
-import { idiomsList } from "./idioms-list";
-
-/* =====================================================================
-   THÀNH NGỮ / QUÁN NGỮ — idiomsList
-   Cấu trúc data:
-   {
-     id: string,
-     title: string,        // chữ Hán
-     pinyin: string,
-     meaning: string,      // nghĩa + cách dùng (nhận HTML có style)
-     example?: string,     // ví dụ: các dòng cách nhau \n, block cách nhau \n\n
-     image?: string,       // ảnh minh hoạ (tuỳ chọn)
-   }
-   ---------------------------------------------------------------------
-   TÔ ĐỎ: bọc cụm cần tô bằng **...** ngay trong chuỗi data.
-   Ví dụ:
-     "他没带伞，被**淋得像落汤鸡**似的。\nTā méi dài sǎn, bèi **lín de xiàng luò tāng jī** shì de.\n..."
-   ===================================================================== */
+import { idiomsList } from "./idioms-data";
 
 /* ============================== TYPES ============================== */
 
-export type Sentence = {
-  zh: string;
-  py: string;
-  vi: string;
-  added?: boolean;
-};
-
-export type Phrase = { zh: string; py: string; vi: string };
-
-export type UsageGroup = { label: string; items: Phrase[] };
-
-export type Related = {
-  label: string;
-  pos?: string[];
-  zh: string;
-  py?: string;
-  hanViet?: string;
-  vi?: string;
-  usage?: UsageGroup[];
-  examples: Sentence[];
-};
-
-export type ComparePoint = {
-  zh: string;
-  py?: string;
-  desc: string;
-  eg?: Phrase[];
-  examples?: Sentence[];
-};
-export type Compare = {
-  title: string;
-  points: ComparePoint[];
-  examples?: Sentence[];
-};
-
-export type Entry = {
-  id: string | number;
-  zh: string;
-  py: string;
-  pos: string[];
-  hanViet?: string;
-  vi: string;
-  en?: string;
-  image?: string;
-  usage?: UsageGroup[];
-  examples: Sentence[];
-  related?: Related[];
-  compare?: Compare[];
-  notes?: string[];
-};
-
-/** Data gốc của idiomsList */
 export type Idiom = {
   id: string;
   title: string;
@@ -86,18 +17,35 @@ export type Idiom = {
   image?: string;
 };
 
-export type Section = {
-  title: string;
-  subtitle?: string;
-  entries: Entry[];
-  jumpLinks?: boolean;
+type Sentence = {
+  zh: string;
+  py: string;
+  vi: string;
 };
 
 /* ============================ HELPERS ============================== */
 
-/** Tách chuỗi example (các block cách nhau \n\n) thành mảng Sentence */
-function parseExample(raw?: string): Sentence[] {
-  if (!raw) return [];
+function normalizeSearch(text: string): string {
+  return text
+    .replace(/<[^>]+>/g, " ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .trim();
+}
+
+function stripHtml(html: string): string {
+  return html
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parseExamples(raw?: string): Sentence[] {
+  if (!raw?.trim()) return [];
   return raw
     .split(/\n{2,}/)
     .map((block) => block.trim())
@@ -112,323 +60,518 @@ function parseExample(raw?: string): Sentence[] {
     });
 }
 
-/** Map Idiom -> Entry */
-function idiomToEntry(it: Idiom): Entry {
-  return {
-    id: it.id,
-    zh: it.title,
-    py: it.pinyin,
-    pos: ["成语"],
-    vi: it.meaning,
-    image: it.image,
-    examples: parseExample(it.example),
-  };
-}
+/* =========================== SUB-COMPONENTS ============================ */
 
-const MAIN: Entry[] = idiomsList.map(idiomToEntry);
-
-const SECTIONS: Section[] = [
-  {
-    title: "成语 Chéngyǔ · Thành ngữ",
-    subtitle: `${idiomsList.length} thành ngữ`,
-    entries: MAIN,
-    jumpLinks: true,
-  },
-];
-
-/* =========================== COMPONENTS ============================ */
-
-/** Render text có marker **...** thành đỏ đậm */
-function Marked({ text }: { text: string }) {
+/** Tô nổi bật cụm bọc bởi **...** trong câu ví dụ */
+function MarkedText({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return (
-    <span>
-      {parts.map((p, i) => {
-        const m = p.match(/^\*\*(.+)\*\*$/);
-        if (m) {
+    <>
+      {parts.map((part, idx) => {
+        const match = part.match(/^\*\*(.+)\*\*$/);
+        if (match) {
           return (
-            <span key={i} className="font-semibold text-red-600">
-              {m[1]}
+            <mark
+              key={idx}
+              className="rounded bg-rose-50 px-1 py-0.5 font-semibold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+            >
+              {match[1]}
+            </mark>
+          );
+        }
+        return <React.Fragment key={idx}>{part}</React.Fragment>;
+      })}
+    </>
+  );
+}
+
+/** Render nội dung inline có chứa <span class="ztai__zh ...">...</span> an toàn bằng JSX */
+function InlineMeaningSegments({ raw }: { raw: string }) {
+  const parts = raw.split(/(<span\b[^>]*>.*?<\/span>)/gi);
+  return (
+    <>
+      {parts.map((part, idx) => {
+        const spanMatch = part.match(/^<span\b[^>]*>(.*?)<\/span>$/i);
+        if (spanMatch) {
+          return (
+            <span
+              key={idx}
+              className="ztai__zh text-[17px] font-semibold text-stone-900 dark:text-white"
+            >
+              {spanMatch[1]}
             </span>
           );
         }
-        return <React.Fragment key={i}>{p}</React.Fragment>;
+        const cleaned = part.replace(/<[^>]+>/g, "");
+        return <React.Fragment key={idx}>{cleaned}</React.Fragment>;
       })}
-    </span>
+    </>
   );
 }
 
-function SentenceBlock({ s }: { s: Sentence }) {
-  return (
-    <div className="border-t border-slate-200 py-2 first:border-t-0 first:pt-0 last:pb-0">
-      <div className="ztai__zh text-2xl leading-snug">
-        <Marked text={s.zh} />
-      </div>
-      <div className="text-sm text-slate-500">
-        <Marked text={s.py} />
-      </div>
-      <div className="ztai__vi text-base text-slate-800">
-        <Marked text={s.vi} />
-        {s.added && (
-          <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 align-middle text-[10px] uppercase tracking-wide text-slate-400">
-            + thêm
-          </span>
-        )}
-      </div>
-    </div>
-  );
-}
+/** Tách meaning (có <br />) thành từng dòng có phân cấp dễ đọc */
+function StructuredMeaning({
+  meaning,
+  title,
+}: {
+  meaning: string;
+  title: string;
+}) {
+  const rawLines = meaning
+    .split(/<br\s*\/?>/gi)
+    .map((line) => line.trim())
+    .filter(Boolean);
 
-function Sentences({ list }: { list: Sentence[] }) {
-  return (
-    <div>
-      {list.map((s, i) => (
-        <SentenceBlock key={i} s={s} />
-      ))}
-    </div>
-  );
-}
+  const normalizedTitle = title.replace(/[\s，,。．.]/g, "");
 
-function Usage({ groups }: { groups?: UsageGroup[] }) {
-  if (!groups?.length) return null;
-  return (
-    <div className="mb-3 space-y-2">
-      {groups.map((g, gi) => (
-        <div key={gi}>
-          <span className="mb-1 inline-block rounded bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-800">
-            {g.label}
-          </span>
-          <ul className="grid gap-x-6 gap-y-0.5 sm:grid-cols-2">
-            {g.items.map((it, ii) => (
-              <li key={ii} className="leading-snug">
-                <span className="ztai__zh text-xl">{it.zh}</span>{" "}
-                {it.py && (
-                  <span className="text-sm text-slate-500">{it.py}</span>
-                )}{" "}
-                <span className="text-sm text-slate-700">— {it.vi}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
+  const cleanedLines = rawLines
+    .map((line, index) => {
+      const plain = stripHtml(line).replace(/[\s，,。．.]/g, "");
+      if (index === 0 && rawLines.length > 1 && plain === normalizedTitle) {
+        return "";
+      }
+      const prefixDotMatch = line.match(/^([^．]+)\s*．\s*(.+)$/);
+      if (
+        prefixDotMatch &&
+        prefixDotMatch[1].replace(/[\s，,。．.]/g, "") === normalizedTitle
+      ) {
+        return prefixDotMatch[2].trim();
+      }
+      return line;
+    })
+    .filter(Boolean);
 
-function CompareRow({ c }: { c: Compare }) {
   return (
-    <tr>
-      <td
-        colSpan={2}
-        className="border border-slate-300 bg-amber-50 px-3 py-3 align-top"
-      >
-        <div className="mb-2 text-sm font-bold uppercase tracking-wide text-amber-800">
-          So sánh · {c.title}
-        </div>
-        <div className="grid gap-2 md:grid-cols-2">
-          {c.points.map((p, i) => (
-            <div
-              key={i}
-              className="rounded border border-amber-200 bg-white px-3 py-2"
+    <div className="space-y-1.5 text-[15px] leading-relaxed text-stone-700 dark:text-slate-300">
+      {cleanedLines.map((line, idx) => {
+        if (/^Nghĩa đen\s*:/i.test(line)) {
+          const rest = line.replace(/^Nghĩa đen\s*:/i, "").trim();
+          return (
+            <p key={idx} className="text-stone-600 dark:text-slate-400">
+              <span className="font-medium text-stone-500 dark:text-slate-400">
+                Nghĩa đen:{" "}
+              </span>
+              <InlineMeaningSegments raw={rest} />
+            </p>
+          );
+        }
+
+        if (/^(↳|Nghĩa\s*:)/i.test(line)) {
+          const rest = line.replace(/^(↳|Nghĩa\s*:)\s*/i, "").trim();
+          return (
+            <p
+              key={idx}
+              className="font-medium text-stone-900 dark:text-slate-100"
             >
-              <div>
-                <span className="text-lg font-semibold">{p.zh}</span>{" "}
-                {p.py && <span className="text-sm text-slate-500">{p.py}</span>}
-              </div>
-              <div className="text-sm leading-snug text-slate-800">
-                {p.desc}
-              </div>
-              {p.eg?.map((e, ei) => (
-                <div key={ei} className="mt-1 text-sm leading-snug">
-                  <span className="font-semibold">{e.zh}</span>{" "}
-                  <span className="text-slate-500">{e.py}</span>{" "}
-                  <span className="text-slate-700">— {e.vi}</span>
-                </div>
-              ))}
-              {p.examples?.length ? (
-                <div className="mt-2 border-t border-amber-200 pt-2">
-                  <Sentences list={p.examples} />
-                </div>
-              ) : null}
-            </div>
-          ))}
-        </div>
-        {c.examples?.length ? (
-          <div className="mt-3 rounded border border-amber-200 bg-white px-3 py-2">
-            <Sentences list={c.examples} />
-          </div>
-        ) : null}
-      </td>
-    </tr>
+              <span className="mr-1.5 text-sky-600 dark:text-sky-400">
+                Ý nghĩa:
+              </span>
+              <InlineMeaningSegments raw={rest} />
+            </p>
+          );
+        }
+
+        if (line.startsWith("~")) {
+          const rest = line.slice(1).trim();
+          return (
+            <p
+              key={idx}
+              className="mt-1 rounded-lg bg-stone-50 px-3 py-2 text-sm text-stone-600 dark:bg-slate-800/70 dark:text-slate-300"
+            >
+              <span className="font-medium text-stone-800 dark:text-slate-200">
+                Liên quan:{" "}
+              </span>
+              <InlineMeaningSegments raw={rest} />
+            </p>
+          );
+        }
+
+        return (
+          <p
+            key={idx}
+            className={
+              idx === 0 && cleanedLines.length > 1
+                ? "font-medium text-stone-900 dark:text-slate-100"
+                : "text-stone-700 dark:text-slate-300"
+            }
+          >
+            <InlineMeaningSegments raw={line} />
+          </p>
+        );
+      })}
+    </div>
   );
 }
 
-/** Ảnh minh hoạ: width cố định, height auto */
-function IdiomImage({ id, src }: { id: string; src?: string }) {
-  const url =
-    src || `https://picsum.photos/seed/${encodeURIComponent(id)}/640/360`;
+/** Ảnh minh hoạ giữ nguyên tỉ lệ tự nhiên (không bị ép/cắt trục Y) */
+function IdiomIllustration({ src, alt }: { src: string; alt: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+
   return (
-    <div className="mt-2 w-64 max-w-full overflow-hidden rounded border border-slate-200">
-      <img
-        src={url}
-        alt=""
-        loading="lazy"
-        className="block h-auto w-64 max-w-full"
+    <div className="mt-3 w-full max-w-sm overflow-hidden dark:bg-slate-800">
+      <Image
+        src={src}
+        alt={alt}
+        width={1200}
+        height={800}
+        sizes="(max-width: 512px) 100vw, 512px"
+        onError={() => setFailed(true)}
+        className="block h-auto w-full"
       />
     </div>
   );
 }
 
-/** Nghĩa + cách dùng: nhận HTML có style */
-function MeaningHtml({ html }: { html: string }) {
-  return (
-    <div
-      className="prose prose-sm max-w-none text-lg text-sky-900"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+/* =========================== MAIN COMPONENT ============================ */
+
+export default function Idioms({
+  imageBaseUrl = "",
+}: {
+  imageBaseUrl?: string;
+}) {
+  const [query, setQuery] = useState("");
+  const [showPinyin, setShowPinyin] = useState(true);
+  const [compactMode, setCompactMode] = useState(false);
+  const [showIndex, setShowIndex] = useState(false);
+  const [expandedCompactIds, setExpandedCompactIds] = useState<
+    Record<string, boolean>
+  >({});
+
+  const parsedItems = useMemo(
+    () =>
+      (idiomsList as Idiom[]).map((item, idx) => {
+        const examples = parseExamples(item.example);
+        const plainMeaning = stripHtml(item.meaning);
+        const searchIndex = normalizeSearch(
+          [
+            item.title,
+            item.pinyin,
+            plainMeaning,
+            examples.map((e) => `${e.zh} ${e.py} ${e.vi}`).join(" "),
+          ].join(" "),
+        );
+        return {
+          ...item,
+          order: idx + 1,
+          examples,
+          searchIndex,
+        };
+      }),
+    [],
   );
-}
 
-function EntryBody({ e }: { e: Entry }) {
-  const related = e.related ?? [];
-  const compare = e.compare ?? [];
-  const extraRows = related.length + compare.length + (e.notes?.length ? 1 : 0);
-  const cell = "border border-slate-300 px-3 py-2 align-top";
+  const filteredItems = useMemo(() => {
+    const normQuery = normalizeSearch(query);
+    if (!normQuery) return parsedItems;
+    return parsedItems.filter((item) => item.searchIndex.includes(normQuery));
+  }, [parsedItems, query]);
+
+  const toggleCompactExpand = (id: string) => {
+    setExpandedCompactIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const resolveImageUrl = (src?: string) => {
+    if (!src) return undefined;
+    if (/^https?:\/\//i.test(src)) return src;
+    return `${imageBaseUrl}${src}`;
+  };
 
   return (
-    <tbody className="border-t-4 border-slate-300 first:border-t-0">
-      {/* Hàng chính: cột trái = từ, cột phải = giải thích + ví dụ */}
-      <tr>
-        <td rowSpan={1 + extraRows} className={`${cell} w-40 text-center`}>
-          <div id={`vocab-${e.id}`} className="scroll-mt-42 lg:scroll-mt-36">
-            <ruby className="ztai__zh text-2xl leading-tight">
-              {e.zh}
-              <rt className="text-sm font-normal text-slate-600">
-                <ZhText text={e.py} />
-              </rt>
-            </ruby>
-          </div>
-        </td>
-        <td className={cell}>
-          {e.image && <IdiomImage id={String(e.id)} src={e.image} />}
+    <main className="mx-auto w-full min-w-0 max-w-5xl px-3 py-4 sm:px-5 sm:py-6">
+      {/* Page Title */}
+      <header className="mb-3">
+        <h1 className="text-xl font-bold tracking-tight text-stone-900 dark:text-white sm:text-2xl">
+          <span className="ztai__zh font-semibold">成语 · </span>
+          Thành ngữ &amp; Quán ngữ
+        </h1>
+        <p className="mt-1 text-sm text-stone-500 dark:text-slate-400">
+          <span className="tabular-nums">{parsedItems.length}</span> thành ngữ
+        </p>
+      </header>
 
-          <div className="mt-2">
-            <MeaningHtml html={e.vi} />
-            {e.en && <div className="text-sm text-slate-500">{e.en}</div>}
-            <Usage groups={e.usage} />
-          </div>
-
-          <div className="mt-3">
-            <Sentences list={e.examples} />
-          </div>
-        </td>
-      </tr>
-
-      {/* Hàng phụ: từ liên quan */}
-      {related.map((r, i) => (
-        <tr key={`r${i}`}>
-          <td className={`${cell} text-xl`}>{r.label}</td>
-          <td className={cell}>
-            <div className="flex flex-wrap items-baseline gap-2">
-              <span className="ztai__zh text-xl">{r.zh} </span>
-              {r.hanViet && (
-                <span className="text-sm uppercase">[{r.hanViet}]</span>
-              )}
-            </div>
-            {r.py && <div className="text-sm text-slate-500">{r.py}</div>}
-            {r.vi && <div className="text-sm text-slate-700">{r.vi}</div>}
-            <Usage groups={r.usage} />
-            <Sentences list={r.examples} />
-          </td>
-        </tr>
-      ))}
-
-      {/* Phân biệt */}
-      {compare.map((c, i) => (
-        <CompareRow key={`c${i}`} c={c} />
-      ))}
-
-      {/* Ghi chú */}
-      {e.notes?.length ? (
-        <tr>
-          <td
-            colSpan={2}
-            className="border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-700"
-          >
-            {e.notes.map((n, i) => (
-              <div key={i}>📌 {n}</div>
-            ))}
-          </td>
-        </tr>
-      ) : null}
-    </tbody>
-  );
-}
-
-function VocabTable({ entries }: { entries: Entry[] }) {
-  return (
-    <div className="w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain">
-      <table className="w-full table-fixed border-collapse text-slate-900">
-        <colgroup>
-          <col className="w-40" />
-          <col />
-        </colgroup>
-        {entries.map((e) => (
-          <EntryBody key={String(e.id)} e={e} />
-        ))}
-      </table>
-    </div>
-  );
-}
-
-/* =============================== PAGE =============================== */
-
-export default function VocabIdioms() {
-  return (
-    <main className="mx-auto w-full min-w-0 max-w-7xl px-3 pb-5 sm:px-4 sm:pb-8">
-      {SECTIONS.map((sec) => (
-        <section key={sec.title} className="mb-12 min-w-0">
-          <div className="my-3 flex items-center gap-3">
-            <div className="inline-flex items-center gap-3 rounded-lg bg-stone-200 px-3 py-1.5">
-              <span className="rounded bg-stone-500 px-2 py-0.5 text-white">
-                <span className="ztai__zh">{sec.title} </span> ·{" "}
-                <span className="text-sm">Idioms</span>
-              </span>
-              <span className="ztai__zh text-stone-600">
-                {sec.subtitle && (
-                  <p className="text-sm text-slate-500">
-                    <ZhText text={sec.subtitle} />
-                  </p>
-                )}
-              </span>
-            </div>
+      {/* Sticky Search & Quick Controls (luôn bám đầu màn hình khi cuộn) */}
+      <div className="sticky top-0 z-30 -mx-3 mb-5 border-b border-stone-200 bg-white/95 px-3 py-3 backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-800/95 sm:-mx-5 sm:px-5">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative flex-1 sm:max-w-md">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-slate-500"
+              aria-hidden="true"
+            />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Tìm chữ Hán, pinyin hoặc nghĩa..."
+              aria-label="Tìm kiếm thành ngữ"
+              className="w-full rounded-lg border border-stone-200 bg-white py-2 pl-9 pr-8 text-sm text-stone-900 placeholder:text-stone-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Xoá từ khoá tìm kiếm"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded p-0.5 text-stone-400 hover:text-stone-700 dark:hover:text-slate-200"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
 
-          {sec.jumpLinks && (
-            <nav
-              className="sticky top-0 z-20 flex max-h-32 flex-wrap gap-2 overflow-y-auto border-y border-slate-200 bg-white/95 py-2 backdrop-blur dark:border-slate-700 dark:bg-slate-800/95 lg:max-h-none lg:overflow-visible"
-              aria-label={`Danh sách ${sec.entries.length} thành ngữ`}
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowPinyin((v) => !v)}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
-              {sec.entries.map((entry) => (
+              {showPinyin ? (
+                <Eye className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+              ) : (
+                <EyeOff className="h-3.5 w-3.5 text-stone-400" />
+              )}
+              <span>{showPinyin ? "Ẩn Pinyin" : "Hiện Pinyin"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCompactMode((v) => !v)}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            >
+              <span>{compactMode ? "Chế độ chi tiết" : "Chế độ thu gọn"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowIndex((v) => !v)}
+              aria-expanded={showIndex}
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                showIndex
+                  ? "border-sky-500 bg-sky-50 text-sky-800 dark:border-sky-500/70 dark:bg-sky-950/60 dark:text-sky-200"
+                  : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              }`}
+            >
+              <List className="h-3.5 w-3.5" />
+              <span>Mục lục</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${
+                  showIndex ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+
+        {/* Collapsible Quick Index inside sticky bar */}
+        {showIndex && (
+          <nav
+            aria-label="Mục lục thành ngữ"
+            className="mt-3 max-h-[55vh] overflow-y-auto rounded-xl border border-stone-200 bg-stone-50/95 p-3 dark:border-slate-700 dark:bg-slate-800/95"
+          >
+            <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredItems.map((item) => (
                 <a
-                  key={String(entry.id)}
-                  href={`#vocab-${entry.id}`}
-                  className="rounded-sm bg-stone-100 px-3 py-1 text-xl text-gray-700 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                  key={item.id}
+                  href={`#idiom-${item.id}`}
+                  onClick={() => setShowIndex(false)}
+                  className="flex items-baseline gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-colors hover:bg-white dark:hover:bg-slate-700/70"
                 >
-                  <ZhText text={entry.zh} />
+                  <span className="w-6 shrink-0 text-xs font-medium tabular-nums text-stone-400 dark:text-slate-500">
+                    {String(item.order).padStart(2, "0")}
+                  </span>
+                  <span className="ztai__zh truncate font-medium text-stone-800 dark:text-slate-100">
+                    {item.title}
+                  </span>
+                  {showPinyin && (
+                    <span className="truncate text-xs text-stone-400 dark:text-slate-400">
+                      {item.pinyin}
+                    </span>
+                  )}
                 </a>
               ))}
-            </nav>
-          )}
-          <VocabTable entries={sec.entries} />
-          <div>
-            <p className="mt-2 text-sm text-slate-600">
-              <span className="font-semibold text-red-600">Chữ đỏ</span> = cụm
-              cần chú ý (đánh dấu bằng <code>**...**</code> trong data).
-            </p>
-          </div>
-        </section>
-      ))}
+            </div>
+          </nav>
+        )}
+      </div>
+
+      {/* Results */}
+      {filteredItems.length === 0 ? (
+        <div className="rounded-xl border border-stone-200 bg-white px-6 py-10 text-center dark:border-slate-700 dark:bg-slate-900/60">
+          <p className="text-sm text-stone-600 dark:text-slate-300">
+            Không tìm thấy thành ngữ nào khớp với “{query}”.
+          </p>
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            className="mt-3 cursor-pointer rounded-lg border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          >
+            Xoá tìm kiếm
+          </button>
+        </div>
+      ) : compactMode ? (
+        /* Compact Study Grid */
+        <div className="grid gap-3 sm:grid-cols-2">
+          {filteredItems.map((item) => {
+            const isExpanded = Boolean(expandedCompactIds[item.id]);
+            return (
+              <article
+                key={item.id}
+                id={`idiom-${item.id}`}
+                className="scroll-mt-32 rounded-xl border border-stone-200 bg-white p-4 transition-colors dark:border-slate-700/80 dark:bg-slate-900/60 sm:scroll-mt-24"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-xs font-medium tabular-nums text-stone-400 dark:text-slate-500">
+                        {String(item.order).padStart(2, "0")}
+                      </span>
+                      <h2 className="ztai__zh text-xl font-semibold text-stone-900 dark:text-white">
+                        {item.title}
+                      </h2>
+                    </div>
+                    {showPinyin && (
+                      <p className="mt-0.5 text-xs font-medium text-sky-700 dark:text-sky-300">
+                        {item.pinyin}
+                      </p>
+                    )}
+                  </div>
+
+                  {item.examples.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => toggleCompactExpand(item.id)}
+                      className="shrink-0 cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-stone-600 hover:bg-stone-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                    >
+                      {isExpanded ? "Thu gọn" : `${item.examples.length} ví dụ`}
+                    </button>
+                  )}
+                </div>
+
+                <div className="mt-2.5 border-t border-stone-100 pt-2.5 dark:border-slate-800">
+                  <StructuredMeaning
+                    meaning={item.meaning}
+                    title={item.title}
+                  />
+                </div>
+
+                {isExpanded && item.examples.length > 0 && (
+                  <div className="mt-3 space-y-2.5 border-t border-stone-100 pt-3 dark:border-slate-800">
+                    {item.examples.map((ex, ei) => (
+                      <div key={ei} className="space-y-0.5 text-sm">
+                        <p className="ztai__zh text-base text-stone-900 dark:text-slate-100">
+                          <MarkedText text={ex.zh} />
+                        </p>
+                        {showPinyin && ex.py && (
+                          <p className="text-xs text-stone-500 dark:text-slate-400">
+                            <MarkedText text={ex.py} />
+                          </p>
+                        )}
+                        {ex.vi && (
+                          <p className="text-sm text-stone-700 dark:text-slate-300">
+                            <MarkedText text={ex.vi} />
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        /* Detailed Editorial Reading Stack */
+        <div className="space-y-4">
+          {filteredItems.map((item) => {
+            const imgSrc = resolveImageUrl(item.image);
+            return (
+              <article
+                key={item.id}
+                id={`idiom-${item.id}`}
+                className="scroll-mt-32 rounded-xl border border-stone-200 bg-white p-4 dark:border-slate-700/80 dark:bg-slate-900/60 sm:scroll-mt-24 sm:p-5"
+              >
+                {/* Từ & Pinyin */}
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="text-xs font-semibold tabular-nums text-stone-400 dark:text-slate-500">
+                      {String(item.order).padStart(2, "0")}
+                    </span>
+                    <h2 className="ztai__zh text-2xl font-semibold tracking-wide text-stone-900 dark:text-white sm:text-[26px]">
+                      {item.title}
+                    </h2>
+                    {showPinyin && (
+                      <span className="text-sm font-medium text-sky-700 dark:text-sky-300 sm:text-base">
+                        {item.pinyin}
+                      </span>
+                    )}
+                  </div>
+
+                  {item.examples.length > 0 && (
+                    <span className="text-xs tabular-nums text-stone-400 dark:text-slate-500">
+                      {item.examples.length} ví dụ
+                    </span>
+                  )}
+                </div>
+
+                {/* Ảnh minh hoạ nằm ngay dưới từ, giữ nguyên tỉ lệ gốc */}
+                {imgSrc && <IdiomIllustration src={imgSrc} alt={item.title} />}
+
+                {/* Nghĩa */}
+                <div className="mt-3.5">
+                  <StructuredMeaning
+                    meaning={item.meaning}
+                    title={item.title}
+                  />
+                </div>
+
+                {/* Ví dụ */}
+                {item.examples.length > 0 && (
+                  <div className="mt-4 border-t border-stone-100 pt-3.5 dark:border-slate-800">
+                    <div className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-slate-500">
+                      Ví dụ minh hoạ
+                    </div>
+                    <ol className="space-y-2.5">
+                      {item.examples.map((ex, ei) => (
+                        <li
+                          key={ei}
+                          className="space-y-1 rounded-lg bg-stone-50/70 px-3.5 py-2.5 dark:bg-slate-800/50"
+                        >
+                          <p className="ztai__zh text-lg leading-relaxed text-stone-900 dark:text-slate-100 sm:text-[19px]">
+                            <MarkedText text={ex.zh} />
+                          </p>
+                          {showPinyin && ex.py && (
+                            <p className="text-sm leading-relaxed text-stone-500 dark:text-slate-400">
+                              <MarkedText text={ex.py} />
+                            </p>
+                          )}
+                          {ex.vi && (
+                            <p className="text-sm leading-relaxed text-stone-700 dark:text-slate-300 sm:text-[15px]">
+                              <MarkedText text={ex.vi} />
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Footer legend */}
+      <footer className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 pt-4 text-xs text-stone-500 dark:border-slate-700/80 dark:text-slate-400">
+        <p>
+          Cụm{" "}
+          <span className="rounded bg-rose-50 px-1 py-0.5 font-semibold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+            tô nổi bật
+          </span>{" "}
+          là trọng tâm thành ngữ trong câu ví dụ.
+        </p>
+        <p className="tabular-nums">
+          Đang hiển thị {filteredItems.length} / {parsedItems.length} mục
+        </p>
+      </footer>
     </main>
   );
 }
