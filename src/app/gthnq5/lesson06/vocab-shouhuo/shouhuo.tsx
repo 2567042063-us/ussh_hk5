@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 
+type TabKey = "shouhuo" | "banshengbushu";
+
 interface ExampleItem {
   id: number;
   title: string;
@@ -11,7 +13,17 @@ interface ExampleItem {
   note?: React.ReactNode;
 }
 
-const EXAMPLES: ExampleItem[] = [
+interface VocabTabData {
+  key: TabKey;
+  label: string;
+  word: string;
+  pinyin: string;
+  intro: React.ReactNode;
+  examples: ExampleItem[];
+  extraNote?: React.ReactNode;
+}
+
+const SHOUHUO_EXAMPLES: ExampleItem[] = [
   {
     id: 1,
     title: '1. Khoe "chiến lợi phẩm" sau khi đi shopping',
@@ -94,48 +106,118 @@ const EXAMPLES: ExampleItem[] = [
   },
 ];
 
-export default function Shouhuo() {
-  const [openIds, setOpenIds] = useState<Record<number, boolean>>({});
-
-  const allOpen = EXAMPLES.every((item) => openIds[item.id]);
-
-  const toggleAll = () => {
-    const nextState = !allOpen;
-    const updated: Record<number, boolean> = {};
-    EXAMPLES.forEach((item) => {
-      updated[item.id] = nextState;
-    });
-    setOpenIds(updated);
-  };
-
-  const toggleOne = (id: number) => {
-    setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  return (
-    <section className="w-full rounded-sm border border-slate-200 bg-white p-6 text-slate-800 sm:p-8">
-      {/* Header */}
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-        <div className="flex flex-wrap items-baseline gap-3">
-          <h2 className="text-2xl font-semibold text-slate-900 sm:text-3xl">
-            <span className="ztai__zh text-[1.25em] text-red-600">收获</span>{" "}
-            <span className="text-lg font-medium text-sky-700 sm:text-xl">
-              (shōuhuò)
-            </span>
-          </h2>
+const BANSHENGBUSHU_EXAMPLES: ExampleItem[] = [
+  {
+    id: 1,
+    title: "1. Đồ ăn sống sượng, chưa chín hẳn (nghĩa gốc)",
+    zh: (
+      <>
+        这锅饭煮得<span className="text-red-600">半生不熟</span>
+        的，根本没法吃。
+      </>
+    ),
+    pinyin: "Zhè guō fàn zhǔ de bànshēng-bùshú de, gēnběn méifǎ chī.",
+    meaning:
+      "Nồi cơm này nấu nửa sống nửa chín (sống sượng), căn bản là không thể ăn được.",
+    note: (
+      <div className="space-y-1">
+        Có thể thay bằng{" "}
+        <span className="ztai__zh text-xl text-red-600">没熟透</span>{" "}
+        <span className="ztai__py text-sky-700">「 méi shútòu 」</span> – chưa
+        chín kỹ.
+      </div>
+    ),
+  },
+  {
+    id: 2,
+    title: "2. Kiến thức mơ hồ, kỹ năng chưa thành thạo, hiểu lơ mơ",
+    zh: (
+      <>
+        他的英语说得<span className="text-red-600">半生不熟</span>
+        的，还不能胜任这份工作。
+      </>
+    ),
+    pinyin:
+      "Tā de Yīngyǔ shuō de bànshēng-bùshú de, hái bù néng shèngrèn zhè fèn gōngzuò.",
+    meaning:
+      "Tiếng Anh của anh ấy nói còn lơ mơ (chưa thành thạo), vẫn chưa thể đảm đương nổi công việc này.",
+    note: (
+      <div className="space-y-1">
+        <div>
+          ⚠️ <span className="font-medium text-amber-800">Không phù hợp</span>{" "}
+          thay bằng
+          <span className="ztai__zh text-lg"> 半懂不懂:</span> khi đi với động
+          từ <span className="ztai__zh text-lg">说</span> (nói).
+          <br />
+          Nếu muốn nói &ldquo;nghe tiếng Anh câu hiểu câu không&rdquo; thì mới
+          dùng <span className="ztai__zh text-lg">他的英语听得半懂不懂的</span>.
         </div>
+      </div>
+    ),
+  },
+  {
+    id: 3,
+    title: "3. Đọc/học nhưng nội dung chưa thấm được bao nhiêu",
+    zh: (
+      <>
+        这本书我只看了个<span className="text-red-600">半生不熟</span>。
+      </>
+    ),
+    pinyin: "Zhè běn shū wǒ zhǐ kàn le ge bànshēng-bùshú.",
+    meaning:
+      "Cuốn sách này tôi mới xem qua loa, chưa thấm (chưa nắm) được bao nhiêu.",
+    note: (
+      <div className="space-y-1">
+        <span className="ztai__zh text-xl text-red-600">半懂不懂</span>{" "}
+        <span className="ztai__py text-sky-700">「 bàndǒng bùdǒng 」</span> –
+        hiểu lơ mơ <br />
+        <span className="ztai__zh text-xl text-red-600">似懂非懂</span>{" "}
+        <span className="ztai__py text-sky-700">「 sìdǒng fēidǒng 」</span> –
+        như hiểu như không, lơ mơ
+        <br />
+        <span className="ztai__zh text-xl text-red-600">一知半解</span>{" "}
+        <span className="ztai__py text-sky-700">「 yìzhī bànjiě 」</span> – hiểu
+        sơ sài, chưa thấu đáo.
+      </div>
+    ),
+  },
+  {
+    id: 4,
+    title: "4. Mối quan hệ quen biết xã giao, không thân cũng không lạ",
+    zh: (
+      <>
+        我和他只是<span className="text-red-600">半生不熟</span>
+        的关系，不好意思开口向他借钱。
+      </>
+    ),
+    pinyin:
+      "Wǒ hé tā zhǐshì bànshēng-bùshú de guānxi, bù hǎoyìsi kāikǒu xiàng tā jiè qián.",
+    meaning:
+      "Tôi và anh ấy chỉ quen biết xã giao (không thân không lạ), nên không tiện mở lời mượn tiền.",
+    note: (
+      <div className="space-y-1">
+        <span className="ztai__zh text-xl text-red-600">点头之交</span>{" "}
+        <span className="ztai__py text-sky-700">「 diǎntóu zhī jiāo 」</span> –
+        người quen xã giao, gặp nhau chỉ gật đầu chào <br />
+        <span className="ztai__zh text-xl text-red-600">泛泛之交</span>{" "}
+        <span className="ztai__py text-sky-700">「 fànfàn zhī jiāo 」</span> –
+        bạn bè xã giao bình thường <br />
+        <span className="ztai__zh text-xl text-red-600">不太熟</span>{" "}
+        <span className="ztai__py text-sky-700">「 bú tài shú 」</span> – không
+        thân lắm.
+      </div>
+    ),
+  },
+];
 
-        <button
-          type="button"
-          onClick={toggleAll}
-          className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-        >
-          {allOpen ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}
-        </button>
-      </header>
-
-      {/* Giới thiệu */}
-      <div className="mt-5 rounded-sm border border-slate-200 bg-slate-50 px-5 py-4 text-base leading-relaxed text-slate-700">
+const VOCAB_TABS: Record<TabKey, VocabTabData> = {
+  shouhuo: {
+    key: "shouhuo",
+    label: "收获",
+    word: "收获",
+    pinyin: "shōuhuò",
+    intro: (
+      <>
         Trong khẩu ngữ tiếng Trung, &ldquo;
         <span className="ztai__zh text-[1.15em] font-semibold text-red-600">
           收获
@@ -155,24 +237,177 @@ export default function Shouhuo() {
           &ldquo;thành quả&rdquo;
         </span>{" "}
         sau một chuyến đi mua sắm, đi chơi.
+      </>
+    ),
+    examples: SHOUHUO_EXAMPLES,
+  },
+  banshengbushu: {
+    key: "banshengbushu",
+    label: "半生不熟",
+    word: "半生不熟",
+    pinyin: "bànshēng-bùshú",
+    intro: (
+      <>
+        Thành ngữ &ldquo;
+        <span className="ztai__zh text-[1.15em] font-semibold text-red-600">
+          半生不熟
+        </span>
+        &rdquo;{" "}
+        <span className="font-medium text-sky-700">(bànshēng-bùshú)</span> nghĩa
+        gốc chỉ{" "}
+        <span className="font-semibold text-slate-900">
+          đồ ăn nấu nửa sống nửa chín, còn sượng
+        </span>
+        . Ngoài ra, nó còn dùng theo nghĩa bóng để chỉ{" "}
+        <span className="font-semibold text-slate-900">
+          kiến thức/kỹ năng còn lơ mơ, chưa thành thạo
+        </span>
+        , hoặc{" "}
+        <span className="font-semibold text-slate-900">
+          mối quan hệ nửa quen nửa lạ (xã giao)
+        </span>
+        .
+      </>
+    ),
+    examples: BANSHENGBUSHU_EXAMPLES,
+    extraNote: (
+      <>
+        <span className="ztai__zh text-[1.1em] font-medium text-red-600">
+          半生不熟
+        </span>{" "}
+        dùng được cho{" "}
+        <span className="font-medium text-slate-900">
+          đồ ăn, kỹ năng, sách vở, quan hệ người với người
+        </span>
+        .
+        <br />
+        <span className="ztai__zh text-[1.1em] font-medium text-red-600">
+          半懂不懂
+        </span>{" "}
+        <span className="font-medium text-sky-700">(bàndǒng bùdǒng)</span> chỉ
+        xoay quanh việc{" "}
+        <span className="font-medium text-slate-900">
+          nghe / đọc / hiểu nội dung một cách sơ sơ, lơ mơ
+        </span>{" "}
+        (như câu số 3).
+      </>
+    ),
+  },
+};
+
+const TAB_ORDER: TabKey[] = ["shouhuo", "banshengbushu"];
+
+export default function Shouhuo() {
+  const [activeTab, setActiveTab] = useState<TabKey>("shouhuo");
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
+
+  const currentData = VOCAB_TABS[activeTab];
+  const makeKey = (id: number) => `${activeTab}-${id}`;
+
+  const allOpen = currentData.examples.every((item) =>
+    Boolean(openIds[makeKey(item.id)]),
+  );
+
+  const toggleAll = () => {
+    const nextState = !allOpen;
+    setOpenIds((prev) => {
+      const updated = { ...prev };
+      currentData.examples.forEach((item) => {
+        updated[makeKey(item.id)] = nextState;
+      });
+      return updated;
+    });
+  };
+
+  const toggleOne = (id: number) => {
+    const key = makeKey(id);
+    setOpenIds((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  return (
+    <section className="w-full rounded-sm px-3 pt-2 text-slate-800">
+      {/* Tabs */}
+      <div className="mb-5">
+        <div
+          role="tablist"
+          aria-label="Chọn từ vựng"
+          className="inline-flex rounded-lg bg-stone-100 p-1 dark:bg-slate-800"
+        >
+          {TAB_ORDER.map((tabKey) => {
+            const tab = VOCAB_TABS[tabKey];
+            const isActive = activeTab === tabKey;
+            return (
+              <button
+                key={tabKey}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(tabKey)}
+                className={`text-md inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 transition-colors ${
+                  isActive
+                    ? "shadow-xs bg-white text-stone-900 dark:bg-slate-700 dark:text-white"
+                    : "text-stone-600 hover:text-stone-900 dark:text-slate-400 dark:hover:text-white"
+                }`}
+              >
+                <span>
+                  <span className="ztai__zh text-xl">{tab.label}</span>{" "}
+                  <span className="opacity-70">({tab.pinyin})</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
+
+      {/* Header */}
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        {/* <div className="flex flex-wrap items-baseline gap-3">
+          <h2 className="text-2xl font-semibold text-slate-900 sm:text-3xl">
+            <span className="ztai__zh text-[1.25em] text-red-600">
+              {currentData.word}
+            </span>{" "}
+            <span className="text-lg font-medium text-sky-700 sm:text-xl">
+              ({currentData.pinyin})
+            </span>
+          </h2>
+        </div> */}
+
+        <button
+          type="button"
+          onClick={toggleAll}
+          className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+        >
+          {allOpen ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}
+        </button>
+      </header>
+
+      {/* Giới thiệu */}
+      <div className="mt-5 rounded-sm border border-slate-200 bg-slate-50 px-5 py-4 text-base leading-relaxed text-slate-700">
+        {currentData.intro}
+      </div>
+
+      {currentData.extraNote && (
+        <div className="mt-4 rounded-sm border border-amber-200 bg-amber-50/70 px-5 py-3.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+          {currentData.extraNote}
+        </div>
+      )}
 
       {/* Danh sách ví dụ */}
       <div className="mt-6">
-        <div className="mb-3 flex items-center justify-between">
+        {/* <div className="mb-3 flex items-center justify-between">
           <h3 className="text-lg font-semibold text-slate-900">Ví dụ:</h3>
           <span className="text-xs text-slate-400 sm:text-sm">
             (Nhấn vào từng câu để xem Pinyin &amp; dịch)
           </span>
-        </div>
+        </div> */}
 
         <ul className="space-y-4">
-          {EXAMPLES.map((item) => {
-            const isOpen = Boolean(openIds[item.id]);
+          {currentData.examples.map((item) => {
+            const isOpen = Boolean(openIds[makeKey(item.id)]);
             return (
               <li
                 key={item.id}
-                className="rounded-sm border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300"
+                className="border-b border-dashed border-slate-200 bg-white p-4 transition-colors hover:border-slate-300"
               >
                 <div className="text-sm font-medium text-slate-500">
                   {item.title}

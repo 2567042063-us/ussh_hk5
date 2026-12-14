@@ -119,6 +119,24 @@ const MAIN: Entry[] = [
     ],
     examples: [
       {
+        zh: "我们认识以来，这还是第一次吵架。",
+        py: "Wǒmen rènshi yǐlái, zhè háishì dì-yī cì chǎojià.",
+        vi: "Từ khi tụi mình quen nhau đến nay, đây là lần đầu tiên cãi nhau.",
+        hl: ["以来"],
+      },
+      {
+        zh: "长期以来，他都保持着早起的习惯。",
+        py: "Chángqī yǐlái, tā dōu bǎochí zhe zǎoqǐ de xíguàn.",
+        vi: "Lâu nay, anh ấy vẫn luôn duy trì thói quen dậy sớm.",
+        hl: ["长期以来"],
+      },
+      {
+        zh: "我很久以来就想学中文了。",
+        py: "Wǒ hěn jiǔ yǐlái jiù xiǎng xué Zhōngwén le.",
+        vi: "Tôi từ rất lâu đã muốn học tiếng Trung rồi.",
+        hl: ["以来"],
+      },
+      {
         zh: "经过几个月来的努力，大家终于取得了令人满意的成绩。",
         py: "Jīngguò jǐ ge yuè lái de nǔlì, dàjiā zhōngyú qǔdé le lìng rén mǎnyì de chéngjì.",
         vi: "Qua nỗ lực mấy tháng nay, mọi người cuối cùng đã đạt được thành tích đáng hài lòng.",
@@ -148,15 +166,19 @@ const MAIN: Entry[] = [
     py: "bànsǐ-bùhuó",
     pos: ["成语"],
     hanViet: "BÁN TỬ BẤT HOẠT",
-    vi: "dở sống dở chết, lờ đờ, không ra sống cũng không ra chết",
+    vi: "dở sống dở chết, lờ đờ, không ra sống cũng không ra chết, chết dần chết mòn, sống thoi thóp, còi cọc, héo hắt, èo uột, lụi dần",
     en: "half dead",
     usage: [
       {
         label:
           "Mẫu 半A不B (A, B nghĩa giống hoặc trái nhau; động từ hoặc tính từ)",
         items: [
-          { zh: "半懂不懂", py: "bàn dǒng bù dǒng", vi: "hiểu nửa vời" },
-          { zh: "半生不熟", py: "bàn shēng bù shú", vi: "nửa sống nửa chín" },
+          { zh: "半懂不懂", py: "bàn dǒng bù dǒng", vi: "hiểu nửa vời, lơ mơ" },
+          {
+            zh: "半生不熟",
+            py: "bàn shēng bù shú",
+            vi: "nửa sống nửa chín, sống sượng",
+          },
           { zh: "半新不旧", py: "bàn xīn bù jiù", vi: "không mới không cũ" },
           { zh: "半死不活", py: "bàn sǐ bù huó", vi: "dở sống dở chết" },
           { zh: "半上不下", py: "bàn shàng bù xià", vi: "lưng chừng, lửng lơ" },
@@ -167,9 +189,9 @@ const MAIN: Entry[] = [
       {
         zh: "今天的饭半生不熟的，一点都不好吃。",
         py: "Jīntiān de fàn bàn shēng bù shú de, yìdiǎn dōu bù hǎochī.",
-        vi: "Cơm hôm nay nửa sống nửa chín, chẳng ngon chút nào.",
+        vi: "Cơm hôm nay sống sống sượng sượng, ăn chẳng ra gì cả.",
         hl: ["半生不熟"],
-        hlVi: ["nửa sống nửa chín"],
+        hlVi: ["sống sống sượng sượng"],
       },
       {
         zh: "他半懂不懂地点了点头。",

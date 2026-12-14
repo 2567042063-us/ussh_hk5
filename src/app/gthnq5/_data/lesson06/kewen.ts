@@ -13,22 +13,22 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "我家院子里种着一棵葡萄树，几年来一直半死不活的。",
         py: "Wǒ jiā yuànzi li zhòngzhe yì kē pútaoshù, jǐ nián lái yìzhí bàn sǐ bù huó de.",
-        vi: "Trong sân nhà tôi trồng một cây nho, mấy năm nay cứ nửa sống nửa chết.",
+        vi: "Trong sân nhà tôi trồng một cây nho, mấy năm nay cứ còi cọc, xơ xác.",
       },
       {
         zh: "不料，去年竟然长出了许多叶子，还结了许多葡萄。",
         py: "Búliào, qùnián jìngrán zhǎng chū le xǔduō yèzi, hái jié le xǔduō pútao.",
-        vi: "Không ngờ, năm ngoái nó lại mọc ra rất nhiều lá, còn kết rất nhiều nho.",
+        vi: "Ai dè, năm ngoái nó lại đâm lá um tùm, còn đậu quá trời trái.",
       },
       {
         zh: "当秋天到来的时候，那一串串紫红色的葡萄，看了真让人高兴。",
         py: "Dāng qiūtiān dàolái de shíhou, nà yí chuànchuàn zǐhóngsè de pútao, kàn le zhēn ràng rén gāoxìng.",
-        vi: "Khi mùa thu đến, những chùm nho đỏ tím ấy, nhìn thôi đã thấy vui.",
+        vi: "Thu tới, mấy chùm nho đỏ tía đó, ngó thôi đã thấy dzui.",
       },
       {
         zh: "摘下来一尝，特别甜，就想送一些给别人尝尝，让大家也分享一下儿我收获的喜悦。",
         py: "Zhāi xiàlai yì cháng, tèbié tián, jiù xiǎng sòng yìxiē gěi biéren chángchang, ràng dàjiā yě fēnxiǎng yíxiàr wǒ shōuhuò de xǐyuè.",
-        vi: "Hái xuống nếm thử, thấy đặc biệt ngọt, liền muốn tặng một ít cho người khác nếm, để mọi người cũng cùng chia sẻ niềm vui thu hoạch của tôi.",
+        vi: "Hái xuống ăn thử, ngọt ngay luôn, liền muốn đem biếu cho bà con chòm xóm (người khác) ăn thử, để mn cùng chia vui với tui.",
       },
     ],
   },
@@ -37,12 +37,12 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "我把葡萄送给一个做生意的朋友。",
         py: "Wǒ bǎ pútao sòng gěi yí ge zuò shēngyi de péngyou.",
-        vi: "Tôi đem nho tặng cho một người bạn làm kinh doanh.",
+        vi: "Tui xách qua biếu ông bạn làm ăn buôn bán.",
       },
       {
         zh: "他接过去，用两个手指捏了一颗送进嘴里，说：“好吃，好吃。”",
         py: "Tā jiē guòqu, yòng liǎng ge shǒuzhǐ niē le yì kē sòngjìn zuǐ li, shuō: “Hǎochī, hǎochī.”",
-        vi: "Anh ấy đón lấy, dùng hai ngón tay nhón một quả đưa vào miệng, nói: “Ngon, ngon.”",
+        vi: "Ổng cầm lấy, lấy hai ngón tay ngắt một trái bỏ vô miệng, tấm tắc: “ngon quá xá”",
       },
       {
         zh: "接着就问：“多少钱一斤？”",
@@ -52,7 +52,7 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "我说不要钱，只是想请他尝尝。",
         py: "Wǒ shuō bú yào qián, zhǐshì xiǎng qǐng tā chángchang.",
-        vi: "Tôi nói không lấy tiền, chỉ là muốn mời anh ấy nếm thử.",
+        vi: "Tôi nói không lấy tiền, chỉ là muốn biếu ổng ăn thử.",
       },
       {
         zh: "他不愿意，说不能白吃，坚持要付钱。",
@@ -129,12 +129,12 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "他吃了还想再吃，脸上露出甜甜的笑，嘴里也甜甜地说着：“这种葡萄好甜啊！谢谢叔叔！”",
         py: "Tā chī le hái xiǎng zài chī, liǎn shang lùchū tiántián de xiào, zuǐ li yě tiántián de shuōzhe: “Zhè zhǒng pútao hǎo tián a! Xièxie shūshu!”",
-        vi: "Nó ăn rồi còn muốn ăn nữa, trên mặt nở nụ cười ngọt ngào, miệng cũng nói ngọt ngào: “Loại nho này ngọt quá! Cảm ơn chú!”",
+        vi: "Nó ăn rồi còn muốn ăn nữa, trên mặt nở nụ cười ngọt ngào, miệng cũng ngọt xớt: “Giống nho này ngọt quá! Cảm ơn chú!”",
       },
       {
         zh: "然后一蹦一跳地把葡萄拿走了。",
         py: "Ránhòu yí bèng yí tiào de bǎ pútao názǒu le.",
-        vi: "Rồi vừa nhảy tưng tưng vừa cầm nho đi mất.",
+        vi: "Rồi nó nhảy chân sáo xách nho đi mất.", // "Rồi vừa nhảy tưng tưng vừa cầm nho đi mất."
       },
     ],
   },

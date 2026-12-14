@@ -13,9 +13,9 @@ const summary: Sentence[] = [
     vi: "Bài khoá kể về một người đàn ông, ông trồng một cây nho, cây này cứ sống dở chết dở mãi.",
   },
   {
-    zh: "不料，它后来竟然长得郁郁葱葱，还结出了许多葡萄。",
-    py: "Búliào, tā hòulái jìngrán zhǎng de yùyù cōngcōng, hái jiēchūle xǔduō pútáo.",
-    vi: "Không ngờ, về sau nó lại lớn lên xanh tốt um tùm, còn kết rất nhiều nho.",
+    zh: "不料，它竟然长得郁郁葱葱，还结出了许多葡萄。",
+    py: "Bùliào, tā jìngrán zhǎng de yùyù cōngcōng, hái jié chū le xǔduō pútao.",
+    vi: "Không ngờ, nó lại mọc lên tươi tốt um tùm, thậm chí còn ra nhiều nho.",
   },
   {
     zh: "葡萄成熟时，他想送一些给别人尝尝，让大家也分享一下他收获的喜悦。",
@@ -41,9 +41,9 @@ const questions: {
     },
     answer: [
       {
-        zh: "有时候送别人礼物，其实也没有别的意思，只是想跟对方分享一下。",
-        py: "Yǒu shíhou sòng biérén lǐwù, qíshí yě méiyǒu bié de yìsi, zhǐshì xiǎng gēn duìfāng fēnxiǎng yíxià.",
-        vi: "Đôi khi tặng quà cho người khác, thực ra không có ý gì khác, chỉ là muốn chia sẻ với họ một chút.",
+        zh: "有时候送别人礼物，其实也没有别的意思，只是想跟对方分享一下心意，有时候只是想看对方开心一下。",
+        py: "Yǒu shíhou sòng biérén lǐwù, qíshí yě méiyǒu bié de yìsi, zhǐ shì xiǎng gēn duìfāng fēnxiǎng yíxià xīnyì, yǒu shíhou zhǐ shì xiǎng kàn duìfāng kāixīn yíxià.",
+        vi: "Đôi khi tặng quà cho người khác, thực ra không có ý gì khác, chỉ là muốn chia sẻ với họ một chút, có khi chỉ là muốn nhìn thấy người đó có một khoảnh khắc vui vẻ hạnh phúc giữa cuộc sống bộn bè lo toan.",
       },
       {
         zh: "但是生活并不简单，在成年人的世界里，每个人往往都有自己的心思，只有孩子们收到礼物时才是真正高高兴兴的。",
@@ -118,7 +118,7 @@ const questions: {
 function Reveal({ sentence }: { sentence: Sentence }) {
   return (
     <div className="space-y-1 border-l-2 border-stone-300 pl-3">
-      <p className="text-sm text-stone-600">{sentence.py}</p>
+      <p className="ztai__py text-md text-stone-500">{sentence.py}</p>
       <p className="text-sm text-stone-800">{sentence.vi}</p>
     </div>
   );
