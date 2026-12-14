@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
-// import { StoreProvider } from "@config/store-provider";
-import ThemeProvider from "@config/theme-provider";
-
 import "@shared/styles/globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -24,7 +21,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // <StoreProvider>
     <html lang="en">
       <head>
         <link
@@ -32,10 +28,7 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css"
         />
       </head>
-      <body className={inter.className}>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body className={inter.className}>{children}</body>
     </html>
-    // </StoreProvider>
   );
 }

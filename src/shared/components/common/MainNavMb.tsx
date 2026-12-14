@@ -15,8 +15,6 @@ import clsx from "clsx";
 import { classNameActive, isMainNavActive, MAIN_NAV } from "@shared/constant";
 import { CloseIcon, DotsVerticalRoundedIcon } from "@shared/icons";
 
-import ThemeSwitch from "./ThemeSwitch";
-
 export default function MainNavMb() {
   const currentRoute = usePathname();
   const [isModalOpen, setModalOpen] = useState(false);
@@ -77,10 +75,6 @@ export default function MainNavMb() {
                 <CloseIcon />
               </button>
 
-              {/* <div className="pt-2">
-                <SignInHeader />
-              </div> */}
-
               <ul className="mt-3 space-y-6">
                 {MAIN_NAV.map((item) => {
                   const isActive = isMainNavActive(currentRoute, item);
@@ -98,10 +92,6 @@ export default function MainNavMb() {
                   );
                 })}
               </ul>
-
-              <div className="mt-6 border-t border-slate-200 pt-6 dark:border-slate-200/10">
-                <ThemeSwitch isMobile />
-              </div>
             </DialogPanel>
           </TransitionChild>
         </Dialog>

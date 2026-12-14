@@ -8,7 +8,7 @@
 2. setup & fine tune
     - layout
     - ESLint
-    - Store by Redux Toolkit, Redux Saga, ...
+    - local component state and server data fetching
     - add some utils, UI libraries
 3. read requirements and start coding
 
@@ -28,7 +28,6 @@
 
 - app
 - config
-- rtk-slices
 - **shared**: contains all stuff that is reusable, and standalone. (can develop it to separate packages)
 
 

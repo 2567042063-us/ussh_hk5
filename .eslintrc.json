@@ -50,7 +50,7 @@
               // Packages. `react` related packages come first.
               ["^react","^next", "^@?\\w"],
               // Internal packages.
-              ["^(@|@config|@shared|@rtk-slices)(/.*|$)", "^\\."]
+              ["^(@|@config|@shared)(/.*|$)", "^\\."]
               // Side effect imports.
               // ["^\\u0000"],
               // Parent imports. Put `..` last.
@@ -63,7 +63,7 @@
               // Things that start with a letter (or digit or underscore), or `@` followed by a letter.
               // ["^react", "^@?\\w"],
               // // Internal packages: Absolute imports and Relative imports.
-              // ["^(@|@shared|@config|@rtk-slices)(/.*|$)", "^\\.", "^.+\\.s?css$"]
+              // ["^(@|@shared|@config)(/.*|$)", "^\\.", "^.+\\.s?css$"]
 
 
             ]

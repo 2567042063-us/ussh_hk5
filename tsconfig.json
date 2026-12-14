@@ -39,9 +39,6 @@
       ],
       "@config/*": [
         "./src/config/*"
-      ],
-      "@rtk-slices/*": [
-        "./src/rtk-slices/*"
       ]
     }
   },

@@ -1,10 +1,5 @@
 # GUIDE \_\_ State Management
 
-redux
-↳ redux-toolkit 「 a standardized way to write Redux logic 」
-↳ redux-saga
-↳ next-redux-wrapper : apply Redux for SSR
-↳ reselect
-↳ immer
-↳
-↳
+The app currently uses local component state and server data fetching. Add a
+shared state library only when a feature needs state shared across distant
+components or a more involved client-side workflow.

@@ -6,8 +6,6 @@ import clsx from "clsx";
 
 import { classNameActive, isMainNavActive, MAIN_NAV } from "@shared/constant";
 
-import ThemeSwitch from "./ThemeSwitch";
-
 export default function MainNav() {
   const currentRoute = usePathname();
   return (
@@ -45,9 +43,6 @@ export default function MainNav() {
           </Link>
         );
       })}
-      <div className="flex lg:ml-8 lg:items-center lg:border-l lg:border-slate-900/15 lg:pl-8 dark:lg:border-slate-600">
-        <ThemeSwitch />
-      </div>
     </div>
   );
 }
