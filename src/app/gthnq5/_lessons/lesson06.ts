@@ -39,5 +39,10 @@ export const lesson06 = {
       title: "补充课文",
       href: "/gthnq5/lesson06/supplementary",
     },
+    {
+      id: "btbuliaoxiangmeidao",
+      title: "不料 —— 想没到",
+      href: "/gthnq5/lesson06/bt-buliao-xiangmeidao",
+    },
   ],
 } satisfies LessonConfig;
