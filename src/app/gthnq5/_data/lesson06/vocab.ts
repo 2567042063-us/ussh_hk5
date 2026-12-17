@@ -1934,9 +1934,14 @@ const MAIN: Entry[] = [
         items: [
           { zh: "住在隔壁", py: "zhù zài gébì", vi: "sống ngay bên cạnh" },
           {
-            zh: "隔壁的邻居",
+            zh: "隔壁(的)邻居",
             py: "gébì de línjū",
-            vi: "người hàng xóm sát vách",
+            vi: "hàng xóm bên cạnh, sát vách",
+          },
+          {
+            zh: "对面的邻居",
+            py: "duìmiàn de línjū",
+            vi: "hàng xóm đối diện",
           },
           { zh: "隔壁房间", py: "gébì fángjiān", vi: "phòng bên cạnh" },
         ],
@@ -2036,7 +2041,7 @@ const MAIN: Entry[] = [
             py: "bèngbèng-tiàotiào",
             vi: "nhảy nhót tưng bừng",
           },
-          { zh: "一蹦一跳", py: "yí bèng yí tiào", vi: "nhảy tưng tưng" },
+          { zh: "一蹦一跳", py: "yí bèng yí tiào", vi: "nhảy chân sáo" },
           {
             zh: "一蹦三尺高",
             py: "yí bèng sān chǐ gāo",
@@ -2068,7 +2073,7 @@ const MAIN: Entry[] = [
       {
         zh: "他一蹦一跳地把葡萄拿走了。",
         py: "Tā yí bèng yí tiào de bǎ pútao názǒu le.",
-        vi: "Cậu bé nhảy tưng tưng mang nho đi.",
+        vi: "Cậu bé nhảy chân sáo mang nho đi.",
         hl: ["一蹦一跳"],
       },
     ],
@@ -2104,7 +2109,7 @@ const MAIN: Entry[] = [
         items: [
           { zh: "跳高", py: "tiào gāo", vi: "nhảy cao" },
           { zh: "跳远", py: "tiào yuǎn", vi: "nhảy xa" },
-          { zh: "连蹦带跳", py: "lián bèng dài tiào", vi: "nhảy tưng tưng" },
+          { zh: "连蹦带跳", py: "lián bèng dài tiào", vi: "nhảy chân sáo" },
           {
             zh: "高兴地直跳",
             py: "gāoxìng de zhí tiào",

@@ -23,7 +23,7 @@ export const paragraphs: Para_gthnq5[] = [
       {
         zh: "当秋天到来的时候，那一串串紫红色的葡萄，看了真让人高兴。",
         py: "Dāng qiūtiān dàolái de shíhou, nà yí chuànchuàn zǐhóngsè de pútao, kàn le zhēn ràng rén gāoxìng.",
-        vi: "Thu tới, mấy chùm nho đỏ tía đó, ngó thôi đã thấy dzui.",
+        vi: "Thu tới, mấy chùm nho đỏ tía đó, ngó thôi làm người ta thấy dzui.",
       },
       {
         zh: "摘下来一尝，特别甜，就想送一些给别人尝尝，让大家也分享一下儿我收获的喜悦。",

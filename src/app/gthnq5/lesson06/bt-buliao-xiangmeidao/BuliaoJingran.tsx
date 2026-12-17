@@ -8,14 +8,15 @@ const RULES = [
     p: "búliào",
     t: "Liên từ: “ngờ đâu, ai dè”. Đứng ĐẦU vế sau, trước chủ ngữ. Không làm vị ngữ. Hơi văn viết.",
     ok: "……，不料她答应了。",
-    no: "她不料答应了 / 真不料",
+    no: "她不料答应了 / 真不料 (phải là 真没想到)",
   },
   {
     w: "没想到",
     p: "méi xiǎngdào",
     t: "Cụm động từ: “không ngờ”. Làm vị ngữ được, đi với 我、谁也、真. Cũng đứng đầu vế sau như 不料.",
     ok: "真没想到！/ 谁也没想到……",
-    no: "(linh hoạt nhất)",
+    // no: "(linh hoạt nhất)",
+    note: "(linh hoạt nhất)",
   },
   {
     w: "竟然 / 竟",
@@ -329,7 +330,8 @@ export default function BuliaoJingran() {
                 </h2>
                 <p className="my-2">{r.t}</p>
                 <p className="text-emerald-700">✓ {r.ok}</p>
-                <p className="text-rose-700">✗ {r.no}</p>
+                {r.no && <p className="text-rose-700">✗ {r.no}</p>}
+                <p className="text-violet-600"> {r.note}</p>
               </section>
             ))}
             <section className={card}>
