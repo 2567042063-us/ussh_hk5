@@ -135,7 +135,7 @@ export const idiomsList = [
     title: "岁寒三友",
     pinyin: "Suì hán sān yǒu",
     meaning:
-      "Ba người bạn của mùa đông giá rét (Tùng, Trúc, Mai). Chỉ tình bạn bền vững.",
+      "Ba người bạn của mùa đông giá rét (Tùng, Trúc, Mai). <br />Chỉ tình bạn bền vững.",
     image: "/images/idioms/tungtrucmai.jpeg",
     example: "",
   },
@@ -153,6 +153,7 @@ export const idiomsList = [
     title: "上有天堂，下有苏杭",
     pinyin: "Shàng yǒu tiān táng, xià yǒu Sū Háng",
     meaning: "Trên có thiên đường, dưới có Tô Hàng (Tô Châu, Hàng Châu). ",
+    image: "/images/idioms/tohang.jpg",
     example: "",
   },
   {
@@ -160,6 +161,7 @@ export const idiomsList = [
     title: "桂林山水甲天下",
     pinyin: "Guì lín shān shuǐ jiǎ tiān xià",
     meaning: "Phong cảnh núi sông Quế Lâm đẹp nhất thiên hạ.",
+    image: "/images/idioms/quelam.jpg",
     example: "",
   },
   {

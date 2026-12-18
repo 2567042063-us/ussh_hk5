@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { BookOpen, Gamepad2, PenLine } from "lucide-react";
 
 import type { VocabSetConfig } from "../data";
@@ -31,12 +31,25 @@ export default function VocabSetWorkspace({
     onTabChange?.(next);
   };
 
+  const groupCount = useMemo(
+    () =>
+      new Set(
+        vocabSet.words.map((w) =>
+          w.pos
+            .split("/")[0]
+            .trim()
+            .replace(/ ly hợp$/, ""),
+        ),
+      ).size,
+    [vocabSet.words],
+  );
+
   const tabs: {
     id: WorkspaceTab;
     label: string;
     icon: typeof BookOpen;
   }[] = [
-    { id: "list", label: "Danh sách từ", icon: BookOpen },
+    { id: "list", label: vocabSet.title, icon: BookOpen },
     { id: "review", label: "Ôn viết Hán tự", icon: PenLine },
     ...(hasGame
       ? [{ id: "game" as const, label: "Game từ vựng bộ 扌", icon: Gamepad2 }]
@@ -46,7 +59,7 @@ export default function VocabSetWorkspace({
   return (
     <section className="mx-auto w-full max-w-5xl px-4 pb-6 sm:px-6 sm:pb-8">
       {/* Thanh chuyển chế độ trong bộ từ */}
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-4 pb-2">
         <div
           role="tablist"
           aria-label={`Chế độ học ${vocabSet.title}`}
@@ -77,18 +90,21 @@ export default function VocabSetWorkspace({
 
         <div className="flex items-center gap-3">
           {rightSlot}
-          {/* <div className="font-mono-num flex items-center gap-2 text-xs text-slate-500">
-            <span>{vocabSet.id}</span>
-            <span aria-hidden="true">·</span>
+          <div className="flex items-center gap-2 font-mono text-xs text-slate-500">
             <span>{vocabSet.words.length} từ</span>
-          </div> */}
+            {groupCount > 1 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{groupCount} nhóm</span>
+              </>
+            )}
+          </div>
         </div>
       </div>
 
       {tab === "list" && (
         <VocabGrid
           key={vocabSet.id}
-          title={vocabSet.title}
           // subtitle={vocabSet.subtitle}
           words={vocabSet.words}
         />

@@ -416,7 +416,7 @@ export default function HanziReview({
             Nhìn nghĩa &amp; pinyin để nhớ lại và luyện viết đúng chữ Hán
           </p>
         </div>
-        <div className="font-mono-num flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 font-mono text-xs text-slate-500">
           <span>{scopedCards.length} chữ trong bộ</span>
           <span aria-hidden="true">·</span>
           <span className="font-medium text-sky-700">
@@ -454,7 +454,7 @@ export default function HanziReview({
 
           {due.length > 0 ? (
             <div className="text-center">
-              <p className="font-mono-num text-5xl font-semibold text-slate-900">
+              <p className="font-mono text-5xl font-semibold text-slate-900">
                 {due.length}
               </p>
               <p className="mt-2 text-sm text-slate-600">
@@ -511,7 +511,7 @@ export default function HanziReview({
         <div className="mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
             <div className="flex items-center gap-3">
-              <span className="font-mono-num font-medium text-slate-900">
+              <span className="font-mono font-medium text-slate-900">
                 Còn {remaining} / {session.total} chữ
               </span>
               {practice && (
@@ -640,7 +640,7 @@ export default function HanziReview({
         <div className="mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-6 text-center sm:p-8">
           <p className="text-lg font-semibold text-slate-900">
             Hoàn thành phiên ôn:{" "}
-            <span className="font-mono-num text-sky-700">
+            <span className="font-mono text-sky-700">
               {session.firstTry}/{session.total}
             </span>{" "}
             chữ đúng ngay lần đầu.

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+
 import type { GameWord } from "../data/vocabTypes";
 
 type Mode = "mix" | "zh" | "vi" | "fill";
@@ -127,7 +128,7 @@ export default function HoctuvungGame({
         </div>
         <div
           aria-live="polite"
-          className="flex items-center gap-2 text-xs text-slate-500 font-mono-num"
+          className="flex items-center gap-2 font-mono text-xs text-slate-500"
         >
           <span>
             Đúng {score}/{total}
@@ -146,7 +147,7 @@ export default function HoctuvungGame({
           {modes.map((item) => (
             <button
               aria-pressed={mode === item.id}
-              className={`cursor-pointer whitespace-nowrap shrink-0 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
+              className={`shrink-0 cursor-pointer whitespace-nowrap rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
                 mode === item.id
                   ? "border-sky-600 bg-sky-600 text-white"
                   : "border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50"
@@ -166,7 +167,7 @@ export default function HoctuvungGame({
               <p className="text-xl font-semibold text-slate-900">
                 Hoàn thành vòng chơi
               </p>
-              <p className="mt-1.5 text-sm text-slate-600 font-mono-num">
+              <p className="mt-1.5 font-mono text-sm text-slate-600">
                 Điểm: {score}/{total} câu
               </p>
               <button
@@ -182,7 +183,10 @@ export default function HoctuvungGame({
             <>
               {question.mode === "zh" ? (
                 <div className="my-2">
-                  <div lang="zh-CN" className="ztai__zh text-5xl font-medium text-slate-900">
+                  <div
+                    lang="zh-CN"
+                    className="ztai__zh text-5xl font-medium text-slate-900"
+                  >
                     {word[0]}
                   </div>
                   <div className="mt-1.5 text-base text-slate-500">
@@ -229,7 +233,11 @@ export default function HoctuvungGame({
                       onClick={() => chooseAnswer(option)}
                       type="button"
                     >
-                      <span className={question.mode === "zh" ? "" : "ztai__zh text-lg"}>
+                      <span
+                        className={
+                          question.mode === "zh" ? "" : "ztai__zh text-lg"
+                        }
+                      >
                         {option}
                       </span>
                       {selectedAnswer && isAnswer && (
@@ -252,7 +260,10 @@ export default function HoctuvungGame({
               {selectedAnswer && (
                 <div className="mt-5 border-t border-slate-100 pt-4 text-left text-sm leading-relaxed">
                   <div className="flex items-baseline gap-2">
-                    <span lang="zh-CN" className="ztai__zh text-2xl font-semibold text-slate-900">
+                    <span
+                      lang="zh-CN"
+                      className="ztai__zh text-2xl font-semibold text-slate-900"
+                    >
                       {word[0]}
                     </span>
                     <span className="text-slate-500">{word[1]}</span>
@@ -262,7 +273,10 @@ export default function HoctuvungGame({
                     <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                       Ví dụ
                     </p>
-                    <p lang="zh-CN" className="ztai__zh mt-1 text-base text-slate-900">
+                    <p
+                      lang="zh-CN"
+                      className="ztai__zh mt-1 text-base text-slate-900"
+                    >
                       {word[3]}
                     </p>
                     <p className="mt-0.5 text-slate-500">{word[4]}</p>

@@ -7,8 +7,8 @@ import { RotateCcw, Search, X } from "lucide-react";
 import type { Word } from "../data/vocabTypes";
 
 type Props = {
-  title: string;
-  // subtitle?: string;
+  title?: string;
+  subtitle?: string;
   words: Word[];
   groupByPos?: boolean;
 };
@@ -85,8 +85,8 @@ function VocabStrokePreview({ text }: { text: string }) {
         showCharacter: true,
         showOutline: true,
         outlineColor: "#E5E7EB",
-        strokeColor: "#0369a1",
-        radicalColor: "#ca8a04",
+        strokeColor: "#075985",
+        radicalColor: "#b91c1c",
         strokeAnimationSpeed: 1.5,
         delayBetweenStrokes: 120,
         drawingFadeDuration: 400,
@@ -183,8 +183,7 @@ function VocabStrokePreview({ text }: { text: string }) {
 }
 
 export default function VocabGrid({
-  title,
-  // subtitle,
+  subtitle,
   words,
   groupByPos = true,
 }: Props) {
@@ -287,24 +286,7 @@ export default function VocabGrid({
 
   return (
     <div className="w-full">
-      {/* Header ngữ cảnh bộ từ */}
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          {/* <h2 className="text-xl font-semibold text-slate-900">{title}</h2>
-          {subtitle && ( */}
-          <h2 className="mt-0.5 text-sm text-slate-500">{title}</h2>
-          {/* )} */}
-        </div>
-        <div className="font-mono-num flex items-center gap-2 text-xs text-slate-500">
-          <span>{words.length} từ</span>
-          {showGroups && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>{groups.length} nhóm</span>
-            </>
-          )}
-        </div>
-      </div>
+      {subtitle && <p className="mb-4 text-sm text-slate-500">{subtitle}</p>}
 
       {/* Ô tìm kiếm */}
       <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-colors focus-within:border-sky-500 focus-within:ring-4 focus-within:ring-sky-500/10">
@@ -347,7 +329,7 @@ export default function VocabGrid({
             >
               {c.label}{" "}
               <span
-                className={`font-mono-num text-xs ${
+                className={`font-mono text-xs ${
                   activeGroup === c.key ? "text-sky-100" : "text-slate-400"
                 }`}
               >
@@ -367,7 +349,7 @@ export default function VocabGrid({
                 <h3 className="text-base font-semibold text-slate-800">
                   {labelOf(s.key)}
                 </h3>
-                <span className="font-mono-num text-xs text-slate-400">
+                <span className="font-mono text-xs text-slate-400">
                   {s.items.length}
                 </span>
               </div>
@@ -378,7 +360,7 @@ export default function VocabGrid({
                   <button
                     type="button"
                     onClick={() => openDialog(w)}
-                    className="group flex aspect-square w-full cursor-pointer flex-col items-center justify-center rounded-sm border border-slate-200 bg-white px-1.5 text-slate-800 transition-all duration-150 hover:border-sky-200 hover:text-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 active:scale-[0.98]"
+                    className="group flex aspect-square w-full cursor-pointer flex-col items-center justify-center rounded-xl border border-slate-200 bg-white px-1.5 text-slate-800 transition-all duration-150 hover:border-sky-400 hover:bg-sky-50/70 hover:text-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 active:scale-[0.98]"
                   >
                     <span
                       lang="zh-CN"
@@ -430,7 +412,7 @@ export default function VocabGrid({
               <div className="mb-4 flex items-start justify-between gap-3">
                 <div className="flex min-w-0 flex-col gap-1">
                   <VocabStrokePreview text={selected.hanzi} />
-                  <p className="mt-2 text-xl font-normal text-slate-600">
+                  <p className="ztai__py mt-2 text-xl text-slate-600">
                     ［ {selected.pinyin} ］
                   </p>
                 </div>
@@ -452,7 +434,7 @@ export default function VocabGrid({
                     <span aria-hidden="true" className="text-slate-300">
                       ·
                     </span>
-                    <span className="font-mono-num">
+                    <span className="font-mono">
                       {lessonText(selected.lesson)}
                     </span>
                   </>

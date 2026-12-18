@@ -1,229 +1,22 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import Image from "next/image";
-import { ChevronDown, Eye, EyeOff, List, Search, X } from "lucide-react";
+import { lazy, Suspense, useMemo, useRef, useState } from "react";
+import { ChevronDown, List, Presentation, Search, X } from "lucide-react";
+import type { RevealApi } from "reveal.js";
 
 import { idiomsList } from "../data/idioms-data";
+import {
+  IdiomIllustration,
+  MarkedText,
+  normalizeSearch,
+  parseExamples,
+  stripHtml,
+  StructuredMeaning,
+  type Idiom,
+  type ParsedIdiom,
+} from "./IdiomParts";
 
-/* ============================== TYPES ============================== */
-
-export type Idiom = {
-  id: string;
-  title: string;
-  pinyin: string;
-  meaning: string;
-  example?: string;
-  image?: string;
-};
-
-type Sentence = {
-  zh: string;
-  py: string;
-  vi: string;
-};
-
-/* ============================ HELPERS ============================== */
-
-function normalizeSearch(text: string): string {
-  return text
-    .replace(/<[^>]+>/g, " ")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/g, "d")
-    .replace(/Đ/g, "D")
-    .toLowerCase()
-    .trim();
-}
-
-function stripHtml(html: string): string {
-  return html
-    .replace(/<br\s*\/?>/gi, " ")
-    .replace(/<[^>]+>/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function parseExamples(raw?: string): Sentence[] {
-  if (!raw?.trim()) return [];
-  return raw
-    .split(/\n{2,}/)
-    .map((block) => block.trim())
-    .filter(Boolean)
-    .map((block) => {
-      const lines = block.split("\n").map((l) => l.trim());
-      return {
-        zh: lines[0] ?? "",
-        py: lines[1] ?? "",
-        vi: lines.slice(2).join(" "),
-      };
-    });
-}
-
-/* =========================== SUB-COMPONENTS ============================ */
-
-/** Tô nổi bật cụm bọc bởi **...** trong câu ví dụ */
-function MarkedText({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return (
-    <>
-      {parts.map((part, idx) => {
-        const match = part.match(/^\*\*(.+)\*\*$/);
-        if (match) {
-          return (
-            <mark
-              key={idx}
-              className="rounded bg-rose-50 px-1 py-0.5 font-semibold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
-            >
-              {match[1]}
-            </mark>
-          );
-        }
-        return <React.Fragment key={idx}>{part}</React.Fragment>;
-      })}
-    </>
-  );
-}
-
-/** Render nội dung inline có chứa <span class="ztai__zh ...">...</span> an toàn bằng JSX */
-function InlineMeaningSegments({ raw }: { raw: string }) {
-  const parts = raw.split(/(<span\b[^>]*>.*?<\/span>)/gi);
-  return (
-    <>
-      {parts.map((part, idx) => {
-        const spanMatch = part.match(/^<span\b[^>]*>(.*?)<\/span>$/i);
-        if (spanMatch) {
-          return (
-            <span
-              key={idx}
-              className="ztai__zh text-[17px] font-semibold text-stone-900 dark:text-white"
-            >
-              {spanMatch[1]}
-            </span>
-          );
-        }
-        const cleaned = part.replace(/<[^>]+>/g, "");
-        return <React.Fragment key={idx}>{cleaned}</React.Fragment>;
-      })}
-    </>
-  );
-}
-
-/** Tách meaning (có <br />) thành từng dòng có phân cấp dễ đọc */
-function StructuredMeaning({
-  meaning,
-  title,
-}: {
-  meaning: string;
-  title: string;
-}) {
-  const rawLines = meaning
-    .split(/<br\s*\/?>/gi)
-    .map((line) => line.trim())
-    .filter(Boolean);
-
-  const normalizedTitle = title.replace(/[\s，,。．.]/g, "");
-
-  const cleanedLines = rawLines
-    .map((line, index) => {
-      const plain = stripHtml(line).replace(/[\s，,。．.]/g, "");
-      if (index === 0 && rawLines.length > 1 && plain === normalizedTitle) {
-        return "";
-      }
-      const prefixDotMatch = line.match(/^([^．]+)\s*．\s*(.+)$/);
-      if (
-        prefixDotMatch &&
-        prefixDotMatch[1].replace(/[\s，,。．.]/g, "") === normalizedTitle
-      ) {
-        return prefixDotMatch[2].trim();
-      }
-      return line;
-    })
-    .filter(Boolean);
-
-  return (
-    <div className="space-y-1.5 text-[15px] leading-relaxed text-stone-700 dark:text-slate-300">
-      {cleanedLines.map((line, idx) => {
-        if (/^Nghĩa đen\s*:/i.test(line)) {
-          const rest = line.replace(/^Nghĩa đen\s*:/i, "").trim();
-          return (
-            <p key={idx} className="text-stone-600 dark:text-slate-400">
-              <span className="font-medium text-stone-500 dark:text-slate-400">
-                Nghĩa đen:{" "}
-              </span>
-              <InlineMeaningSegments raw={rest} />
-            </p>
-          );
-        }
-
-        if (/^(↳|Nghĩa\s*:)/i.test(line)) {
-          const rest = line.replace(/^(↳|Nghĩa\s*:)\s*/i, "").trim();
-          return (
-            <p
-              key={idx}
-              className="font-medium text-stone-900 dark:text-slate-100"
-            >
-              <span className="mr-1.5 text-sky-600 dark:text-sky-400">
-                Ý nghĩa:
-              </span>
-              <InlineMeaningSegments raw={rest} />
-            </p>
-          );
-        }
-
-        if (line.startsWith("~")) {
-          const rest = line.slice(1).trim();
-          return (
-            <p
-              key={idx}
-              className="mt-1 rounded-lg bg-stone-50 px-3 py-2 text-sm text-stone-600 dark:bg-slate-800/70 dark:text-slate-300"
-            >
-              <span className="font-medium text-stone-800 dark:text-slate-200">
-                Liên quan:{" "}
-              </span>
-              <InlineMeaningSegments raw={rest} />
-            </p>
-          );
-        }
-
-        return (
-          <p
-            key={idx}
-            className={
-              idx === 0 && cleanedLines.length > 1
-                ? "font-medium text-stone-900 dark:text-slate-100"
-                : "text-stone-700 dark:text-slate-300"
-            }
-          >
-            <InlineMeaningSegments raw={line} />
-          </p>
-        );
-      })}
-    </div>
-  );
-}
-
-/** Ảnh minh hoạ giữ nguyên tỉ lệ tự nhiên (không bị ép/cắt trục Y) */
-function IdiomIllustration({ src, alt }: { src: string; alt: string }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) return null;
-
-  return (
-    <div className="mt-3 w-full max-w-xs overflow-hidden dark:bg-slate-800">
-      <Image
-        src={src}
-        alt={alt}
-        width={1200}
-        height={800}
-        sizes="(max-width: 512px) 100vw, 512px"
-        onError={() => setFailed(true)}
-        className="block h-auto w-full"
-      />
-    </div>
-  );
-}
-
-/* =========================== MAIN COMPONENT ============================ */
+const IdiomSlides = lazy(() => import("./IdiomSlides"));
 
 export default function Idioms({
   imageBaseUrl = "",
@@ -232,13 +25,12 @@ export default function Idioms({
 }) {
   const [query, setQuery] = useState("");
   const [showPinyin, setShowPinyin] = useState(true);
-  const [compactMode, setCompactMode] = useState(false);
+  const [slideMode, setSlideMode] = useState(false);
   const [showIndex, setShowIndex] = useState(false);
-  const [expandedCompactIds, setExpandedCompactIds] = useState<
-    Record<string, boolean>
-  >({});
+  const [activeSlide, setActiveSlide] = useState(0);
+  const deckRef = useRef<RevealApi | null>(null);
 
-  const parsedItems = useMemo(
+  const parsedItems: ParsedIdiom[] = useMemo(
     () =>
       (idiomsList as Idiom[]).map((item, idx) => {
         const examples = parseExamples(item.example);
@@ -267,10 +59,6 @@ export default function Idioms({
     return parsedItems.filter((item) => item.searchIndex.includes(normQuery));
   }, [parsedItems, query]);
 
-  const toggleCompactExpand = (id: string) => {
-    setExpandedCompactIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
   const resolveImageUrl = (src?: string) => {
     if (!src) return undefined;
     if (/^https?:\/\//i.test(src)) return src;
@@ -278,20 +66,20 @@ export default function Idioms({
   };
 
   return (
-    <main className="mx-auto w-full min-w-0 max-w-5xl px-3 pb-4 sm:px-5 sm:pb-6">
+    <main className="mx-auto w-full min-w-0 max-w-5xl px-4 pb-6 sm:px-6 sm:pb-8">
       {/* Page Title */}
-      <header className="mb-3">
+      <header className="flex flex-wrap items-center justify-between gap-4 pb-2">
         <h1 className="text-xl font-bold tracking-tight text-stone-900 dark:text-white sm:text-2xl">
           <span className="ztai__zh font-semibold">成语 · </span>
           Thành ngữ
         </h1>
-        <p className="mt-1 text-sm text-stone-500 dark:text-slate-400">
+        <p className="font-mono text-xs text-slate-500">
           <span className="tabular-nums">{parsedItems.length}</span> thành ngữ
         </p>
       </header>
 
-      {/* Sticky Search & Quick Controls (luôn bám đầu màn hình khi cuộn) */}
-      <div className="sticky top-0 z-30 -mx-3 mb-2 bg-white/95 px-3 py-3 backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-800/95 sm:-mx-5 sm:px-5">
+      {/* Sticky Search & Quick Controls */}
+      <div className="sticky top-0 z-30 -mx-4 mb-3 px-4 py-3 backdrop-blur-sm sm:-mx-6 sm:px-6">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 sm:max-w-md">
             <Search
@@ -301,7 +89,10 @@ export default function Idioms({
             <input
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActiveSlide(0);
+              }}
               placeholder="Tìm chữ Hán, pinyin hoặc nghĩa..."
               aria-label="Tìm kiếm thành ngữ"
               className="w-full rounded-lg border border-stone-200 bg-white py-2 pl-9 pr-8 text-sm text-stone-900 placeholder:text-stone-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
@@ -309,7 +100,10 @@ export default function Idioms({
             {query && (
               <button
                 type="button"
-                onClick={() => setQuery("")}
+                onClick={() => {
+                  setQuery("");
+                  setActiveSlide(0);
+                }}
                 aria-label="Xoá từ khoá tìm kiếm"
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded p-0.5 text-stone-400 hover:text-stone-700 dark:hover:text-slate-200"
               >
@@ -324,20 +118,21 @@ export default function Idioms({
               onClick={() => setShowPinyin((v) => !v)}
               className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
-              {/* {showPinyin ? (
-                <Eye className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
-              ) : (
-                <EyeOff className="h-3.5 w-3.5 text-stone-400" />
-              )} */}
               <span>{showPinyin ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}</span>
             </button>
 
             <button
               type="button"
-              onClick={() => setCompactMode((v) => !v)}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              aria-pressed={slideMode}
+              onClick={() => setSlideMode((v) => !v)}
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                slideMode
+                  ? "border-sky-600 bg-sky-600 text-white"
+                  : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              }`}
             >
-              <span>{compactMode ? "Chế độ chi tiết" : "Chế độ thu gọn"}</span>
+              <Presentation className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{slideMode ? "Chế độ chi tiết" : "Chế độ slide"}</span>
             </button>
 
             <button
@@ -365,15 +160,22 @@ export default function Idioms({
         {showIndex && (
           <nav
             aria-label="Mục lục thành ngữ"
-            className="mt-3 max-h-[55vh] overflow-y-auto rounded-xl border border-stone-200 bg-stone-50/95 p-3 dark:border-slate-700 dark:bg-slate-800/95"
+            className="mt-3 max-h-[55vh] overflow-y-auto rounded-xl border border-stone-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800/95"
           >
             <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredItems.map((item) => (
+              {filteredItems.map((item, idx) => (
                 <a
                   key={item.id}
                   href={`#idiom-${item.id}`}
-                  onClick={() => setShowIndex(false)}
-                  className="flex items-baseline gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-colors hover:bg-white dark:hover:bg-slate-700/70"
+                  onClick={(e) => {
+                    setShowIndex(false);
+                    if (slideMode) {
+                      e.preventDefault();
+                      setActiveSlide(idx);
+                      deckRef.current?.slide(idx, 0, 0);
+                    }
+                  }}
+                  className="flex items-baseline gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-colors hover:bg-slate-100 dark:hover:bg-slate-700/70"
                 >
                   <span className="w-6 shrink-0 text-xs font-medium tabular-nums text-stone-400 dark:text-slate-500">
                     {String(item.order).padStart(2, "0")}
@@ -407,77 +209,24 @@ export default function Idioms({
             Xoá tìm kiếm
           </button>
         </div>
-      ) : compactMode ? (
-        /* Compact Study Grid */
-        <div className="grid gap-3 sm:grid-cols-2">
-          {filteredItems.map((item) => {
-            const isExpanded = Boolean(expandedCompactIds[item.id]);
-            return (
-              <article
-                key={item.id}
-                id={`idiom-${item.id}`}
-                className="scroll-mt-32 rounded-xl border border-stone-200 bg-white p-4 transition-colors dark:border-slate-700/80 dark:bg-slate-900/60 sm:scroll-mt-24"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-xs font-medium tabular-nums text-stone-400 dark:text-slate-500">
-                        {String(item.order).padStart(2, "0")}
-                      </span>
-                      <h2 className="ztai__zh text-xl font-semibold text-stone-900 dark:text-white">
-                        {item.title}
-                      </h2>
-                    </div>
-                    {showPinyin && (
-                      <p className="mt-0.5 text-xs font-medium text-sky-700 dark:text-sky-300">
-                        {item.pinyin}
-                      </p>
-                    )}
-                  </div>
-
-                  {item.examples.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => toggleCompactExpand(item.id)}
-                      className="shrink-0 cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-stone-600 hover:bg-stone-100 dark:text-slate-300 dark:hover:bg-slate-800"
-                    >
-                      {isExpanded ? "Thu gọn" : `${item.examples.length} ví dụ`}
-                    </button>
-                  )}
-                </div>
-
-                <div className="mt-2.5 border-t border-stone-100 pt-2.5 dark:border-slate-800">
-                  <StructuredMeaning
-                    meaning={item.meaning}
-                    title={item.title}
-                  />
-                </div>
-
-                {isExpanded && item.examples.length > 0 && (
-                  <div className="mt-3 space-y-2.5 border-t border-stone-100 pt-3 dark:border-slate-800">
-                    {item.examples.map((ex, ei) => (
-                      <div key={ei} className="space-y-0.5 text-sm">
-                        <p className="ztai__zh text-base text-stone-900 dark:text-slate-100">
-                          <MarkedText text={ex.zh} />
-                        </p>
-                        {showPinyin && ex.py && (
-                          <p className="text-xs text-stone-500 dark:text-slate-400">
-                            <MarkedText text={ex.py} />
-                          </p>
-                        )}
-                        {ex.vi && (
-                          <p className="text-sm text-stone-700 dark:text-slate-300">
-                            <MarkedText text={ex.vi} />
-                          </p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
+      ) : slideMode ? (
+        /* Reveal.js Slide Mode: mỗi slide hiển thị 1 thành ngữ */
+        <Suspense
+          fallback={
+            <div className="flex aspect-video w-full items-center justify-center rounded-xl border border-slate-200 bg-white text-sm text-slate-500">
+              Đang tải slide...
+            </div>
+          }
+        >
+          <IdiomSlides
+            items={filteredItems}
+            showPinyin={showPinyin}
+            imageBaseUrl={imageBaseUrl}
+            deckRef={deckRef}
+            initialSlide={activeSlide}
+            onSlideIndexChange={setActiveSlide}
+          />
+        </Suspense>
       ) : (
         /* Detailed Editorial Reading Stack */
         <div className="space-y-4">
@@ -487,7 +236,7 @@ export default function Idioms({
               <article
                 key={item.id}
                 id={`idiom-${item.id}`}
-                className="w-full scroll-mt-32 rounded-sm border border-slate-200 bg-white p-5 shadow-lg shadow-slate-50 sm:scroll-mt-24 sm:p-5"
+                className="mb-3 w-full scroll-mt-32 rounded-sm border border-slate-100 bg-white p-5 shadow-lg shadow-slate-50 sm:scroll-mt-24 sm:p-5"
               >
                 {/* Từ & Pinyin */}
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -499,20 +248,14 @@ export default function Idioms({
                       {item.title}
                     </h2>
                     {showPinyin && (
-                      <span className="text-sm font-medium text-sky-700 dark:text-sky-300 sm:text-base">
+                      <span className="ztai__py text-sm text-stone-400 dark:text-stone-300 sm:text-base">
                         {item.pinyin}
                       </span>
                     )}
                   </div>
-
-                  {/* {item.examples.length > 0 && (
-                    <span className="text-xs tabular-nums text-stone-400 dark:text-slate-500">
-                      {item.examples.length} ví dụ
-                    </span>
-                  )} */}
                 </div>
 
-                {/* Ảnh minh hoạ nằm ngay dưới từ, giữ nguyên tỉ lệ gốc */}
+                {/* Ảnh minh hoạ nằm ngay dưới từ */}
                 {imgSrc && <IdiomIllustration src={imgSrc} alt={item.title} />}
 
                 {/* Nghĩa */}
@@ -560,7 +303,7 @@ export default function Idioms({
       )}
 
       {/* Footer legend */}
-      <footer className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 pt-4 text-xs text-stone-500 dark:border-slate-700/80 dark:text-slate-400">
+      {/* <footer className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 pt-4 text-xs text-stone-500 dark:border-slate-700/80 dark:text-slate-400">
         <p>
           Cụm{" "}
           <span className="rounded bg-rose-50 px-1 py-0.5 font-semibold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
@@ -571,7 +314,7 @@ export default function Idioms({
         <p className="tabular-nums">
           Đang hiển thị {filteredItems.length} / {parsedItems.length} mục
         </p>
-      </footer>
+      </footer> */}
     </main>
   );
 }
