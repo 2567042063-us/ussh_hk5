@@ -1,0 +1,731 @@
+import LessonViewer, { Lesson } from "../../LessonViewer";
+
+const lesson: Lesson = {
+  unit: "第四单元 · Đơn nguyên 4",
+  title: "三、老父不赴宴",
+  titlePy: "Lǎofù bú fùyàn",
+  titleVi: "Cha già không đi dự tiệc",
+  paras: [
+    [
+      {
+        zh: "我的父亲今年74岁了,背不驼,腿不颤,总是精神饱满。",
+        py: "Wǒ de fùqin jīnnián qīshísì suì le, bèi bù tuó, tuǐ bú chàn, zǒngshì jīngshén bǎomǎn.",
+        vi: "Cha tôi năm nay 74 tuổi, lưng không còng, chân không run, lúc nào cũng tràn đầy tinh thần.",
+      },
+      {
+        zh: "常常有人向他请教保健“秘方”,他笑笑:“哪有什么秘方啊,管好你自己的嘴就行了!”",
+        py: "Chángcháng yǒu rén xiàng tā qǐngjiào bǎojiàn “mìfāng”, tā xiàoxiao: “Nǎ yǒu shénme mìfāng a, guǎnhǎo nǐ zìjǐ de zuǐ jiù xíng le!”",
+        vi: "Thường có người hỏi ông “bí quyết” giữ gìn sức khoẻ, ông cười: “Làm gì có bí quyết nào, quản cho tốt cái miệng của mình là được!”",
+      },
+    ],
+    [
+      {
+        zh: "真的,不赴宴、不吃请是我父亲的长寿经验。",
+        py: "Zhēn de, bú fùyàn, bù chīqǐng shì wǒ fùqin de chángshòu jīngyàn.",
+        vi: "Thật vậy, không dự tiệc, không ăn khi được mời là kinh nghiệm sống thọ của cha tôi.",
+      },
+      {
+        zh: "我们兄弟姐妹五人,遇到节假日或高兴的事,常常要聚在一起吃一顿。",
+        py: "Wǒmen xiōngdì jiěmèi wǔ rén, yùdào jiéjià rì huò gāoxìng de shì, chángcháng yào jù zài yìqǐ chī yí dùn.",
+        vi: "Năm anh chị em chúng tôi, gặp ngày nghỉ lễ hay chuyện vui, thường tụ lại ăn một bữa.",
+      },
+      {
+        zh: "每到这时候,父亲总是不肯“赏脸”。",
+        py: "Měi dào zhè shíhou, fùqin zǒngshì bù kěn “shǎngliǎn”.",
+        vi: "Mỗi lần như vậy cha luôn không chịu “nể mặt”.",
+      },
+      {
+        zh: "至于亲戚朋友,不管谁去请他,即使说破了嘴,他也不会出现在餐桌边。",
+        py: "Zhìyú qīnqi péngyou, bùguǎn shéi qù qǐng tā, jíshǐ shuōpò le zuǐ, tā yě bú huì chūxiàn zài cānzhuō biān.",
+        vi: "Còn với họ hàng bạn bè, bất kể ai mời, dù nói rát cả miệng ông cũng không xuất hiện bên bàn ăn.",
+      },
+      {
+        zh: "父亲常说:“我喜欢一日三餐粗茶淡饭,定时定量。那种大吃大喝、大饱口福的吃法,不但吃不出健康,反而会吃出毛病来。”",
+        py: "Fùqin cháng shuō: “Wǒ xǐhuan yí rì sān cān cūchá dànfàn, dìngshí dìngliàng. Nà zhǒng dàchī dàhē, dà bǎo kǒufú de chīfǎ, búdàn chī bu chū jiànkāng, fǎn'ér huì chī chū máobìng lái.”",
+        vi: "Cha thường nói: “Tôi thích ngày ba bữa cơm rau trà nhạt, đúng giờ đúng lượng. Kiểu ăn nhậu ê hề, no nê thoả thích đó không những không ăn ra sức khoẻ mà trái lại còn ăn ra bệnh.”",
+      },
+    ],
+    [
+      {
+        zh: "父亲的话虽然简单,但的确有道理。",
+        py: "Fùqin de huà suīrán jiǎndān, dàn díquè yǒu dàolǐ.",
+        vi: "Lời cha tuy giản dị nhưng quả thật có lý.",
+      },
+      {
+        zh: "中国人的宴席往往是大鱼大肉,而且离不了烟酒。",
+        py: "Zhōngguórén de yànxí wǎngwǎng shì dà yú dà ròu, érqiě lí bu liǎo yān jiǔ.",
+        vi: "Tiệc tùng của người Trung Quốc thường là cá lớn thịt to, lại không thể thiếu thuốc lá và rượu.",
+      },
+      {
+        zh: "这种大吃大喝、香烟缭绕的环境对于老年人来说,显然是有百害而无一利的。",
+        py: "Zhè zhǒng dàchī dàhē, xiāngyān liáorào de huánjìng duìyú lǎonián rén lái shuō, xiǎnrán shì yǒu bǎi hài ér wú yí lì de.",
+        vi: "Môi trường ăn nhậu, khói thuốc quẩn quanh như vậy đối với người già rõ ràng là trăm hại mà không một lợi.",
+      },
+      {
+        zh: "另外,大鱼大肉含有较多的糖、脂肪等,消耗不掉的热量容易成为损害健康的因素。",
+        py: "Lìngwài, dà yú dà ròu hányǒu jiào duō de táng, zhīfáng děng, xiāohào bu diào de rèliàng róngyì chéngwéi sǔnhài jiànkāng de yīnsù.",
+        vi: "Ngoài ra, cá thịt nhiều chứa nhiều đường, chất béo…; năng lượng không tiêu hao hết dễ trở thành yếu tố gây hại cho sức khoẻ.",
+      },
+      {
+        zh: "尤其是酒,对于有慢性病的老人更是大害。",
+        py: "Yóuqí shì jiǔ, duìyú yǒu mànxìngbìng de lǎorén gèng shì dà hài.",
+        vi: "Nhất là rượu, đối với người già có bệnh mãn tính thì càng là mối hại lớn.",
+      },
+    ],
+    [
+      {
+        zh: "是啊,不赴宴、不吃请,每天饮食规律,这才是老年人的养生之道。",
+        py: "Shì a, bú fùyàn, bù chīqǐng, měitiān yǐnshí guīlǜ, zhè cái shì lǎonián rén de yǎngshēng zhī dào.",
+        vi: "Đúng vậy, không dự tiệc, không ăn khi được mời, mỗi ngày ăn uống điều độ, đó mới là đạo dưỡng sinh của người già.",
+      },
+    ],
+  ],
+  vocab: [
+    {
+      zh: "赴宴",
+      py: "fùyàn",
+      hv: "phó yến",
+      vi: "đi dự tiệc",
+      syn: "出席宴会, 参加宴会",
+    },
+    {
+      zh: "饱满",
+      py: "bǎomǎn",
+      hv: "bão mãn",
+      vi: "đầy đặn, tràn đầy",
+      syn: "充沛, 旺盛",
+    },
+    {
+      zh: "请教",
+      py: "qǐngjiào",
+      hv: "thỉnh giáo",
+      vi: "xin chỉ giáo, hỏi han",
+      syn: "讨教, 请问",
+    },
+    {
+      zh: "保健",
+      py: "bǎojiàn",
+      hv: "bảo kiện",
+      vi: "giữ gìn sức khoẻ",
+      syn: "保养, 养生",
+    },
+    {
+      zh: "秘方",
+      py: "mìfāng",
+      hv: "bí phương",
+      vi: "bí quyết, bài thuốc bí truyền",
+      syn: "窍门, 诀窍",
+    },
+    {
+      zh: "长寿",
+      py: "chángshòu",
+      hv: "trường thọ",
+      vi: "sống lâu, thọ",
+      syn: "高寿",
+    },
+    {
+      zh: "吃请",
+      py: "chīqǐng",
+      hv: "ngật thỉnh",
+      vi: "ăn tiệc do người khác mời",
+      syn: "赴宴",
+    },
+    {
+      zh: "赏脸",
+      py: "shǎngliǎn",
+      hv: "thưởng kiểm",
+      vi: "nể mặt, chịu nhận lời (cách nói khách sáo)",
+      syn: "给面子",
+    },
+    {
+      zh: "粗茶淡饭",
+      py: "cūchá dànfàn",
+      hv: "thô trà đạm phạn",
+      vi: "cơm rau trà nhạt, bữa ăn giản dị",
+      syn: "清茶淡饭",
+    },
+    {
+      zh: "大饱口福",
+      py: "dà bǎo kǒufú",
+      hv: "đại bão khẩu phúc",
+      vi: "được ăn uống no nê thoả thích",
+      syn: "饱餐一顿",
+    },
+    {
+      zh: "大鱼大肉",
+      py: "dàyú dàròu",
+      hv: "đại ngư đại nhục",
+      vi: "cá thịt ê hề, ăn uống thịnh soạn",
+      syn: "山珍海味",
+    },
+    {
+      zh: "的确",
+      py: "díquè",
+      hv: "đích xác",
+      vi: "quả thật, đúng là",
+      syn: "确实, 真的",
+    },
+    {
+      zh: "显然",
+      py: "xiǎnrán",
+      hv: "hiển nhiên",
+      vi: "rõ ràng, hiển nhiên",
+      syn: "明显, 明明",
+    },
+    {
+      zh: "有百害而无一利",
+      py: "yǒu bǎi hài ér wú yí lì",
+      hv: "hữu bách hại nhi vô nhất lợi",
+      vi: "trăm hại mà không một lợi",
+      syn: "有害无益",
+    },
+    {
+      zh: "慢性病",
+      py: "mànxìngbìng",
+      hv: "mạn tính bệnh",
+      vi: "bệnh mãn tính",
+      syn: "—",
+    },
+    {
+      zh: "消耗",
+      py: "xiāohào",
+      hv: "tiêu hao",
+      vi: "tiêu hao, tiêu tốn",
+      syn: "耗费, 损耗",
+    },
+    {
+      zh: "规律",
+      py: "guīlǜ",
+      hv: "quy luật",
+      vi: "điều độ, có quy luật",
+      syn: "有规则",
+    },
+    {
+      zh: "养生之道",
+      py: "yǎngshēng zhī dào",
+      hv: "dưỡng sinh chi đạo",
+      vi: "đạo dưỡng sinh, cách giữ gìn sức khoẻ",
+      syn: "保健方法",
+    },
+  ],
+  usage: {
+    赴宴: "赴 = đi đến, tới dự: 赴宴 (dự tiệc), 赴约 (đến buổi hẹn). Trang trọng.",
+    饱满: "Đầy đặn, tràn trề: 精神饱满 (tinh thần sung mãn), 饱满的颗粒.",
+    请教: "Khiêm tốn xin ý kiến người hiểu biết hơn: 向他请教 (hỏi han thỉnh giáo ông ấy).",
+    保健: "Giữ gìn sức khoẻ: 保健品 (thực phẩm chức năng), 保健方法.",
+    秘方: "Bài thuốc hoặc bí quyết bí truyền, thường mang nghĩa “bí kíp”.",
+    吃请: "Đi ăn khi được người khác mời, thường ngầm có ý quan hệ xã giao: 不吃请.",
+    赏脸: "Cách nói khách sáo: xin nể mặt nhận lời mời. Thường dùng: 请赏脸, 不肯赏脸.",
+    粗茶淡饭:
+      "Thành ngữ: ăn uống giản dị, đạm bạc, thường hợp với lối sống lành mạnh.",
+    大饱口福:
+      "Thành ngữ: được ăn uống thoả thích món ngon; hay đi với 大吃大喝.",
+    大鱼大肉:
+      "Thành ngữ: cá thịt đầy mâm; chỉ bữa ăn thịnh soạn, nhiều dầu mỡ.",
+    的确: "Phó từ khẳng định: quả thật, đúng là; thường dùng ở đầu câu hoặc trước tính từ.",
+    显然: "Rõ ràng; có thể làm trạng ngữ đầu câu: 显然是有害的.",
+    有百害而无一利: "Thành ngữ: trăm hại không một lợi; tương đương 有害无益.",
+    规律: "Ở đây là tính từ “có quy luật, điều độ”: 饮食规律. Còn là danh từ “quy luật”.",
+    养生之道:
+      "Cách dưỡng sinh; 之 là trợ từ văn ngôn nối định ngữ với danh từ.",
+  },
+  ex1: [
+    {
+      q: "赴宴",
+      py: "fùyàn",
+      vi: "đi dự tiệc",
+      a: 1,
+      opts: [
+        ["在宴会上", "zài yànhuì shàng", "Ở trong buổi tiệc"],
+        ["参加宴会", "cānjiā yànhuì", "Tham dự buổi tiệc"],
+        ["走着去宴会", "zǒuzhe qù yànhuì", "Đi bộ đến buổi tiệc"],
+        ["准备宴会", "zhǔnbèi yànhuì", "Chuẩn bị buổi tiệc"],
+      ],
+    },
+    {
+      q: "饱满",
+      py: "bǎomǎn",
+      vi: "đầy đặn, tràn đầy",
+      a: 2,
+      opts: [
+        ["吃得非常饱", "chī de fēicháng bǎo", "Ăn rất no"],
+        ["很多", "hěn duō", "Rất nhiều"],
+        ["很充足", "hěn chōngzú", "Rất dồi dào"],
+        ["很满足", "hěn mǎnzú", "Rất hài lòng"],
+      ],
+    },
+    {
+      q: "请教",
+      py: "qǐngjiào",
+      vi: "xin chỉ giáo",
+      a: 2,
+      opts: [
+        ["请人教", "qǐng rén jiāo", "Mời người dạy"],
+        ["请求教师", "qǐngqiú jiàoshī", "Thỉnh cầu giáo viên"],
+        ["问", "wèn", "Hỏi"],
+        ["介绍", "jièshào", "Giới thiệu"],
+      ],
+    },
+    {
+      q: "保健",
+      py: "bǎojiàn",
+      vi: "giữ gìn sức khoẻ",
+      a: 1,
+      opts: [
+        ["保留健康", "bǎoliú jiànkāng", "Giữ lại sức khoẻ"],
+        ["保护健康", "bǎohù jiànkāng", "Bảo vệ sức khoẻ"],
+        ["保存健康", "bǎocún jiànkāng", "Lưu giữ sức khoẻ"],
+        ["保证健康", "bǎozhèng jiànkāng", "Bảo đảm sức khoẻ"],
+      ],
+    },
+    {
+      q: "不吃请",
+      py: "bù chīqǐng",
+      vi: "không ăn tiệc người khác mời",
+      a: 2,
+      why: "C và D đều hợp lý; C sát chữ “吃” (ăn) hơn. Nên đối chiếu đáp án sách.",
+      opts: [
+        [
+          "不请别人吃饭",
+          "bù qǐng biérén chīfàn",
+          "Không mời người khác ăn cơm",
+        ],
+        ["不邀请别人", "bù yāoqǐng biérén", "Không mời người khác"],
+        [
+          "不吃别人请吃的东西",
+          "bù chī biérén qǐng chī de dōngxi",
+          "Không ăn đồ người khác mời ăn",
+        ],
+        ["不接受邀请", "bù jiēshòu yāoqǐng", "Không nhận lời mời"],
+      ],
+    },
+    {
+      q: "赏脸",
+      py: "shǎngliǎn",
+      vi: "nể mặt, chịu nhận lời",
+      a: 3,
+      opts: [
+        [
+          "欣赏别人的脸",
+          "xīnshǎng biérén de liǎn",
+          "Ngắm khuôn mặt người khác",
+        ],
+        [
+          "让别人欣赏自己的脸",
+          "ràng biérén xīnshǎng zìjǐ de liǎn",
+          "Để người khác ngắm mặt mình",
+        ],
+        [
+          "对别人提出请求",
+          "duì biérén tíchū qǐngqiú",
+          "Đưa ra yêu cầu với người khác",
+        ],
+        [
+          "接受别人的请求",
+          "jiēshòu biérén de qǐngqiú",
+          "Nhận lời yêu cầu của người khác",
+        ],
+      ],
+    },
+    {
+      q: "粗茶淡饭",
+      py: "cūchá dànfàn",
+      vi: "cơm rau trà nhạt",
+      a: 1,
+      opts: [
+        [
+          "不好的茶叶,没有味道的饭",
+          "bù hǎo de cháyè, méiyǒu wèidào de fàn",
+          "Trà kém, cơm nhạt nhẽo",
+        ],
+        ["非常简单的饮食", "fēicháng jiǎndān de yǐnshí", "Ăn uống rất giản dị"],
+        [
+          "数量很少的饮食",
+          "shùliàng hěn shǎo de yǐnshí",
+          "Đồ ăn số lượng rất ít",
+        ],
+        [
+          "一种特别的茶和饭",
+          "yì zhǒng tèbié de chá hé fàn",
+          "Một loại trà và cơm đặc biệt",
+        ],
+      ],
+    },
+    {
+      q: "大饱口福",
+      py: "dà bǎo kǒufú",
+      vi: "ăn uống no nê thoả thích",
+      a: 3,
+      opts: [
+        [
+          "吃得很饱是非常幸福的",
+          "chī de hěn bǎo shì fēicháng xìngfú de",
+          "Ăn rất no là điều vô cùng hạnh phúc",
+        ],
+        [
+          "吃饱了,嘴很幸福",
+          "chī bǎo le, zuǐ hěn xìngfú",
+          "Ăn no rồi, miệng thấy hạnh phúc",
+        ],
+        [
+          "首先满足吃的愿望",
+          "shǒuxiān mǎnzú chī de yuànwàng",
+          "Trước hết thoả mãn ham muốn ăn",
+        ],
+        [
+          "完全满足了吃的愿望",
+          "wánquán mǎnzú le chī de yuànwàng",
+          "Hoàn toàn thoả mãn ham muốn ăn",
+        ],
+      ],
+    },
+    {
+      q: "大鱼大肉",
+      py: "dàyú dàròu",
+      vi: "cá thịt ê hề",
+      a: 1,
+      opts: [
+        ["很大的鱼和肉", "hěn dà de yú hé ròu", "Cá và thịt rất to"],
+        ["很多鱼和肉", "hěn duō yú hé ròu", "Nhiều cá và thịt"],
+        [
+          "一种鱼和一种肉",
+          "yì zhǒng yú hé yì zhǒng ròu",
+          "Một loại cá và một loại thịt",
+        ],
+        ["很特别的鱼和肉", "hěn tèbié de yú hé ròu", "Cá và thịt rất đặc biệt"],
+      ],
+    },
+    {
+      q: "显然",
+      py: "xiǎnrán",
+      vi: "rõ ràng",
+      a: 1,
+      opts: [
+        ["表现出来的样子", "biǎoxiàn chūlái de yàngzi", "Dáng vẻ thể hiện ra"],
+        ["很容易看出来", "hěn róngyì kàn chūlái", "Rất dễ nhìn ra"],
+        ["很有名", "hěn yǒumíng", "Rất nổi tiếng"],
+        ["容易看见的样子", "róngyì kànjiàn de yàngzi", "Dáng vẻ dễ nhìn thấy"],
+      ],
+    },
+    {
+      q: "消耗",
+      py: "xiāohào",
+      vi: "tiêu hao",
+      a: 0,
+      opts: [
+        [
+          "因为使用而慢慢减少",
+          "yīnwèi shǐyòng ér mànmàn jiǎnshǎo",
+          "Vì sử dụng mà dần giảm đi",
+        ],
+        [
+          "因为浪费而消失了",
+          "yīnwèi làngfèi ér xiāoshī le",
+          "Vì lãng phí mà biến mất",
+        ],
+        [
+          "慢慢地经过一段时间",
+          "mànmàn de jīngguò yí duàn shíjiān",
+          "Từ từ trải qua một khoảng thời gian",
+        ],
+        ["使用", "shǐyòng", "Sử dụng"],
+      ],
+    },
+    {
+      q: "养生之道",
+      py: "yǎngshēng zhī dào",
+      vi: "đạo dưỡng sinh",
+      a: 1,
+      opts: [
+        [
+          "保持身体健康的道路",
+          "bǎochí shēntǐ jiànkāng de dàolù",
+          "Con đường giữ thân thể khoẻ mạnh",
+        ],
+        [
+          "保持身体健康的办法",
+          "bǎochí shēntǐ jiànkāng de bànfǎ",
+          "Cách giữ thân thể khoẻ mạnh",
+        ],
+        [
+          "保护生命的道路",
+          "bǎohù shēngmìng de dàolù",
+          "Con đường bảo vệ sinh mệnh",
+        ],
+        ["保护生活的办法", "bǎohù shēnghuó de bànfǎ", "Cách bảo vệ cuộc sống"],
+      ],
+    },
+  ],
+  ex2: [
+    {
+      q: "父亲保健的方法是",
+      py: "Fùqin bǎojiàn de fāngfǎ shì",
+      vi: "Cách giữ gìn sức khoẻ của cha là",
+      a: 1,
+      opts: [
+        [
+          "背不驼,腿不颤",
+          "bèi bù tuó, tuǐ bú chàn",
+          "Lưng không còng, chân không run",
+        ],
+        [
+          "注意控制自己的饮食",
+          "zhùyì kòngzhì zìjǐ de yǐnshí",
+          "Chú ý kiểm soát ăn uống của mình",
+        ],
+        [
+          "常常向人请教",
+          "chángcháng xiàng rén qǐngjiào",
+          "Thường xuyên hỏi han người khác",
+        ],
+        ["不多说多问", "bù duō shuō duō wèn", "Không nói nhiều, hỏi nhiều"],
+      ],
+    },
+    {
+      q: "我们家有",
+      py: "Wǒmen jiā yǒu",
+      vi: "Nhà chúng tôi có",
+      a: 2,
+      opts: [
+        ["五个男孩儿", "wǔ gè nánháir", "Năm cậu con trai"],
+        ["五个女孩儿", "wǔ gè nǚháir", "Năm cô con gái"],
+        ["五个孩子", "wǔ gè háizi", "Năm người con"],
+        ["十个孩子", "shí gè háizi", "Mười người con"],
+      ],
+    },
+    {
+      q: "父亲",
+      py: "Fùqin",
+      vi: "Người cha",
+      a: 3,
+      opts: [
+        [
+          "节假日的时候不愿意去孩子们的家",
+          "jiéjià rì de shíhou bú yuànyì qù háizimen de jiā",
+          "Ngày lễ không muốn đến nhà các con",
+        ],
+        [
+          "有高兴事儿的时候不愿意和孩子们在一起",
+          "yǒu gāoxìng shìr de shíhou bú yuànyì hé háizimen zài yìqǐ",
+          "Khi có chuyện vui không muốn ở cùng các con",
+        ],
+        [
+          "不愿意和孩子们一起吃饭",
+          "bú yuànyì hé háizimen yìqǐ chīfàn",
+          "Không muốn ăn cơm cùng các con",
+        ],
+        [
+          "从不参加孩子们的宴席",
+          "cóng bù cānjiā háizimen de yànxí",
+          "Chưa bao giờ dự tiệc của các con",
+        ],
+      ],
+    },
+    {
+      q: "“即使说破了嘴,他也不会出现在餐桌边。”意思是",
+      py: "“Jíshǐ shuōpò le zuǐ, tā yě bú huì chūxiàn zài cānzhuō biān.” Yìsi shì",
+      vi: "“Dù nói rát cả miệng, ông cũng không xuất hiện bên bàn ăn.” Nghĩa là",
+      a: 3,
+      why: "A diễn đạt ý chung, D sát nghĩa đen hơn (nói đi nói lại, rát cả miệng). Nên đối chiếu đáp án sách.",
+      opts: [
+        [
+          "无论如何,他也不会接受吃饭的邀请",
+          "wúlùn rúhé, tā yě bú huì jiēshòu chīfàn de yāoqǐng",
+          "Dù thế nào ông cũng không nhận lời mời ăn",
+        ],
+        [
+          "哪怕有人嘴破了,他也不会去餐桌边看看",
+          "nǎpà yǒu rén zuǐ pò le, tā yě bú huì qù cānzhuō biān kànkan",
+          "Cho dù có người rách miệng, ông cũng không ra bàn ăn xem",
+        ],
+        [
+          "再三邀请,嘴唇都磨破了,他才去吃饭",
+          "zàisān yāoqǐng, zuǐchún dōu mópò le, tā cái qù chīfàn",
+          "Mời đi mời lại rát môi, ông mới đi ăn",
+        ],
+        [
+          "再三地说,嘴唇都磨破了,他也不坐在餐桌边吃饭",
+          "zàisān de shuō, zuǐchún dōu mópò le, tā yě bú zuò zài cānzhuō biān chīfàn",
+          "Nói đi nói lại rát cả môi, ông cũng không ngồi vào bàn ăn",
+        ],
+      ],
+    },
+    {
+      q: "父亲觉得大吃大喝、大饱口福的吃法",
+      py: "Fùqin juéde dàchī dàhē, dà bǎo kǒufú de chīfǎ",
+      vi: "Cha cho rằng kiểu ăn nhậu ê hề, no nê thoả thích",
+      a: 3,
+      why: "A, B, D đều khớp một phần; mình chọn D vì sát câu “不但吃不出健康”. Câu này nên đối chiếu đáp án sách.",
+      opts: [
+        ["是不正确的吃法", "shì bú zhèngquè de chīfǎ", "Là cách ăn không đúng"],
+        ["容易得各种疾病", "róngyì dé gèzhǒng jíbìng", "Dễ mắc đủ loại bệnh"],
+        [
+          "会带来很多麻烦",
+          "huì dàilái hěn duō máfan",
+          "Sẽ đem lại nhiều phiền phức",
+        ],
+        [
+          "对身体健康没有好处",
+          "duì shēntǐ jiànkāng méiyǒu hǎochù",
+          "Không có lợi cho sức khoẻ",
+        ],
+      ],
+    },
+    {
+      q: "对于有慢性病的老人来说,最危险的是",
+      py: "Duìyú yǒu mànxìngbìng de lǎorén lái shuō, zuì wēixiǎn de shì",
+      vi: "Đối với người già có bệnh mãn tính, điều nguy hiểm nhất là",
+      a: 1,
+      opts: [
+        ["大鱼大肉", "dàyú dàròu", "Cá thịt ê hề"],
+        ["酒", "jiǔ", "Rượu"],
+        ["糖", "táng", "Đường"],
+        ["热量", "rèliàng", "Năng lượng (calo)"],
+      ],
+    },
+  ],
+  ex3: [
+    {
+      q: "父亲常常把他的保健“秘方”告诉别人。",
+      py: "Fùqin chángcháng bǎ tā de bǎojiàn “mìfāng” gàosu biérén.",
+      vi: "Cha thường kể “bí quyết” giữ gìn sức khoẻ của ông cho người khác.",
+      a: false,
+      why: "Ông chỉ cười: “làm gì có bí quyết nào, quản cho tốt cái miệng là được”.",
+    },
+    {
+      q: "我们兄弟姐妹都和父亲住在一起。",
+      py: "Wǒmen xiōngdì jiěmèi dōu hé fùqin zhù zài yìqǐ.",
+      vi: "Anh chị em chúng tôi đều sống cùng cha.",
+      a: false,
+      why: "Bài chỉ nói các anh chị em thỉnh thoảng tụ lại ăn một bữa, không nói sống chung.",
+    },
+    {
+      q: "亲戚朋友请父亲吃饭,他也不去。",
+      py: "Qīnqi péngyou qǐng fùqin chīfàn, tā yě bú qù.",
+      vi: "Họ hàng bạn bè mời cha đi ăn, ông cũng không đi.",
+      a: true,
+      why: "Dù nói rát cả miệng ông cũng không xuất hiện bên bàn ăn.",
+    },
+    {
+      q: "父亲的饮食总是非常简单。",
+      py: "Fùqin de yǐnshí zǒngshì fēicháng jiǎndān.",
+      vi: "Ăn uống của cha lúc nào cũng rất giản dị.",
+      a: true,
+      why: "Ông thích “粗茶淡饭”.",
+    },
+    {
+      q: "父亲每天什么时候吃饭、吃多少,都是一定的。",
+      py: "Fùqin měitiān shénme shíhou chīfàn, chī duōshao, dōu shì yídìng de.",
+      vi: "Mỗi ngày cha ăn lúc nào, ăn bao nhiêu đều cố định.",
+      a: true,
+      why: "Bài viết: 定时定量.",
+    },
+    {
+      q: "父亲这种吃法会吃出毛病来。",
+      py: "Fùqin zhè zhǒng chīfǎ huì chī chū máobìng lái.",
+      vi: "Cách ăn này của cha sẽ ăn ra bệnh.",
+      a: false,
+      why: "Kiểu ăn nhậu ê hề mới “ăn ra bệnh”; cách ăn giản dị của cha thì giữ sức khoẻ.",
+    },
+    {
+      q: "中国人的宴席上常常没有烟和酒。",
+      py: "Zhōngguórén de yànxí shàng chángcháng méiyǒu yān hé jiǔ.",
+      vi: "Tiệc của người Trung Quốc thường không có thuốc lá và rượu.",
+      a: false,
+      why: "Bài viết: 离不了烟酒 (không thể thiếu thuốc lá và rượu).",
+    },
+    {
+      q: "中国人喜欢在一起大吃大喝。",
+      py: "Zhōngguórén xǐhuan zài yìqǐ dàchī dàhē.",
+      vi: "Người Trung Quốc thích ăn nhậu cùng nhau.",
+      a: true,
+      why: "Bài nói tiệc của người Trung Quốc thường là cá thịt ê hề. Chữ “喜欢” hơi suy rộng, nên đối chiếu đáp án sách.",
+    },
+    {
+      q: "传统的宴席对老年人只有害处,没有好处。",
+      py: "Chuántǒng de yànxí duì lǎonián rén zhǐ yǒu hàichu, méiyǒu hǎochù.",
+      vi: "Tiệc truyền thống chỉ có hại cho người già, không có lợi.",
+      a: true,
+      why: "Bài viết: 有百害而无一利.",
+    },
+    {
+      q: "鱼和肉能产生大量的热量。",
+      py: "Yú hé ròu néng chǎnshēng dàliàng de rèliàng.",
+      vi: "Cá và thịt có thể sinh ra nhiều năng lượng.",
+      a: true,
+      why: "Cá thịt nhiều chứa nhiều đường, chất béo; năng lượng không tiêu hao hết gây hại sức khoẻ.",
+    },
+  ],
+  extras: [
+    {
+      kind: "fill",
+      label: "练习(四) 填空",
+      items: [
+        {
+          parts: ["我父亲今年74岁了,背不", ",腿不", ",总是精神", "。"],
+          answers: ["驼", "颤", "饱满"],
+          py: "Wǒ fùqin jīnnián qīshísì suì le, bèi bù tuó, tuǐ bú chàn, zǒngshì jīngshén bǎomǎn.",
+          vi: "Cha tôi năm nay 74 tuổi, lưng không còng, chân không run, lúc nào cũng tràn đầy tinh thần.",
+        },
+        {
+          parts: ["父亲喜欢", "粗茶淡饭,", "。"],
+          answers: ["一日三餐", "定时定量"],
+          py: "Fùqin xǐhuan yí rì sān cān cūchá dànfàn, dìngshí dìngliàng.",
+          vi: "Cha thích ngày ba bữa cơm rau trà nhạt, đúng giờ đúng lượng.",
+        },
+        {
+          parts: ["大吃大喝不但", "健康,反而会", "。"],
+          answers: ["吃不出", "吃出毛病来"],
+          py: "Dàchī dàhē búdàn chī bu chū jiànkāng, fǎn'ér huì chī chū máobìng lái.",
+          vi: "Ăn nhậu ê hề không những không ăn ra sức khoẻ mà còn ăn ra bệnh.",
+        },
+        {
+          parts: ["这种", "、香烟", "的环境对于老年人来说,显然是", "的。"],
+          answers: ["大吃大喝", "缭绕", "有百害而无一利"],
+          py: "Zhè zhǒng dàchī dàhē, xiāngyān liáorào de huánjìng duìyú lǎonián rén lái shuō, xiǎnrán shì yǒu bǎi hài ér wú yí lì de.",
+          vi: "Môi trường ăn nhậu, khói thuốc quẩn quanh như vậy đối với người già rõ ràng là trăm hại mà không một lợi.",
+        },
+        {
+          parts: ["", "、", ",每天", ",这才是老年人的", "。"],
+          answers: ["不赴宴", "不吃请", "饮食规律", "养生之道"],
+          py: "Bú fùyàn, bù chīqǐng, měitiān yǐnshí guīlǜ, zhè cái shì lǎonián rén de yǎngshēng zhī dào.",
+          vi: "Không dự tiệc, không ăn khi được mời, mỗi ngày ăn uống điều độ, đó mới là đạo dưỡng sinh của người già.",
+        },
+      ],
+    },
+    {
+      kind: "qa",
+      label: "练习(五) 回答问题",
+      items: [
+        {
+          q: "请介绍一下“父亲”的生活习惯。",
+          qp: "Qǐng jièshào yíxià “fùqin” de shēnghuó xíguàn.",
+          qv: "Hãy giới thiệu thói quen sinh hoạt của “người cha”.",
+          a: "父亲不赴宴、不吃请,不管谁请他都不去。他喜欢一日三餐粗茶淡饭,定时定量,不大吃大喝,所以74岁了还背不驼、腿不颤、精神饱满。",
+          py: "Fùqin bú fùyàn, bù chīqǐng, bùguǎn shéi qǐng tā dōu bú qù. Tā xǐhuan yí rì sān cān cūchá dànfàn, dìngshí dìngliàng, bú dàchī dàhē, suǒyǐ qīshísì suì le hái bèi bù tuó, tuǐ bú chàn, jīngshén bǎomǎn.",
+          vi: "Cha không dự tiệc, không ăn tiệc mời, bất kể ai mời cũng không đi. Ông thích ngày ba bữa cơm rau trà nhạt, đúng giờ đúng lượng, không ăn nhậu ê hề, nên 74 tuổi mà lưng không còng, chân không run, tinh thần tràn đầy.",
+        },
+        {
+          q: "请介绍一下中国式的宴席。",
+          qp: "Qǐng jièshào yíxià Zhōngguó shì de yànxí.",
+          qv: "Hãy giới thiệu tiệc kiểu Trung Quốc.",
+          a: "中国人的宴席往往是大鱼大肉,而且离不了烟酒,大家大吃大喝,香烟缭绕。",
+          py: "Zhōngguórén de yànxí wǎngwǎng shì dà yú dà ròu, érqiě lí bu liǎo yān jiǔ, dàjiā dàchī dàhē, xiāngyān liáorào.",
+          vi: "Tiệc của người Trung Quốc thường là cá thịt ê hề, lại không thể thiếu thuốc lá và rượu, mọi người ăn nhậu thoải mái, khói thuốc quẩn quanh.",
+        },
+        {
+          q: "你们国家的宴席是怎么样的?对健康有利吗?",
+          qp: "Nǐmen guójiā de yànxí shì zěnmeyàng de? Duì jiànkāng yǒulì ma?",
+          qv: "Tiệc ở nước bạn như thế nào? Có lợi cho sức khoẻ không?",
+          a: "在我们国家,宴席上也常常有很多鱼、肉和酒,大家边吃边聊,气氛很热闹。吃得太多、喝得太多对健康不利,所以最好吃得适量。(开放性问题,可以有不同的回答)",
+          py: "Zài wǒmen guójiā, yànxí shàng yě chángcháng yǒu hěn duō yú, ròu hé jiǔ, dàjiā biān chī biān liáo, qìfēn hěn rènao. Chī de tài duō, hē de tài duō duì jiànkāng búlì, suǒyǐ zuì hǎo chī de shìliàng. (Kāifàngxìng wèntí, kěyǐ yǒu bùtóng de huídá)",
+          vi: "Ở nước chúng tôi, tiệc cũng thường có nhiều cá, thịt và rượu, mọi người vừa ăn vừa trò chuyện, không khí rất náo nhiệt. Ăn quá nhiều, uống quá nhiều không tốt cho sức khoẻ nên tốt nhất ăn vừa phải. (Câu hỏi mở, có thể trả lời khác.)",
+        },
+      ],
+    },
+  ],
+};
+
+export default function Lesson3() {
+  return <LessonViewer lesson={lesson} />;
+}

@@ -532,7 +532,7 @@ function OrderTab({ sents, answer }: { sents: Opt[]; answer: number[] }) {
       <p className="text-sm text-stone-500">
         Sắp xếp các câu sau thành một đoạn văn hoàn chỉnh.
       </p>
-      {sents.map(([zh], i) => (
+      {sents?.map(([zh], i) => (
         <p
           key={i}
           className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-stone-900"
