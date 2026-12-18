@@ -283,7 +283,7 @@ export default function Idioms({
       <header className="mb-3">
         <h1 className="text-xl font-bold tracking-tight text-stone-900 dark:text-white sm:text-2xl">
           <span className="ztai__zh font-semibold">成语 · </span>
-          Thành ngữ &amp; Quán ngữ
+          Thành ngữ
         </h1>
         <p className="mt-1 text-sm text-stone-500 dark:text-slate-400">
           <span className="tabular-nums">{parsedItems.length}</span> thành ngữ
@@ -291,7 +291,7 @@ export default function Idioms({
       </header>
 
       {/* Sticky Search & Quick Controls (luôn bám đầu màn hình khi cuộn) */}
-      <div className="sticky top-0 z-30 -mx-3 mb-5 border-b border-stone-200 bg-white/95 px-3 py-3 backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-800/95 sm:-mx-5 sm:px-5">
+      <div className="sticky top-0 z-30 -mx-3 mb-2 bg-white/95 px-3 py-3 backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-800/95 sm:-mx-5 sm:px-5">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 sm:max-w-md">
             <Search
@@ -487,7 +487,7 @@ export default function Idioms({
               <article
                 key={item.id}
                 id={`idiom-${item.id}`}
-                className="scroll-mt-32 rounded-xl border border-stone-200 bg-white p-4 dark:border-slate-700/80 dark:bg-slate-900/60 sm:scroll-mt-24 sm:p-5"
+                className="w-full scroll-mt-32 rounded-sm border border-slate-200 bg-white p-5 shadow-lg shadow-slate-50 sm:scroll-mt-24 sm:p-5"
               >
                 {/* Từ & Pinyin */}
                 <div className="flex flex-wrap items-baseline justify-between gap-2">

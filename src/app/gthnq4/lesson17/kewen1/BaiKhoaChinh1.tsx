@@ -1,4 +1,4 @@
-import KewenTextLesson from "../../_components/KewenTextLesson";
+import KewenLesson from "../../_components/KewenLesson";
 import { paragraphs } from "../Kewen";
 
 const AUDIO_SOURCE =
@@ -6,7 +6,7 @@ const AUDIO_SOURCE =
 
 export default function Page() {
   return (
-    <KewenTextLesson
+    <KewenLesson
       lessonId="gthnq4bai17kewen1"
       audioSource={AUDIO_SOURCE}
       title={paragraphs.title}

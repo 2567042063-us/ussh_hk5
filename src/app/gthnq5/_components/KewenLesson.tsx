@@ -19,23 +19,30 @@ import {
 } from "@shared/components/audiosub/AudioSubPlayer";
 
 export interface KewenLessonTitle {
-  ordinal: string;
+  ordinal?: string;
   titleZh: string;
   titlePy: string;
   titleVi: string;
 }
 
+export interface KewenLessonParagraph {
+  kind?: "greet" | "sign" | "intro";
+  s: Sentence_gthnq5[];
+  speaker?: { zh: string; vi: string };
+}
+
 export interface KewenLessonProps {
   lessonId: string;
   audioSource: string;
-  paragraphs?: (Sentence_gthnq5[] | Para_gthnq5)[];
+  paragraphs?: (Sentence_gthnq5[] | Para_gthnq5 | KewenLessonParagraph)[];
   questions?: Sentence_gthnq5[];
   title?: KewenLessonTitle;
+  speakerColumnWidth?: "4.5rem" | "5rem";
   children?: ReactNode;
 }
 
 function getSentences(
-  paragraph: Sentence_gthnq5[] | Para_gthnq5,
+  paragraph: Sentence_gthnq5[] | Para_gthnq5 | KewenLessonParagraph,
 ): Sentence_gthnq5[] {
   return Array.isArray(paragraph) ? paragraph : paragraph.s;
 }
@@ -68,6 +75,7 @@ export default function KewenLesson({
   paragraphs = [],
   questions = [],
   title,
+  speakerColumnWidth = "4.5rem",
   children,
 }: KewenLessonProps) {
   const paragraphId = useCallback(
@@ -140,6 +148,11 @@ export default function KewenLesson({
           : "hover:bg-amber-50"
     }`;
   };
+
+  const speakerColumnClass =
+    speakerColumnWidth === "5rem"
+      ? "grid-cols-[5rem_1fr]"
+      : "grid-cols-[4.5rem_1fr]";
 
   const handleSentenceClick = (id: string) => {
     if (sync.subEnabled) {
@@ -217,63 +230,77 @@ export default function KewenLesson({
         {paragraphs.map((paragraph, paragraphIndex) => {
           const sentences = getSentences(paragraph);
           const kind = Array.isArray(paragraph) ? undefined : paragraph.kind;
+          const speaker =
+            Array.isArray(paragraph) || !("speaker" in paragraph)
+              ? undefined
+              : paragraph.speaker;
           const isSign = kind === "sign";
+          const isIntro = kind === "intro";
           const opened = sentences
             .map((sentence, sentenceIndex) => ({
               sentence,
               id: paragraphId(paragraphIndex, sentenceIndex),
             }))
             .filter(({ id }) => open.has(id));
-          const base =
-            "text-2xl leading-10 text-stone-900 " + (kind ? "" : "indent-8");
+          const base = `${isIntro ? "text-lg leading-7 text-stone-600" : "text-2xl leading-10 text-stone-900"} ${kind ? "" : "indent-8"}`;
 
           // Khi bật Sub: tách từng câu xuống hàng riêng + hiện pinyin & nghĩa ngay bên dưới
           if (sync.subEnabled) {
             return (
               <section
                 key={paragraphIndex}
-                className="ztai__paragraph space-y-3"
+                className={`ztai__paragraph ${speaker ? `grid ${speakerColumnClass} gap-x-3 py-1` : "space-y-1"}`}
               >
-                {sentences.map((sentence, sentenceIndex) => {
-                  const id = paragraphId(paragraphIndex, sentenceIndex);
-                  return (
-                    <div
-                      key={id}
-                      ref={(el) => {
-                        if (el) rowRefs.current.set(id, el);
-                        else rowRefs.current.delete(id);
-                      }}
-                      className="space-y-1.5"
-                    >
-                      <div className="flex items-baseline gap-1.5">
-                        {renderSeekButton(id)}
-                        <button
-                          type="button"
-                          onClick={() => handleSentenceClick(id)}
-                          className={`ztai__zh text-2xl leading-10 text-stone-900 ${sentenceButtonClass(id)}`}
-                        >
-                          {sentence.zh}
-                        </button>
-                      </div>
-                      {(sync.showPy || sync.showVi) && (
-                        <div className="pl-2">
-                          <Reveal
-                            sentence={sentence}
-                            showPy={sync.showPy}
-                            showVi={sync.showVi}
-                          />
+                {speaker && (
+                  <div className="pt-1 text-stone-500">
+                    <p className="font-serif text-base leading-6 text-stone-700">
+                      {speaker.zh}
+                    </p>
+                    <p className="text-xs">{speaker.vi}</p>
+                  </div>
+                )}
+                <div className={speaker ? "space-y-1.5" : "space-y-1"}>
+                  {sentences.map((sentence, sentenceIndex) => {
+                    const id = paragraphId(paragraphIndex, sentenceIndex);
+                    return (
+                      <div
+                        key={id}
+                        ref={(el) => {
+                          if (el) rowRefs.current.set(id, el);
+                          else rowRefs.current.delete(id);
+                        }}
+                        className="space-y-1.5"
+                      >
+                        <div className="flex items-baseline gap-1.5">
+                          {renderSeekButton(id)}
+                          <button
+                            type="button"
+                            onClick={() => handleSentenceClick(id)}
+                            className={`ztai__zh ${isIntro ? "text-base leading-7 text-stone-600" : "text-2xl leading-10 text-stone-900"} ${sentenceButtonClass(id)}`}
+                          >
+                            {sentence.zh}
+                          </button>
                         </div>
-                      )}
-                    </div>
-                  );
-                })}
+                        {(sync.showPy || sync.showVi) && (
+                          <div className="pl-2">
+                            <Reveal
+                              sentence={sentence}
+                              showPy={sync.showPy}
+                              showVi={sync.showVi}
+                            />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </section>
             );
           }
 
           // Khi không bật Sub: hiện đoạn văn liền mạch như sách
-          return (
-            <section key={paragraphIndex} className="ztai__paragraph space-y-2">
+          const content = (
+            <div className="space-y-2">
               {isSign ? (
                 <div className="text-right text-2xl leading-10 text-stone-900">
                   {sentences.map((sentence, sentenceIndex) => {
@@ -318,6 +345,22 @@ export default function KewenLesson({
                   ))}
                 </div>
               )}
+            </div>
+          );
+          return (
+            <section
+              key={paragraphIndex}
+              className={`ztai__paragraph ${speaker ? `grid ${speakerColumnClass} gap-x-3 py-1` : "space-y-1"} ${isIntro ? "text-stone-600" : ""}`}
+            >
+              {speaker && (
+                <div className="pt-1 text-stone-500">
+                  <p className="font-serif text-base leading-6 text-stone-700">
+                    {speaker.zh}
+                  </p>
+                  <p className="text-xs">{speaker.vi}</p>
+                </div>
+              )}
+              {content}
             </section>
           );
         })}

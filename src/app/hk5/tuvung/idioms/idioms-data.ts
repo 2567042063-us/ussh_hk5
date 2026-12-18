@@ -127,6 +127,7 @@ export const idiomsList = [
     title: "坚持到底",
     pinyin: "Jiān chí dào dǐ",
     meaning: "Kiên trì đến cùng.",
+    image: "/images/idioms/jianchidaodi.jpeg",
     example: "",
   },
   {
@@ -135,6 +136,7 @@ export const idiomsList = [
     pinyin: "Suì hán sān yǒu",
     meaning:
       "Ba người bạn của mùa đông giá rét (Tùng, Trúc, Mai). Chỉ tình bạn bền vững.",
+    image: "/images/idioms/tungtrucmai.jpeg",
     example: "",
   },
   {
@@ -143,6 +145,7 @@ export const idiomsList = [
     pinyin: "Huà shé tiān zú",
     meaning:
       "Vẽ rắn thêm chân. <br />Ý nói làm việc thừa thãi, không cần thiết, phản tác dụng.",
+    image: "/images/idioms/veranthemchan.jpeg",
     example: "",
   },
   {

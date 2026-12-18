@@ -1,6 +1,6 @@
 "use client";
 
-import KewenDialogueReader from "../../_components/KewenDialogueReader";
+import KewenLesson from "../../_components/KewenLesson";
 import { dialogue1 } from "../Kewen";
 
 const AUDIO_SRC =
@@ -8,7 +8,7 @@ const AUDIO_SRC =
 
 export default function Page() {
   return (
-    <KewenDialogueReader
+    <KewenLesson
       lessonId="gthnq4bai19kewen1"
       dialogue={dialogue1}
       audioSource={AUDIO_SRC}

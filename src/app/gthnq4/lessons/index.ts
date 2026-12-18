@@ -11,9 +11,9 @@ import { lesson22 } from "./lesson22";
 import { lesson23 } from "./lesson23";
 import { lesson24 } from "./lesson24";
 import { lesson25 } from "./lesson25";
+import { tuvungq4 } from "./tuvung";
 
 export const lessons = [
-  baitapq4,
   lesson14,
   lesson15,
   lesson16,
@@ -26,4 +26,6 @@ export const lessons = [
   lesson23,
   lesson24,
   lesson25,
+  baitapq4,
+  tuvungq4,
 ];
