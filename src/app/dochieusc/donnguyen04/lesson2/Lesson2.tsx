@@ -36,7 +36,7 @@ const lesson: Lesson = {
       },
       {
         zh: "丈夫姓曹,从10岁开始学裁缝,到现在已经干了60年了。",
-        py: "Zhàngfu xìng Cáo, cóng shí suì kāishǐ xué cáiféng, dào xiànzài yǐjīng gàn le liùshí nián le.",
+        py: "Zhàngfu xìng Cáo, cóng shí suì kāishǐ xué cáifeng, dào xiànzài yǐjīng gàn le liùshí nián le.",
         vi: "Người chồng họ Tào, từ 10 tuổi bắt đầu học may, đến nay đã làm 60 năm.",
       },
       {
@@ -257,12 +257,12 @@ const lesson: Lesson = {
       q: "打交道",
       py: "dǎ jiāodao",
       vi: "tiếp xúc, giao thiệp",
-      a: 2,
-      why: "Cả A và C đều gần nghĩa; C (进行联系) hợp với “一直” vì chỉ sự tiếp xúc liên tục. Nên đối chiếu đáp án sách.",
+      a: 0,
+      why: "Theo đáp án chuẩn (2A): 发生联系 (phát sinh liên hệ, tiếp xúc với sườn xám).",
       opts: [
-        ["发生联系", "fāshēng liánxì", "Phát sinh liên hệ"],
+        ["发生联系", "fāshēng liánxì", "Phát sinh liên hệ, tiếp xúc"],
         ["和某人交往", "hé mǒu rén jiāowǎng", "Giao du với ai đó"],
-        ["进行联系", "jìnxíng liánxì", "Tiến hành liên hệ, tiếp xúc"],
+        ["进行联系", "jìnxíng liánxì", "Tiến hành liên hệ"],
         ["打开一条小道", "dǎkāi yì tiáo xiǎodào", "Mở ra một con đường nhỏ"],
       ],
     },
@@ -307,7 +307,6 @@ const lesson: Lesson = {
       py: "gùkè yíng mén",
       vi: "khách đông nườm nượp",
       a: 3,
-      why: "D sát ngữ cảnh nhất (khách đến may sườn xám rất đông); A “quá nhiều” mang sắc thái không tốt. Nên đối chiếu đáp án sách.",
       opts: [
         ["客人太多", "kèrén tài duō", "Khách quá nhiều"],
         ["顾客来到了门口", "gùkè láidào le ménkǒu", "Khách đã đến cửa"],
@@ -589,7 +588,7 @@ const lesson: Lesson = {
     },
     {
       q: "旗袍师傅丈夫姓李,从10岁开始学裁缝。",
-      py: "Qípáo shīfu zhàngfu xìng Lǐ, cóng shí suì kāishǐ xué cáiféng.",
+      py: "Qípáo shīfu zhàngfu xìng Lǐ, cóng shí suì kāishǐ xué cáifeng.",
       vi: "Chồng của thợ may họ Lý, từ 10 tuổi bắt đầu học may.",
       a: false,
       why: "Người chồng họ Tào; họ Lý là bà vợ.",
@@ -664,8 +663,8 @@ const lesson: Lesson = {
       label: "练习(四) 填空",
       items: [
         {
-          parts: ["这是一", "20平方米的房子,一", "墙把它分成了里外两", "。"],
-          answers: ["间", "道", "间"],
+          parts: ["这是一", "20平方米的房子,一", "墙把它分成了里外", "。"],
+          answers: ["间", "道", "两间"],
           py: "Zhè shì yì jiān èrshí píngfāngmǐ de fángzi, yí dào qiáng bǎ tā fēnchéng le lǐwài liǎng jiān.",
           vi: "Đây là căn nhà 20 mét vuông, một bức tường chia nó thành hai gian trong và ngoài.",
         },

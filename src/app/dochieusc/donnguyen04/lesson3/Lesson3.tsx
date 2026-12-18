@@ -82,6 +82,14 @@ const lesson: Lesson = {
   ],
   vocab: [
     {
+      zh: "驼",
+      py: "tuó",
+      hv: "đà",
+      vi: "(lưng) còng, cong xuống",
+      syn: "弯曲",
+    },
+    { zh: "颤", py: "chàn", hv: "chiến", vi: "run, rung", syn: "抖动" },
+    {
       zh: "赴宴",
       py: "fùyàn",
       hv: "phó yến",
@@ -173,11 +181,25 @@ const lesson: Lesson = {
       syn: "明显, 明明",
     },
     {
+      zh: "缭绕",
+      py: "liáorào",
+      hv: "liễu nhiễu",
+      vi: "lượn lờ, quẩn quanh (khói, mây)",
+      syn: "萦绕",
+    },
+    {
       zh: "有百害而无一利",
       py: "yǒu bǎi hài ér wú yí lì",
       hv: "hữu bách hại nhi vô nhất lợi",
       vi: "trăm hại mà không một lợi",
       syn: "有害无益",
+    },
+    {
+      zh: "脂肪",
+      py: "zhīfáng",
+      hv: "chi phương",
+      vi: "chất béo, mỡ (trong mô dưới da người hoặc động vật)",
+      syn: "油脂",
     },
     {
       zh: "慢性病",
@@ -209,6 +231,8 @@ const lesson: Lesson = {
     },
   ],
   usage: {
+    驼: "Chú thích SGK: (背)弯曲 — lưng bị cong (còng). Ví dụ: 背不驼, 驼背.",
+    颤: "Chú thích SGK: 抖动 — run rẩy, rung động: 腿不颤.",
     赴宴: "赴 = đi đến, tới dự: 赴宴 (dự tiệc), 赴约 (đến buổi hẹn). Trang trọng.",
     饱满: "Đầy đặn, tràn trề: 精神饱满 (tinh thần sung mãn), 饱满的颗粒.",
     请教: "Khiêm tốn xin ý kiến người hiểu biết hơn: 向他请教 (hỏi han thỉnh giáo ông ấy).",
@@ -224,6 +248,8 @@ const lesson: Lesson = {
       "Thành ngữ: cá thịt đầy mâm; chỉ bữa ăn thịnh soạn, nhiều dầu mỡ.",
     的确: "Phó từ khẳng định: quả thật, đúng là; thường dùng ở đầu câu hoặc trước tính từ.",
     显然: "Rõ ràng; có thể làm trạng ngữ đầu câu: 显然是有害的.",
+    缭绕: "Khói, sương, hương thơm lượn lờ quẩn quanh: 香烟缭绕.",
+    脂肪: "Chú thích SGK: 存在于人或动物的皮下组织中的一种物质 (chất béo/mỡ).",
     有百害而无一利: "Thành ngữ: trăm hại không một lợi; tương đương 有害无益.",
     规律: "Ở đây là tính từ “có quy luật, điều độ”: 饮食规律. Còn là danh từ “quy luật”.",
     养生之道:
@@ -281,9 +307,9 @@ const lesson: Lesson = {
     {
       q: "不吃请",
       py: "bù chīqǐng",
-      vi: "không ăn tiệc người khác mời",
-      a: 2,
-      why: "C và D đều hợp lý; C sát chữ “吃” (ăn) hơn. Nên đối chiếu đáp án sách.",
+      vi: "không nhận lời mời ăn tiệc",
+      a: 3,
+      why: "Theo đáp án chuẩn (5D): 不接受邀请 (không nhận lời mời).",
       opts: [
         [
           "不请别人吃饭",
@@ -525,8 +551,8 @@ const lesson: Lesson = {
       q: "“即使说破了嘴,他也不会出现在餐桌边。”意思是",
       py: "“Jíshǐ shuōpò le zuǐ, tā yě bú huì chūxiàn zài cānzhuō biān.” Yìsi shì",
       vi: "“Dù nói rát cả miệng, ông cũng không xuất hiện bên bàn ăn.” Nghĩa là",
-      a: 3,
-      why: "A diễn đạt ý chung, D sát nghĩa đen hơn (nói đi nói lại, rát cả miệng). Nên đối chiếu đáp án sách.",
+      a: 0,
+      why: "Theo đáp án chuẩn (4A): “说破了嘴” là cách nói phóng đại mang nghĩa “dù thế nào đi nữa cũng không nhận lời mời ăn”.",
       opts: [
         [
           "无论如何,他也不会接受吃饭的邀请",
@@ -555,7 +581,7 @@ const lesson: Lesson = {
       py: "Fùqin juéde dàchī dàhē, dà bǎo kǒufú de chīfǎ",
       vi: "Cha cho rằng kiểu ăn nhậu ê hề, no nê thoả thích",
       a: 3,
-      why: "A, B, D đều khớp một phần; mình chọn D vì sát câu “不但吃不出健康”. Câu này nên đối chiếu đáp án sách.",
+      why: "Khớp ý trong bài: “不但吃不出健康,反而会吃出毛病来” (không có lợi cho sức khoẻ).",
       opts: [
         ["是不正确的吃法", "shì bú zhèngquè de chīfǎ", "Là cách ăn không đúng"],
         ["容易得各种疾病", "róngyì dé gèzhǒng jíbìng", "Dễ mắc đủ loại bệnh"],
@@ -639,7 +665,7 @@ const lesson: Lesson = {
       py: "Zhōngguórén xǐhuan zài yìqǐ dàchī dàhē.",
       vi: "Người Trung Quốc thích ăn nhậu cùng nhau.",
       a: true,
-      why: "Bài nói tiệc của người Trung Quốc thường là cá thịt ê hề. Chữ “喜欢” hơi suy rộng, nên đối chiếu đáp án sách.",
+      why: "Bài nói tiệc của người Trung Quốc thường là cá thịt ê hề, mọi người ăn uống linh đình.",
     },
     {
       q: "传统的宴席对老年人只有害处,没有好处。",

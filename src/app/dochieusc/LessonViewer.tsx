@@ -44,10 +44,26 @@ export type Def = {
   py: string;
   vi: string;
 };
+export type Reorder = {
+  words: string[];
+  ans: string;
+  py: string;
+  vi: string;
+};
+export type Match = {
+  left: string;
+  leftPy: string;
+  leftVi: string;
+  right: string;
+  rightPy: string;
+  rightVi: string;
+};
 export type Extra =
   | { kind: "fill"; label: string; items: Fill[] } // 填空
   | { kind: "qa"; label: string; items: QA[] } // 回答问题
   | { kind: "order"; label: string; sents: Opt[]; answer: number[] } // 连句成段
+  | { kind: "reorder"; label: string; items: Reorder[] } // 组句
+  | { kind: "match"; label: string; rightOrder: number[]; items: Match[] } // 连线
   | { kind: "define"; label: string; items: Def[] }; // 用汉语解释词语
 export type Lesson = {
   unit?: string;
@@ -524,6 +540,114 @@ function DefineTab({ items }: { items: Def[] }) {
   );
 }
 
+/* ---------- 组句 ---------- */
+function ReorderTab({ items }: { items: Reorder[] }) {
+  const [shown, setShown] = useState<Record<number, boolean>>({});
+  const allOn = items.every((_, i) => shown[i]);
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <p className="text-sm text-stone-500">
+          Sắp xếp các từ sau thành câu hoàn chỉnh.
+        </p>
+        <button
+          onClick={() =>
+            setShown(
+              allOn ? {} : Object.fromEntries(items.map((_, i) => [i, true])),
+            )
+          }
+          className="cursor-pointer rounded-md border border-sky-300 px-3 py-1 text-sm text-sky-800 hover:bg-sky-50"
+        >
+          {allOn ? "Ẩn đáp án" : "Hiện đáp án"}
+        </button>
+      </div>
+      {items.map((r, i) => (
+        <div
+          key={i}
+          className="rounded-lg border border-stone-200 bg-white p-4"
+        >
+          <p className="mb-3 text-sm text-stone-500">{i + 1}.</p>
+          <div className="flex flex-wrap gap-2">
+            {r.words.map((word, j) => (
+              <span
+                key={`${word}-${j}`}
+                className="ztai__zh rounded-md border border-stone-300 bg-stone-50 px-3 py-1 text-xl text-stone-900"
+              >
+                {word}
+              </span>
+            ))}
+          </div>
+          <button
+            onClick={() => setShown({ ...shown, [i]: !shown[i] })}
+            className="mt-3 rounded-md border border-stone-300 px-3 py-1 text-sm text-stone-700 hover:bg-stone-100"
+          >
+            {shown[i] ? "Ẩn đáp án" : "Hiện đáp án"}
+          </button>
+          {shown[i] && (
+            <div className="mt-3 rounded-lg border-l-4 border-sky-400 bg-sky-50 p-3">
+              <p className="ztai__zh text-xl text-sky-900">{r.ans}</p>
+              <Gloss py={r.py} vi={r.vi} />
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- 连线 ---------- */
+function MatchTab({
+  items,
+  rightOrder,
+}: {
+  items: Match[];
+  rightOrder: number[];
+}) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-stone-500">
+        Nối từng cụm bên trái với đáp án phù hợp bên phải.
+      </p>
+      <button
+        onClick={() => setShow(!show)}
+        className="cursor-pointer rounded-md border border-sky-300 px-3 py-1 text-sm text-sky-800 hover:bg-sky-50"
+      >
+        {show ? "Ẩn đáp án" : "Hiện đáp án"}
+      </button>
+      <div className="grid gap-3">
+        {items.map((m, i) => {
+          const rightIndex = rightOrder[i];
+          const right = items[rightIndex];
+          return (
+            <div
+              key={i}
+              className="grid gap-2 rounded-lg border border-stone-200 bg-white p-3 md:grid-cols-2"
+            >
+              <div>
+                <p className="ztai__zh text-lg text-stone-900">{m.left}</p>
+                <p className="text-sm text-stone-600">
+                  {m.leftPy} — {m.leftVi}
+                </p>
+              </div>
+              {show && right && (
+                <div className="border-l-4 border-sky-300 pl-3">
+                  <p className="ztai__zh text-lg text-stone-900">
+                    {right.right}
+                  </p>
+                  <p className="text-sm text-stone-600">
+                    {right.rightPy} — {right.rightVi}
+                  </p>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /* ---------- 连句成段 ---------- */
 function OrderTab({ sents, answer }: { sents: Opt[]; answer: number[] }) {
   const [show, setShow] = useState(false);
@@ -594,6 +718,10 @@ export default function LessonViewer({ lesson }: { lesson: Lesson }) {
           <QATab items={e.items} />
         ) : e.kind === "define" ? (
           <DefineTab items={e.items} />
+        ) : e.kind === "reorder" ? (
+          <ReorderTab items={e.items} />
+        ) : e.kind === "match" ? (
+          <MatchTab items={e.items} rightOrder={e.rightOrder} />
         ) : (
           <OrderTab sents={e.sents} answer={e.answer} />
         ),

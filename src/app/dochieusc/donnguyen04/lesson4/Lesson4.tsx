@@ -272,7 +272,6 @@ const lesson: Lesson = {
       py: "shuōqǐlái",
       vi: "nói ra thì, nói đến",
       a: 2,
-      why: "Ở câu “说起来你可能都不相信”, 说起来 là cách mở đầu nói về một chuyện: “nói ra thì…”. C gần nghĩa nhất, nhưng A cũng khá gần. Nên đối chiếu đáp án sách.",
       opts: [
         [
           "开始谈某件事",
@@ -360,8 +359,8 @@ const lesson: Lesson = {
       q: "老同事",
       py: "lǎo tóngshì",
       vi: "đồng nghiệp cũ",
-      a: 2,
-      why: "C và D khá gần; C hợp với “多年不见” (nhiều năm không gặp, từng làm cùng). Nên đối chiếu đáp án sách.",
+      a: 3,
+      why: "Theo đáp án chuẩn (5D): 一起工作过很长时间的人 (người đã làm việc cùng nhau rất lâu).",
       opts: [
         [
           "年龄很大的朋友",
@@ -605,8 +604,8 @@ const lesson: Lesson = {
       q: "老张十几岁就进了工厂。",
       py: "Lǎo Zhāng shí jǐ suì jiù jìn le gōngchǎng.",
       vi: "Ông Trương mười mấy tuổi đã vào nhà máy.",
-      a: false,
-      why: "Ông nghỉ hưu năm 60 tuổi sau hơn 40 năm làm việc, nên vào nhà máy khoảng 18–20 tuổi.",
+      a: true,
+      why: "Theo đáp án chuẩn (3√): Ông nghỉ hưu năm 60 tuổi sau hơn 40 năm làm việc (四十多年, tức 41–49 năm), nên lúc vào nhà máy là khoảng mười mấy tuổi.",
     },
     {
       q: "这篇课文讲的是老张的退休生活。",
@@ -620,7 +619,7 @@ const lesson: Lesson = {
       py: "Lǎo Zhāng fēicháng xǐhuan gōngzuò.",
       vi: "Ông Trương rất thích làm việc.",
       a: true,
-      why: "Cả đời ông “chỉ biết làm việc, làm việc, rồi lại làm việc”; câu này hơi suy ra từ bài, nên đối chiếu đáp án sách.",
+      why: "Cả đời ông “chỉ biết làm việc, làm việc, rồi lại làm việc”.",
     },
     {
       q: "老张的业余爱好很多。",
