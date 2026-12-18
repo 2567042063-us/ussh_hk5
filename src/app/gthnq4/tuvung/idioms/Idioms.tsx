@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import { ChevronDown, Eye, EyeOff, List, Search, X } from "lucide-react";
 
-import { idiomsList } from "./idioms-data";
+import { idiomsList } from "../data/idioms-data";
 
 /* ============================== TYPES ============================== */
 
@@ -278,7 +278,7 @@ export default function Idioms({
   };
 
   return (
-    <main className="mx-auto w-full min-w-0 max-w-5xl px-3 py-4 sm:px-5 sm:py-6">
+    <main className="mx-auto w-full min-w-0 max-w-5xl px-3 pb-4 sm:px-5 sm:pb-6">
       {/* Page Title */}
       <header className="mb-3">
         <h1 className="text-xl font-bold tracking-tight text-stone-900 dark:text-white sm:text-2xl">

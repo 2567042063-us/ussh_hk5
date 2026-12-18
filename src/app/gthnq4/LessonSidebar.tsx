@@ -145,7 +145,7 @@ export default function LessonSidebar({
         </aside>
         <main className="min-w-0 flex-1">{children}</main>
       </div>
-      <div className="fixed bottom-4 left-4 z-50 flex flex-col gap-2 sm:bottom-6 sm:left-6">
+      <div className="fixed bottom-4 left-4 z-50 flex gap-2 sm:bottom-6 sm:left-6">
         <button
           type="button"
           aria-label={isCollapsed ? "Mở rộng thanh bên" : "Thu gọn thanh bên"}

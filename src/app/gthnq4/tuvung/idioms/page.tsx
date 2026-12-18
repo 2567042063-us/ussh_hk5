@@ -1,7 +1,3 @@
-// import Footer from "@shared/components/common/Footer";
-// import Header from "@shared/components/common/Header";
-// import LayoutGrbt from "@shared/components/common/LayoutGrbt";
-// import StickyFloatingButtons from "@shared/components/common/StickyFloatingButtons";
 import LessonLayout from "../../LessonLayout";
 import { tuvungq4 } from "../../lessons/tuvung";
 import Idioms from "./Idioms";

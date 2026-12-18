@@ -13,36 +13,26 @@ export const tuvungq4 = {
     translation: "",
   },
   menu: [
-    // {
-    //     id: "vocabQ3",
-    //     title: "Từ vựng quyển 3",
-    //     href: "/hk5/tuvung/vocabQ3",
-    //   },
-    //   {
-    //     id: "vocabQ4",
-    //     title: "Từ vựng quyển 4",
-    //     href: "/hk5/tuvung/vocabQ4",
-    //   },
-    //   {
-    //     id: "vocabShou",
-    //     title: "Từ vựng có bộ 扌",
-    //     href: "/hk5/tuvung/vocabShou",
-    //   },
-    //   {
-    //     id: "gameVocabShou",
-    //     title: "Game - bộ 扌",
-    //     href: "/hk5/tuvung/game-tuvung/vocabShou",
-    //   },
-    //   {
-    //     id: "gameVerb",
-    //     title: "Game - động từ",
-    //     href: "/hk5/tuvung/game-tuvung/verb",
-    //   },
-    //   {
-    //     id: bodyPartsVocabularyId,
-    //     title: "Chủ đề cơ thể",
-    //     href: `/hk5/tuvung/${bodyPartsVocabularyId}`,
-    //   },
+    {
+      id: "vocabQ3",
+      title: "Từ vựng quyển 3",
+      href: "/gthnq4/tuvung/vocabQ3",
+    },
+    {
+      id: "vocabQ4",
+      title: "Từ vựng quyển 4",
+      href: "/gthnq4/tuvung/vocabQ4",
+    },
+    {
+      id: "vocabShou",
+      title: "Từ vựng có bộ 扌",
+      href: "/gthnq4/tuvung/vocabShou",
+    },
+    {
+      id: "vocabBodyParts",
+      title: "Từ vựng Body Parts",
+      href: `/gthnq4/tuvung/vocabBodyParts`,
+    },
     {
       id: "chengyu",
       title: "Thành ngữ",
