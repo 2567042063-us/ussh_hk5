@@ -41,7 +41,7 @@ export const lesson06 = {
     },
     {
       id: "btbuliaoxiangmeidao",
-      title: "不料 —— 想没到",
+      title: "不料 · 想没到 · 竟然 ",
       href: "/gthnq5/lesson06/bt-buliao-xiangmeidao",
     },
   ],

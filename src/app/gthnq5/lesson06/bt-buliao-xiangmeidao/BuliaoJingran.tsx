@@ -289,14 +289,14 @@ export default function BuliaoJingran() {
   return (
     <main className="min-h-screen px-4 py-8 text-slate-900">
       <div className="mx-auto space-y-4">
-        <h1 className="text-3xl font-bold text-sky-900">
+        <h1 className="mb-1 text-3xl font-bold text-sky-900">
           不料 · 没想到 · 竟然 · 竟
         </h1>
-        <p>
-          Mẹo nhớ: 不料 nối hai vế, 没想到 làm được vị ngữ, 竟(然) bổ nghĩa cho
-          động từ/tính từ.
+        <p className="mb-0 text-stone-500">
+          不料 nối hai vế, 没想到 làm được vị ngữ, 竟(然) bổ nghĩa cho động
+          từ/tính từ.
         </p>
-        <nav className="flex gap-2">
+        {/* <nav className="flex gap-2">
           {TABS.map((t, i) => (
             <button
               key={t}
@@ -307,7 +307,25 @@ export default function BuliaoJingran() {
               {t}
             </button>
           ))}
-        </nav>
+        </nav> */}
+
+        <div className="mb-2 flex flex-wrap gap-2 bg-stone-50 py-3">
+          {TABS.map((t, i) => (
+            <button
+              key={t}
+              onClick={() => setTab(i)}
+              aria-pressed={tab === i}
+              className={
+                "rounded-lg px-3 py-1.5 text-sm font-medium transition " +
+                (tab === i
+                  ? "bg-stone-800 text-white hover:bg-stone-700"
+                  : "border border-stone-300 text-stone-600 hover:bg-stone-100")
+              }
+            >
+              {t}
+            </button>
+          ))}
+        </div>
 
         {tab === 1 && (
           <p className="text-sm">

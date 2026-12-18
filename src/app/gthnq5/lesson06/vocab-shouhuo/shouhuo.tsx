@@ -304,20 +304,20 @@ export default function Shouhuo() {
   const currentData = VOCAB_TABS[activeTab];
   const makeKey = (id: number) => `${activeTab}-${id}`;
 
-  const allOpen = currentData.examples.every((item) =>
-    Boolean(openIds[makeKey(item.id)]),
-  );
+  // const allOpen = currentData.examples.every((item) =>
+  //   Boolean(openIds[makeKey(item.id)]),
+  // );
 
-  const toggleAll = () => {
-    const nextState = !allOpen;
-    setOpenIds((prev) => {
-      const updated = { ...prev };
-      currentData.examples.forEach((item) => {
-        updated[makeKey(item.id)] = nextState;
-      });
-      return updated;
-    });
-  };
+  // const toggleAll = () => {
+  //   const nextState = !allOpen;
+  //   setOpenIds((prev) => {
+  //     const updated = { ...prev };
+  //     currentData.examples.forEach((item) => {
+  //       updated[makeKey(item.id)] = nextState;
+  //     });
+  //     return updated;
+  //   });
+  // };
 
   const toggleOne = (id: number) => {
     const key = makeKey(id);
@@ -360,8 +360,8 @@ export default function Shouhuo() {
       </div>
 
       {/* Header */}
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-        {/* <div className="flex flex-wrap items-baseline gap-3">
+      {/* <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4"> */}
+      {/* <div className="flex flex-wrap items-baseline gap-3">
           <h2 className="text-2xl font-semibold text-slate-900 sm:text-3xl">
             <span className="ztai__zh text-[1.25em] text-red-600">
               {currentData.word}
@@ -372,14 +372,14 @@ export default function Shouhuo() {
           </h2>
         </div> */}
 
-        <button
+      {/* <button
           type="button"
           onClick={toggleAll}
           className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
         >
           {allOpen ? "Ẩn ≖⩊≖" : "Hiện ≖⩊≖"}
-        </button>
-      </header>
+        </button> */}
+      {/* </header> */}
 
       {/* Giới thiệu */}
       <div className="mt-5 rounded-sm border border-slate-200 bg-slate-50 px-5 py-4 text-base leading-relaxed text-slate-700">
