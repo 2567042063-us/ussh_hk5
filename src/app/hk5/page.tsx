@@ -84,25 +84,26 @@ export default function Page() {
 
               <div className="flex flex-col gap-1.5 rounded-sm border border-cyan-800/20 p-3 dark:border-slate-700">
                 <p className="text-xl font-bold text-sky-700 dark:text-sky-400">
-                  CK ___ Ngữ Pháp (in-progress)
+                  CK ___ Ngữ Pháp
                 </p>
                 <ul className="mt-3 text-slate-800 dark:text-slate-200">
                   <li className="border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
-                    Câu hỏi trắc nghiệm (25x0.2 = 5 điểm)
+                    Câu hỏi trắc nghiệm (25 câu = 5 điểm)
                   </li>
                   <li className="border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
-                    Sắp xếp câu (3x0.5 = 1.5 điểm)
+                    Sửa câu sai (4 câu = 2 điểm)
                   </li>
                   <li className="border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
-                    Sửa câu sai (3x0.2 = 1.5 điểm)
+                    Sắp xếp câu (4 câu = 2 điểm)
                   </li>
+
                   <li className="border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
-                    Điền trống không cho từ (10x0.2 = 2.0 điểm)
+                    Điền trống không cho từ (10 chỗ trống = 1 điểm)
                   </li>
                   <li className="border-b border-dashed border-cyan-800/20 py-2 last:border-0 dark:border-slate-700">
                     Phạm vi:
-                    <span className="font-bold text-fuchsia-600">
-                      quyển 4, quyển 5
+                    <span className="ml-2 font-bold text-fuchsia-600">
+                      q4 + hết bài 7 q5
                     </span>
                     <br />
                     (70% đã học + 30% bên ngoài).
