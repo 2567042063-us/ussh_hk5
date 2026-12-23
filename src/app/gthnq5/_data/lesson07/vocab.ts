@@ -2,6 +2,7 @@
    TỪ VỰNG GTHN 5 (汉语教程 第三册 上) — BÀI 7: 成语故事
    Đặt file này tại:  _data/lesson07/vocab.ts
    Từ mới: file PDF (bai7__dragged__.pdf, 38 từ đánh số + 4 từ tách + 1 tên riêng)
+   Đã bổ sung đầy đủ ví dụ từ PDF cô Hoàng Tố Nguyên (tag: "cNg").
    Tách sẵn các từ con đọc nối tiếp trong file nghe (竽, 矛, 盾, 矛盾) vào MAIN
    để khớp 1-1 với UI VocabLesson (Nghe từng từ & Tất cả / Mục lục).
    ===================================================================== */
@@ -51,6 +52,18 @@ export const MAIN: Entry[] = [
           { zh: "成语故事", py: "chéngyǔ gùshi", vi: "câu chuyện thành ngữ" },
           { zh: "成语词典", py: "chéngyǔ cídiǎn", vi: "từ điển thành ngữ" },
           { zh: "使用成语", py: "shǐyòng chéngyǔ", vi: "sử dụng thành ngữ" },
+          {
+            zh: "讲成语故事",
+            py: "jiǎng chéngyǔ gùshi",
+            vi: "kể chuyện thành ngữ",
+            tag: "cNg",
+          },
+          {
+            zh: "百闻不如一见",
+            py: "bǎi wén bù rú yī jiàn",
+            vi: "trăm nghe không bằng một thấy",
+            tag: "cNg",
+          },
         ],
       },
     ],
@@ -203,7 +216,12 @@ export const MAIN: Entry[] = [
             vi: "nổi gió / hóng gió",
           },
           { zh: "吹牛", py: "chuī niú", vi: "khoác lác, nổ" },
-          { zh: "吹蜡烛", py: "chuī làzhú", vi: "thổi nến" },
+          {
+            zh: "吹蜡烛",
+            py: "chuī làzhú",
+            vi: "thổi nến",
+            tag: "cNg",
+          },
         ],
       },
     ],
@@ -238,6 +256,15 @@ export const MAIN: Entry[] = [
           { zh: "一位国王", py: "yí wèi guówáng", vi: "một vị quốc vương" },
           { zh: "当国王", py: "dāng guówáng", vi: "làm vua" },
           { zh: "新国王", py: "xīn guówáng", vi: "vị vua mới" },
+        ],
+      },
+      {
+        label: "Từ liên quan",
+        tag: "cNg",
+        items: [
+          { zh: "皇上", py: "huángshang", vi: "hoàng thượng", tag: "cNg" },
+          { zh: "王", py: "wáng", vi: "vua, vương", tag: "cNg" },
+          { zh: "总统", py: "zǒngtǒng", vi: "tổng thống", tag: "cNg" },
         ],
       },
     ],
@@ -362,12 +389,19 @@ export const MAIN: Entry[] = [
     ],
     compare: [
       {
-        title: "一齐 vs 一起",
+        title: "一齐 vs 一块 vs 一起",
+        tag: "cNg",
         points: [
           {
             zh: "一齐",
             py: "yìqí",
             desc: "Nhấn mạnh THỜI ĐIỂM đồng loạt cùng lúc (cùng cất tiếng, cùng khởi hành).",
+          },
+          {
+            zh: "一块",
+            py: "yíkuài",
+            desc: "Khẩu ngữ (phổ biến ở phương Bắc Trung Quốc), nghĩa gần giống 一起: cùng nhau, ở chung một chỗ.",
+            tag: "cNg",
           },
           {
             zh: "一起",
@@ -395,6 +429,19 @@ export const MAIN: Entry[] = [
           { zh: "入迷极了", py: "rùmí jíle", vi: "mê mẩn cực độ" },
         ],
       },
+      {
+        label: "Từ đồng nghĩa / gần nghĩa",
+        tag: "cNg",
+        items: [
+          { zh: "着迷", py: "zháomí", vi: "mê mẩn, say mê", tag: "cNg" },
+          {
+            zh: "迷上",
+            py: "míshàng",
+            vi: "mê, nghiện, say mê (một thứ gì đó)",
+            tag: "cNg",
+          },
+        ],
+      },
     ],
     examples: [
       {
@@ -402,6 +449,20 @@ export const MAIN: Entry[] = [
         py: "Yōuměi de yīnyuè ràng tā tīng de rùmí.",
         vi: "Âm nhạc du dương khiến ông nghe đến mê mẩn.",
         hl: ["入迷"],
+      },
+      {
+        zh: "优美的音乐让人听得入迷。",
+        py: "Yōuměi de yīnyuè ràng rén tīng de rùmí.",
+        vi: "Âm nhạc du dương khiến người ta nghe đến mê mẩn.",
+        hl: ["入迷"],
+        tag: "cNg",
+      },
+      {
+        zh: "这个孩子对电脑入了迷。",
+        py: "Zhège háizi duì diànnǎo rù le mí.",
+        vi: "Đứa bé này mê mẩn máy tính rồi.",
+        hl: ["入了迷"],
+        tag: "cNg",
       },
       {
         zh: "弟弟看这本小说看得入了迷，连晚饭都忘了吃。",
@@ -501,6 +562,7 @@ export const MAIN: Entry[] = [
             zh: "很差 / 不差",
             py: "hěn chà / bú chà",
             vi: "rất kém / không kém",
+            tag: "cNg",
           },
           { zh: "水平差", py: "shuǐpíng chà", vi: "trình độ kém" },
           {
@@ -513,7 +575,18 @@ export const MAIN: Entry[] = [
             py: "chà wǔ fēn bā diǎn",
             vi: "8 giờ kém 5 phút",
           },
+          {
+            zh: "差一刻八点",
+            py: "chà yíkè bā diǎn",
+            vi: "8 giờ kém 15 phút (một khắc)",
+            tag: "cNg",
+          },
         ],
+      },
+      {
+        label: "Từ đa âm (chāi)",
+        tag: "cNg",
+        items: [{ zh: "出差", py: "chūchāi", vi: "đi công tác", tag: "cNg" }],
       },
     ],
     examples: [
@@ -558,8 +631,32 @@ export const MAIN: Entry[] = [
             py: "zhuān tiāo hǎo de chuān",
             vi: "chuyên chọn đồ tốt để mặc",
           },
-          { zh: "专心", py: "zhuānxīn", vi: "chuyên tâm" },
-          { zh: "专门", py: "zhuānmén", vi: "chuyên môn, chuyên dùng" },
+          { zh: "专心", py: "zhuānxīn", vi: "chuyên tâm", tag: "cNg" },
+          {
+            zh: "专门",
+            py: "zhuānmén",
+            vi: "chuyên môn, chuyên dùng",
+            tag: "cNg",
+          },
+        ],
+      },
+      {
+        label: "Từ mở rộng",
+        tag: "cNg",
+        items: [
+          {
+            zh: "专卖 = 专门卖",
+            py: "zhuānmài = zhuānmén mài",
+            vi: "bán chuyên dụng / đại lý độc quyền",
+            tag: "cNg",
+          },
+          {
+            zh: "专业",
+            py: "zhuānyè",
+            vi: "chuyên ngành, chuyên nghiệp",
+            tag: "cNg",
+          },
+          { zh: "行业", py: "hángyè", vi: "ngành nghề", tag: "cNg" },
         ],
       },
     ],
@@ -570,6 +667,35 @@ export const MAIN: Entry[] = [
         vi: "Anh ta chẳng khách sáo chút nào, chuyên chọn món đắt nhất để gọi.",
         hl: ["专"],
         added: true,
+      },
+    ],
+    compare: [
+      {
+        title: "专 vs 传 vs 转",
+        tag: "cNg",
+        points: [
+          {
+            zh: "专",
+            py: "zhuān",
+            desc: "Chuyên, chuyên biệt, tập trung vào một lĩnh vực/mục đích.",
+            eg: [{ zh: "专门", py: "zhuānmén", vi: "chuyên môn, chuyên biệt" }],
+            tag: "cNg",
+          },
+          {
+            zh: "传",
+            py: "chuán",
+            desc: "Truyền, chuyển giao, lan truyền (chú ý bộ 亻).",
+            eg: [{ zh: "传给", py: "chuángěi", vi: "truyền cho, chuyển cho" }],
+            tag: "cNg",
+          },
+          {
+            zh: "转",
+            py: "zhuǎn",
+            desc: "Xoay, quay, chuyển hướng / chuyển sang (chú ý bộ 车).",
+            eg: [{ zh: "转到", py: "zhuǎndào", vi: "chuyển sang, chuyển đến" }],
+            tag: "cNg",
+          },
+        ],
       },
     ],
   },
@@ -592,6 +718,36 @@ export const MAIN: Entry[] = [
             vi: "làm mất chìa khóa / ví",
           },
           { zh: "丢脸", py: "diū liǎn", vi: "mất mặt" },
+        ],
+      },
+      {
+        label: "Cụm từ & ví dụ bổ sung",
+        tag: "cNg",
+        items: [
+          {
+            zh: "丢了钱包",
+            py: "diū le qiánbāo",
+            vi: "làm mất ví tiền",
+            tag: "cNg",
+          },
+          {
+            zh: "弄丢了钱包",
+            py: "nòngdiū le qiánbāo",
+            vi: "lỡ tay làm mất ví tiền",
+            tag: "cNg",
+          },
+          {
+            zh: "走丢了",
+            py: "zǒudiū le",
+            vi: "đi lạc mất rồi",
+            tag: "cNg",
+          },
+          {
+            zh: "把书丢到一边去",
+            py: "bǎ shū diū dào yìbiān qù",
+            vi: "vứt sách sang một bên",
+            tag: "cNg",
+          },
         ],
       },
     ],
@@ -662,15 +818,56 @@ export const MAIN: Entry[] = [
         hl: ["根本不知道"],
         added: true,
       },
+      {
+        zh: "要从根本上解决环境问题。",
+        py: "Yào cóng gēnběn shàng jiějué huánjìng wèntí.",
+        vi: "Phải giải quyết vấn đề môi trường từ gốc rễ.",
+        hl: ["从根本上"],
+        tag: "cNg",
+      },
+      {
+        zh: "控制人口是发展中国经济的一个根本问题。",
+        py: "Kòngzhì rénkǒu shì fāzhǎn Zhōngguó jīngjì de yí ge gēnběn wèntí.",
+        vi: "Kiểm soát dân số là một vấn đề căn bản để phát triển kinh tế Trung Quốc.",
+        hl: ["根本问题"],
+        tag: "cNg",
+      },
+      {
+        zh: "我根本没学过汉语，怎么看得懂中文书呢？",
+        py: "Wǒ gēnběn méi xuéguo Hànyǔ, zěnme kàndedǒng Zhōngwén shū ne?",
+        vi: "Tôi vốn dĩ chưa từng học tiếng Trung, làm sao đọc hiểu sách tiếng Trung được chứ?",
+        hl: ["根本没"],
+        tag: "cNg",
+      },
     ],
     compare: [
       {
-        title: "根本 vs 原来",
+        title: "根本 vs 基本",
+        tag: "cNg",
         points: [
           {
             zh: "根本",
             py: "gēnběn",
-            desc: "Nhấn mạnh mức độ tuyệt đối (hoàn toàn không, từ gốc rễ), thường đi kèm phủ định.",
+            desc: "Cốt lõi, gốc rễ; khi làm phó từ mang nghĩa tuyệt đối (hoàn toàn không…).",
+            tag: "cNg",
+          },
+          {
+            zh: "基本",
+            py: "jīběn",
+            desc: "Cơ bản, phần lớn, đại khái (基本完成, 基本同意).",
+            tag: "cNg",
+          },
+        ],
+      },
+      {
+        title: "本来 vs 原来",
+        tag: "cNg",
+        points: [
+          {
+            zh: "本来",
+            py: "běnlái",
+            desc: "Vốn dĩ, lẽ ra (thường nhấn mạnh tình huống ban đầu hoặc điều hiển nhiên).",
+            tag: "cNg",
           },
           {
             zh: "原来",
@@ -695,7 +892,12 @@ export const MAIN: Entry[] = [
         label: "Danh từ đi kèm",
         items: [
           { zh: "一副……的样子", py: "yí fù… de yàngzi", vi: "một bộ dạng…" },
-          { zh: "一副眼镜", py: "yí fù yǎnjìng", vi: "một cặp kính" },
+          {
+            zh: "一副眼镜",
+            py: "yí fù yǎnjìng",
+            vi: "một cặp kính",
+            tag: "cNg",
+          },
           { zh: "一副手套", py: "yí fù shǒutào", vi: "một đôi găng tay" },
           {
             zh: "一副笑脸",
@@ -703,6 +905,11 @@ export const MAIN: Entry[] = [
             vi: "một gương mặt tươi cười",
           },
         ],
+      },
+      {
+        label: "Từ mở rộng",
+        tag: "cNg",
+        items: [{ zh: "副词", py: "fùcí", vi: "phó từ", tag: "cNg" }],
       },
     ],
     examples: [
@@ -718,6 +925,13 @@ export const MAIN: Entry[] = [
         vi: "Anh ấy đã mua một chiếc kính mới.",
         hl: ["一副"],
         added: true,
+      },
+      {
+        zh: "他赢了一场比赛，就一副很得意的样子，真让人讨厌。",
+        py: "Tā yíngle yì chǎng bǐsài, jiù yí fù hěn déyì de yàngzi, zhēn ràng rén tǎoyàn.",
+        vi: "Anh ta thắng một trận đấu đã tỏ ra một bộ dạng rất đắc ý, thật khiến người ta ghét.",
+        hl: ["一副"],
+        tag: "cNg",
       },
     ],
   },
@@ -737,6 +951,7 @@ export const MAIN: Entry[] = [
             zh: "混饭吃",
             py: "hùnfàn chī",
             vi: "ăn bám, làm qua loa kiếm cơm",
+            tag: "cNg",
           },
           { zh: "混进乐队", py: "hùn jìn yuèduì", vi: "trà trộn vào dàn nhạc" },
           {
@@ -744,7 +959,24 @@ export const MAIN: Entry[] = [
             py: "hùn bu xiàqù",
             vi: "không sống nổi / không lừa tiếp được",
           },
-          { zh: "混在一起", py: "hùn zài yìqǐ", vi: "trộn lẫn vào nhau" },
+          {
+            zh: "混在一起",
+            py: "hùn zài yìqǐ",
+            vi: "trộn lẫn vào nhau / giao du với nhau",
+            tag: "cNg",
+          },
+          {
+            zh: "混时间",
+            py: "hùn shíjiān",
+            vi: "giết thời gian",
+            tag: "cNg",
+          },
+          {
+            zh: "混日子",
+            py: "hùn rìzi",
+            vi: "sống qua ngày",
+            tag: "cNg",
+          },
         ],
       },
     ],
@@ -760,6 +992,34 @@ export const MAIN: Entry[] = [
         py: "Tā juéde zìjǐ zài yě hùn bu xiàqù le, jiù tōutōur de liūzǒu le.",
         vi: "Ông ta thấy mình không thể tiếp tục trà trộn được nữa, liền lén lút chuồn mất.",
         hl: ["混不下去"],
+      },
+      {
+        zh: "他从没认真做什么事，只是整天在公司混时间。",
+        py: "Tā cóng méi rènzhēn zuò shénme shì, zhǐshì zhěngtiān zài gōngsī hùn shíjiān.",
+        vi: "Anh ta chưa bao giờ nghiêm túc làm việc gì, chỉ cả ngày ở công ty giết thời gian.",
+        hl: ["混时间"],
+        tag: "cNg",
+      },
+      {
+        zh: "我劝你不要和那种人混在一起。",
+        py: "Wǒ quàn nǐ búyào hé nà zhǒng rén hùn zài yìqǐ.",
+        vi: "Tôi khuyên bạn đừng giao du/lẫn lộn với loại người đó.",
+        hl: ["混在一起"],
+        tag: "cNg",
+      },
+      {
+        zh: "我现在混日子的。",
+        py: "Wǒ xiànzài hùn rìzi de.",
+        vi: "Hiện tại tôi chỉ đang sống qua ngày thôi.",
+        hl: ["混日子"],
+        tag: "cNg",
+      },
+      {
+        zh: "他靠打工混饭吃。",
+        py: "Tā kào dǎgōng hùn fàn chī.",
+        vi: "Anh ta dựa vào đi làm thêm để kiếm miếng ăn qua ngày.",
+        hl: ["混饭吃"],
+        tag: "cNg",
       },
     ],
     notes: [
@@ -778,13 +1038,56 @@ export const MAIN: Entry[] = [
       {
         label: "Kết hợp hay gặp",
         items: [
-          { zh: "国王死了", py: "guówáng sǐ le", vi: "quốc vương qua đời rồi" },
+          {
+            zh: "国王死了",
+            py: "guówáng sǐ le",
+            vi: "quốc vương qua đời rồi",
+            tag: "cNg",
+          },
           {
             zh: "累死了 / 吓死了",
             py: "lèi sǐ le / xià sǐ le",
             vi: "mệt chết đi được / sợ chết khiếp",
           },
           { zh: "死记硬背", py: "sǐjì-yìngbèi", vi: "học vẹt" },
+        ],
+      },
+      {
+        label: "Cụm từ & biểu đạt mở rộng",
+        tag: "cNg",
+        items: [
+          { zh: "死了", py: "sǐ le", vi: "chết rồi", tag: "cNg" },
+          { zh: "死去", py: "sǐqù", vi: "chết đi, qua đời", tag: "cNg" },
+          {
+            zh: "死心了",
+            py: "sǐxīn le",
+            vi: "tuyệt vọng rồi, dứt bỏ hy vọng rồi",
+            tag: "cNg",
+          },
+          {
+            zh: "死机了",
+            py: "sǐjī le",
+            vi: "treo máy / sập nguồn (máy tính, điện thoại)",
+            tag: "cNg",
+          },
+          {
+            zh: "爱死了",
+            py: "ài sǐ le",
+            vi: "yêu chết đi được",
+            tag: "cNg",
+          },
+          {
+            zh: "热死了",
+            py: "rè sǐ le",
+            vi: "nóng chết đi được",
+            tag: "cNg",
+          },
+          {
+            zh: "坏了、完了、完蛋了、糟糕了、糟了、不妙了",
+            py: "huài le, wán le, wándàn le, zāogāo le, zāo le, búmiào le",
+            vi: "hỏng rồi, tiêu rồi, xong đời rồi, tệ quá rồi, không ổn rồi",
+            tag: "cNg",
+          },
         ],
       },
     ],
@@ -821,7 +1124,14 @@ export const MAIN: Entry[] = [
             py: "dà érzi / xiǎo érzi",
             vi: "con trai cả / con trai út",
           },
-          { zh: "女儿", py: "nǚ'ér", vi: "con gái" },
+          { zh: "女儿", py: "nǚ'ér", vi: "con gái", tag: "cNg" },
+          {
+            zh: "儿女 = 子女",
+            py: "érnǚ = zǐnǚ",
+            vi: "con cái (trai gái nói chung)",
+            tag: "cNg",
+          },
+          { zh: "孩子", py: "háizi", vi: "con cái, trẻ con", tag: "cNg" },
         ],
       },
     ],
@@ -878,8 +1188,13 @@ export const MAIN: Entry[] = [
       {
         label: "Bổ ngữ kết quả hay gặp",
         items: [
-          { zh: "吓坏了", py: "xiàhuài le", vi: "sợ chết khiếp" },
-          { zh: "吓一跳", py: "xià yí tiào", vi: "giật mình thon thót" },
+          { zh: "吓坏了", py: "xiàhuài le", vi: "sợ chết khiếp", tag: "cNg" },
+          {
+            zh: "吓了一跳",
+            py: "xià le yí tiào",
+            vi: "giật bắn mình / hết hồn",
+            tag: "cNg",
+          },
           { zh: "吓唬", py: "xiàhu", vi: "dọa dẫm" },
         ],
       },
@@ -897,6 +1212,7 @@ export const MAIN: Entry[] = [
         vi: "Âm thanh bất ngờ làm tôi giật cả mình.",
         hl: ["吓了一跳"],
         added: true,
+        tag: "cNg",
       },
     ],
     notes: [
@@ -918,6 +1234,18 @@ export const MAIN: Entry[] = [
           { zh: "溜走了", py: "liūzǒu le", vi: "chuồn mất rồi" },
           { zh: "偷偷儿地溜", py: "tōutōur de liū", vi: "lén lút chuồn đi" },
           { zh: "溜冰", py: "liūbīng", vi: "trượt băng" },
+          {
+            zh: "偷偷溜走了",
+            py: "tōutōu liūzǒu le",
+            vi: "lén lút chuồn mất rồi",
+            tag: "cNg",
+          },
+          {
+            zh: "偷偷地哭",
+            py: "tōutōu de kū",
+            vi: "lén lút khóc / khóc thầm",
+            tag: "cNg",
+          },
         ],
       },
     ],
@@ -1077,6 +1405,19 @@ export const MAIN: Entry[] = [
           },
         ],
       },
+      {
+        label: "Từ gần nghĩa",
+        tag: "cNg",
+        items: [
+          { zh: "以前", py: "yǐqián", vi: "trước đây", tag: "cNg" },
+          {
+            zh: "古时候 / 古代的时候",
+            py: "gǔshíhou / gǔdài de shíhou",
+            vi: "ngày xưa, thời cổ đại",
+            tag: "cNg",
+          },
+        ],
+      },
     ],
     examples: [
       {
@@ -1109,6 +1450,18 @@ export const MAIN: Entry[] = [
           { zh: "吸引顾客", py: "xīyǐn gùkè", vi: "thu hút khách hàng" },
           { zh: "吸引观众", py: "xīyǐn guānzhòng", vi: "thu hút khán giả" },
           { zh: "吸引注意力", py: "xīyǐn zhùyìlì", vi: "thu hút sự chú ý" },
+          {
+            zh: "吸引住了",
+            py: "xīyǐnzhù le",
+            vi: "thu hút chặt / lôi cuốn hoàn toàn",
+            tag: "cNg",
+          },
+          {
+            zh: "被吸引住了",
+            py: "bèi xīyǐnzhù le",
+            vi: "bị thu hút rồi",
+            tag: "cNg",
+          },
         ],
       },
     ],
@@ -1145,6 +1498,24 @@ export const MAIN: Entry[] = [
           { zh: "为顾客服务", py: "wèi gùkè fúwù", vi: "phục vụ khách hàng" },
         ],
       },
+      {
+        label: "Từ gần nghĩa / phân biệt",
+        tag: "cNg",
+        items: [
+          {
+            zh: "客人",
+            py: "kèrén",
+            vi: "khách (đến chơi nhà, dùng bữa, lưu trú)",
+            tag: "cNg",
+          },
+          {
+            zh: "客户",
+            py: "kèhù",
+            vi: "khách hàng (đối tác, doanh nghiệp, dịch vụ)",
+            tag: "cNg",
+          },
+        ],
+      },
     ],
     examples: [
       {
@@ -1171,6 +1542,12 @@ export const MAIN: Entry[] = [
           { zh: "高声叫卖", py: "gāoshēng jiàomài", vi: "lớn tiếng rao bán" },
           { zh: "沿街叫卖", py: "yánjiē jiàomài", vi: "rao bán dọc đường" },
           { zh: "叫卖声", py: "jiàomài shēng", vi: "tiếng rao hàng" },
+          {
+            zh: "在街上叫卖各种货物",
+            py: "zài jiē shang jiàomài gèzhǒng huòwù",
+            vi: "rao bán đủ loại hàng hóa trên đường phố",
+            tag: "cNg",
+          },
         ],
       },
     ],
@@ -1198,7 +1575,30 @@ export const MAIN: Entry[] = [
         items: [
           { zh: "快来瞧", py: "kuài lái qiáo", vi: "mau lại xem" },
           { zh: "瞧一瞧", py: "qiáo yì qiáo", vi: "xem thử một chút" },
-          { zh: "瞧不起", py: "qiáo bu qǐ", vi: "coi thường, khinh thường" },
+          {
+            zh: "瞧不起",
+            py: "qiáo bu qǐ",
+            vi: "coi thường, khinh thường",
+            tag: "cNg",
+          },
+          {
+            zh: "你瞧，…",
+            py: "nǐ qiáo, …",
+            vi: "bạn nhìn xem, …",
+            tag: "cNg",
+          },
+          {
+            zh: "瞧不起 = 看不起 = 轻视 = 小看",
+            py: "qiáobuqǐ = kànbuqǐ = qīngshì = xiǎokàn",
+            vi: "coi thường, khinh thường",
+            tag: "cNg",
+          },
+          {
+            zh: "走着瞧",
+            py: "zǒuzhe qiáo",
+            vi: "cứ chờ xem / rồi sẽ biết",
+            tag: "cNg",
+          },
         ],
       },
     ],
@@ -1217,6 +1617,32 @@ export const MAIN: Entry[] = [
         added: true,
       },
     ],
+    compare: [
+      {
+        title: "瞧 vs 看 vs 见",
+        tag: "cNg",
+        points: [
+          {
+            zh: "瞧",
+            py: "qiáo",
+            desc: "Khẩu ngữ (nhất là phương Bắc), nghĩa giống 看; sắc thái gần gũi, suồng sã hơn.",
+            tag: "cNg",
+          },
+          {
+            zh: "看",
+            py: "kàn",
+            desc: "Nhấn mạnh động tác nhìn, xem, đọc (看书, 看电影, 看问题).",
+            tag: "cNg",
+          },
+          {
+            zh: "见",
+            py: "jiàn",
+            desc: "Nhấn mạnh kết quả nhìn thấy / gặp mặt (看见, 见面, 听见).",
+            tag: "cNg",
+          },
+        ],
+      },
+    ],
   },
   {
     id: 29,
@@ -1233,6 +1659,31 @@ export const MAIN: Entry[] = [
           { zh: "举起", py: "jǔqǐ", vi: "giơ lên" },
           { zh: "举手", py: "jǔshǒu", vi: "giơ tay" },
           { zh: "举例子", py: "jǔ lìzi", vi: "nêu ví dụ" },
+          {
+            zh: "举起来 / 抬起来",
+            py: "jǔ qǐlái / tái qǐlái",
+            vi: "giơ lên / khiêng lên, nhấc lên",
+            tag: "cNg",
+          },
+        ],
+      },
+      {
+        label: "Từ ghép mở rộng",
+        tag: "cNg",
+        items: [
+          {
+            zh: "举办",
+            py: "jǔbàn",
+            vi: "tổ chức (sự kiện, lễ hội)",
+            tag: "cNg",
+          },
+          {
+            zh: "举行",
+            py: "jǔxíng",
+            vi: "cử hành (hội nghị, lễ cưới)",
+            tag: "cNg",
+          },
+          { zh: "组织", py: "zǔzhī", vi: "tổ chức, sắp xếp", tag: "cNg" },
         ],
       },
     ],
@@ -1392,8 +1843,13 @@ export const MAIN: Entry[] = [
             py: "cì de tòu / cì bu tòu",
             vi: "đâm xuyên qua được / không xuyên qua được",
           },
-          { zh: "湿透了", py: "shītòu le", vi: "ướt sũng" },
-          { zh: "看透", py: "kàntòu", vi: "nhìn thấu" },
+          { zh: "湿透了", py: "shītòu le", vi: "ướt sũng", tag: "cNg" },
+          {
+            zh: "看透（了）",
+            py: "kàntòu (le)",
+            vi: "nhìn thấu (rồi)",
+            tag: "cNg",
+          },
           { zh: "透明", py: "tòumíng", vi: "trong suốt" },
         ],
       },
@@ -1405,6 +1861,13 @@ export const MAIN: Entry[] = [
         vi: "Bên ngoài đang mưa to, quần áo của anh ấy ướt sũng hết cả.",
         hl: ["湿透了"],
         added: true,
+      },
+      {
+        zh: "阳光透过窗户照了进来。",
+        py: "Yángguāng tòuguò chuānghu zhàole jìnlái.",
+        vi: "Ánh nắng xuyên qua cửa sổ chiếu vào trong.",
+        hl: ["透过"],
+        tag: "cNg",
       },
     ],
   },
@@ -1420,7 +1883,13 @@ export const MAIN: Entry[] = [
       {
         label: "Kết hợp hay gặp",
         items: [
-          { zh: "大声喊", py: "dàshēng hǎn", vi: "hét lớn" },
+          { zh: "大声喊", py: "dàshēng hǎn", vi: "hét lớn", tag: "cNg" },
+          {
+            zh: "高声呼喊",
+            py: "gāoshēng hūhǎn",
+            vi: "hô to, kêu gọi lớn tiếng",
+            tag: "cNg",
+          },
           { zh: "喊叫", py: "hǎnjiào", vi: "la hét" },
           { zh: "喊名字", py: "hǎn míngzi", vi: "gọi tên" },
         ],
@@ -1457,6 +1926,18 @@ export const MAIN: Entry[] = [
           { zh: "锋利无比", py: "fēnglì wúbǐ", vi: "sắc bén vô song" },
           { zh: "高兴无比", py: "gāoxìng wúbǐ", vi: "vui sướng khôn xiết" },
           { zh: "幸福无比", py: "xìngfú wúbǐ", vi: "hạnh phúc vô cùng" },
+          {
+            zh: "无比兴奋",
+            py: "wúbǐ xīngfèn",
+            vi: "vô cùng phấn khích / hào hứng",
+            tag: "cNg",
+          },
+          {
+            zh: "无比难过",
+            py: "wúbǐ nánguò",
+            vi: "vô cùng đau buồn",
+            tag: "cNg",
+          },
         ],
       },
     ],
@@ -1473,6 +1954,45 @@ export const MAIN: Entry[] = [
         vi: "Nghe được tin vui này, trong lòng cô ấy xúc động khôn xiết.",
         hl: ["激动无比"],
         added: true,
+      },
+      {
+        zh: "我为我的祖国感到无比地骄傲和自豪。",
+        py: "Wǒ wèi wǒ de zǔguó gǎndào wúbǐ de jiāo'ào hé zìháo.",
+        vi: "Tôi cảm thấy vô cùng kiêu hãnh và tự hào về Tổ quốc của mình.",
+        hl: ["无比"],
+        tag: "cNg",
+      },
+    ],
+    compare: [
+      {
+        title: "无比 vs 十分 vs 非常 vs 特别",
+        tag: "cNg",
+        points: [
+          {
+            zh: "无比",
+            py: "wúbǐ",
+            desc: "Vô cùng, không gì sánh bằng; thường mang sắc thái trang trọng/cảm xúc mạnh (无比兴奋, 锋利无比).",
+            tag: "cNg",
+          },
+          {
+            zh: "十分",
+            py: "shífēn",
+            desc: "Hết sức, mười phần; hơi thiên văn viết, đặt trước tính từ hoặc động từ tâm lý.",
+            tag: "cNg",
+          },
+          {
+            zh: "非常",
+            py: "fēicháng",
+            desc: "Rất, vô cùng; dùng phổ biến cả khẩu ngữ lẫn văn viết.",
+            tag: "cNg",
+          },
+          {
+            zh: "特别",
+            py: "tèbié",
+            desc: "Đặc biệt, rất; thường nhấn mạnh tính nổi bật hơn hẳn bình thường.",
+            tag: "cNg",
+          },
+        ],
       },
     ],
   },
@@ -1500,6 +2020,30 @@ export const MAIN: Entry[] = [
           },
         ],
       },
+      {
+        label: "Cụm từ cố định & khẩu ngữ",
+        tag: "cNg",
+        items: [
+          {
+            zh: "不管怎么样",
+            py: "bùguǎn zěnmeyàng",
+            vi: "bất kể thế nào / dù sao đi nữa",
+            tag: "cNg",
+          },
+          {
+            zh: "不管不顾",
+            py: "bùguǎn bùgù",
+            vi: "bất chấp, không màng gì cả",
+            tag: "cNg",
+          },
+          {
+            zh: "不管了",
+            py: "bù guǎn le",
+            vi: "mặc kệ đi / không quản nữa",
+            tag: "cNg",
+          },
+        ],
+      },
     ],
     examples: [
       {
@@ -1515,6 +2059,27 @@ export const MAIN: Entry[] = [
         hl: ["不管", "都"],
         added: true,
       },
+      {
+        zh: "我的盾特别坚固，不管用什么锋利的矛去刺，都刺不透。",
+        py: "Wǒ de dùn tèbié jiāngù, bùguǎn yòng shénme fēnglì de máo qù cì, dōu cìbutòu.",
+        vi: "Cái khiên của tôi đặc biệt kiên cố, dù dùng ngọn giáo sắc bén cỡ nào để đâm cũng không đâm thủng được.",
+        hl: ["不管", "都"],
+        tag: "cNg",
+      },
+      {
+        zh: "不管遇到什么情况，她都能坚持上课。",
+        py: "Bùguǎn yùdào shénme qíngkuàng, tā dōu néng jiānchí shàngkè.",
+        vi: "Bất kể gặp tình huống gì, cô ấy đều có thể kiên trì lên lớp.",
+        hl: ["不管", "都"],
+        tag: "cNg",
+      },
+      {
+        zh: "不管刮风还是下雨，她从来没有迟到过。",
+        py: "Bùguǎn guāfēng háishi xiàyǔ, tā cónglái méiyǒu chídào guo.",
+        vi: "Dù trời gió hay mưa, cô ấy chưa bao giờ đi muộn.",
+        hl: ["不管", "还是"],
+        tag: "cNg",
+      },
     ],
     compare: [
       {
@@ -1529,6 +2094,30 @@ export const MAIN: Entry[] = [
             zh: "虽然",
             py: "suīrán",
             desc: "Vế trước nêu sự thật đã xác định (“tuy là…”), vế sau dùng 但是 / 可是.",
+          },
+        ],
+      },
+      {
+        title: "不管 vs 尽管 vs 不论 vs 无论 vs 即使",
+        tag: "cNg",
+        points: [
+          {
+            zh: "不管 / 不论 / 无论",
+            py: "bùguǎn / búlùn / wúlùn",
+            desc: "Đều nêu điều kiện bất kỳ (dùng kèm 都/也). 不管 thiên khẩu ngữ; 无论 / 不论 trang trọng hơn.",
+            tag: "cNg",
+          },
+          {
+            zh: "尽管",
+            py: "jǐnguǎn",
+            desc: "Sự thật đã xảy ra (“tuy là, mặc dù”), vế sau thường dùng 还是 / 但是.",
+            tag: "cNg",
+          },
+          {
+            zh: "即使",
+            py: "jíshǐ",
+            desc: "Nhượng bộ giả định (“cho dù, ngay cả khi”), vế sau thường dùng 也.",
+            tag: "cNg",
           },
         ],
       },
@@ -1550,6 +2139,19 @@ export const MAIN: Entry[] = [
             zh: "其中一个人",
             py: "qízhōng yí ge rén",
             vi: "một người trong số đó",
+            tag: "cNg",
+          },
+          {
+            zh: "其中一个",
+            py: "qízhōng yí ge",
+            vi: "một trong số đó",
+            tag: "cNg",
+          },
+          {
+            zh: "其中之一",
+            py: "qízhōng zhī yī",
+            vi: "một trong số đó (trang trọng / văn viết)",
+            tag: "cNg",
           },
           { zh: "包括其中", py: "bāokuò qízhōng", vi: "bao gồm trong đó" },
           {
@@ -1573,6 +2175,13 @@ export const MAIN: Entry[] = [
         vi: "Trong lớp có hai mươi học sinh, trong đó một nửa đến từ Việt Nam.",
         hl: ["其中"],
         added: true,
+      },
+      {
+        zh: "我们班一共十八个学生，其中有五个女学生。",
+        py: "Wǒmen bān yígòng shíbā ge xuésheng, qízhōng yǒu wǔ ge nǚ xuésheng.",
+        vi: "Lớp chúng tôi có tất cả mười tám học sinh, trong đó có năm nữ sinh.",
+        hl: ["其中"],
+        tag: "cNg",
       },
     ],
   },
@@ -1610,6 +2219,20 @@ export const MAIN: Entry[] = [
         vi: "Bạn đã quyết định rồi thì hãy cố gắng kiên trì đi nhé.",
         hl: ["既然", "就"],
         added: true,
+      },
+      {
+        zh: "既然你的盾坚固得什么也刺不透，你的矛又锋利得什么都刺得透，那么，用你的矛去刺你的盾，结果会怎么样呢？",
+        py: "Jìrán nǐ de dùn jiāngù de shénme yě cìbutòu, nǐ de máo yòu fēnglì de shénme dōu cìdetòu, nàme, yòng nǐ de máo qù cì nǐ de dùn, jiéguǒ huì zěnmeyàng ne?",
+        vi: "Đã nói cái khiên của anh kiên cố đến mức cái gì cũng không đâm thủng được, còn cái giáo của anh lại sắc bén đến mức cái gì cũng đâm thủng được, vậy thì dùng cái giáo của anh đâm cái khiên của anh, kết quả sẽ thế nào?",
+        hl: ["既然", "那么"],
+        tag: "cNg",
+      },
+      {
+        zh: "我既然要学汉语，就一定坚持学下去。",
+        py: "Wǒ jìrán yào xué Hànyǔ, jiù yídìng jiānchí xué xiàqù.",
+        vi: "Tôi đã muốn học tiếng Trung rồi thì nhất định sẽ kiên trì học tiếp.",
+        hl: ["既然", "就"],
+        tag: "cNg",
       },
     ],
     compare: [

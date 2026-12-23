@@ -19,13 +19,20 @@ export type Gthnq5VocabSentence = {
   hlPy?: string[];
   hlVi?: string[];
   added?: boolean;
+  tag?: string;
 };
 
-export type Gthnq5VocabPhrase = { zh: string; py: string; vi: string };
+export type Gthnq5VocabPhrase = {
+  zh: string;
+  py: string;
+  vi: string;
+  tag?: string;
+};
 
 export type Gthnq5VocabUsageGroup = {
   label: string;
   items: Gthnq5VocabPhrase[];
+  tag?: string;
 };
 
 export type Gthnq5VocabRelated = {
@@ -37,6 +44,7 @@ export type Gthnq5VocabRelated = {
   vi?: string;
   usage?: Gthnq5VocabUsageGroup[];
   examples: Gthnq5VocabSentence[];
+  tag?: string;
 };
 
 export type Gthnq5VocabComparePoint = {
@@ -45,12 +53,14 @@ export type Gthnq5VocabComparePoint = {
   desc: string;
   eg?: Gthnq5VocabPhrase[];
   examples?: Gthnq5VocabSentence[];
+  tag?: string;
 };
 
 export type Gthnq5VocabCompare = {
   title: string;
   points: Gthnq5VocabComparePoint[];
   examples?: Gthnq5VocabSentence[];
+  tag?: string;
 };
 
 export type Gthnq5VocabEntry = {

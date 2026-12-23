@@ -48,17 +48,20 @@ export interface VocabSentence {
   hlPy?: string[];
   hlVi?: string[];
   added?: boolean;
+  tag?: string;
 }
 
 export interface VocabPhrase {
   zh: string;
   py: string;
   vi: string;
+  tag?: string;
 }
 
 export interface VocabUsageGroup {
   label: string;
   items: VocabPhrase[];
+  tag?: string;
 }
 
 export interface VocabRelated {
@@ -70,6 +73,7 @@ export interface VocabRelated {
   vi?: string;
   usage?: VocabUsageGroup[];
   examples: VocabSentence[];
+  tag?: string;
 }
 
 export interface VocabComparePoint {
@@ -78,12 +82,14 @@ export interface VocabComparePoint {
   desc: string;
   eg?: VocabPhrase[];
   examples?: VocabSentence[];
+  tag?: string;
 }
 
 export interface VocabCompare {
   title: string;
   points: VocabComparePoint[];
   examples?: VocabSentence[];
+  tag?: string;
 }
 
 export interface VocabEntry {
@@ -220,6 +226,15 @@ function formatPosInline(
 
 /* =========================== DETAIL BLOCKS ============================ */
 
+function SourceTag({ tag }: { tag?: string }) {
+  if (!tag) return null;
+  return (
+    <span className="ml-2 whitespace-nowrap align-middle text-[11px] font-semibold tracking-tight text-sky-700 dark:text-amber-400">
+      ᵔ ᵕ ᵔ {tag}
+    </span>
+  );
+}
+
 function UsageBlock({ groups }: { groups?: VocabUsageGroup[] }) {
   if (!groups?.length) return null;
   return (
@@ -228,6 +243,7 @@ function UsageBlock({ groups }: { groups?: VocabUsageGroup[] }) {
         <div key={gi} className="space-y-1">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">
             <ZhText text={g.label} />
+            <SourceTag tag={g.tag} />
           </div>
           <ul className="space-y-1">
             {g.items.map((it, ii) => (
@@ -246,6 +262,7 @@ function UsageBlock({ groups }: { groups?: VocabUsageGroup[] }) {
                 <span className="text-stone-700 dark:text-slate-300">
                   — <ZhText text={it.vi} />
                 </span>
+                <SourceTag tag={it.tag} />
               </li>
             ))}
           </ul>
@@ -268,6 +285,7 @@ function SentencesBlock({ list }: { list: VocabSentence[] }) {
                 + thêm
               </span>
             )}
+            <SourceTag tag={s.tag} />
           </div>
           <div className="text-xs leading-5 text-stone-500 dark:text-slate-400">
             <Hl text={s.py} words={s.hlPy} />
@@ -313,6 +331,7 @@ function RelatedBlock({
               </div>
               <span className="text-xs text-stone-500 dark:text-slate-400">
                 <ZhText text={r.label} />
+                <SourceTag tag={r.tag} />
               </span>
             </div>
 
@@ -357,6 +376,7 @@ function CompareBlock({ compare }: { compare?: VocabCompare[] }) {
         >
           <div className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300">
             Phân biệt · <ZhText text={c.title} />
+            <SourceTag tag={c.tag} />
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {c.points.map((p, pi) => (
@@ -373,6 +393,7 @@ function CompareBlock({ compare }: { compare?: VocabCompare[] }) {
                       <ZhText text={p.py} />
                     </span>
                   )}
+                  <SourceTag tag={p.tag} />
                 </div>
                 <p className="mt-1 text-sm leading-6 text-stone-700 dark:text-slate-300">
                   <ZhText text={p.desc} />
@@ -389,6 +410,7 @@ function CompareBlock({ compare }: { compare?: VocabCompare[] }) {
                         </span>{" "}
                         {eg.py && <span>({eg.py})</span>} —{" "}
                         <ZhText text={eg.vi} />
+                        <SourceTag tag={eg.tag} />
                       </li>
                     ))}
                   </ul>
