@@ -2,7 +2,7 @@ import type { GrammarPoint } from "./grammar-types";
 
 export const GRAMMAR_BASE_URL = ".";
 
-export const grammarHref = (p: GrammarPoint) =>
+export const grammarHref = (p: Pick<GrammarPoint, "slug" | "link">) =>
   p.link ?? `${GRAMMAR_BASE_URL}/${p.slug}`;
 
 /** Bỏ dấu (pinyin + tiếng Việt) để tìm kiếm không phụ thuộc dấu */
