@@ -316,6 +316,14 @@ export default function Page() {
           >
             Ref: Verb-ing away (着) - Tiffany&apos;s Mandarin
           </Link>
+          <Link
+            href="https://drive.google.com/file/d/15cTho4IzJ3DxZeeVtzrtaVa8JLddzxN8/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-600 hover:underline"
+          >
+            PHÂN BIỆT 了、着、过
+          </Link>
         </div>
       </div>
     </LessonLayout>

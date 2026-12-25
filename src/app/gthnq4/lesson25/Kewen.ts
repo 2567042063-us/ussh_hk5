@@ -306,7 +306,7 @@ export const dialogue1: Dialogue = {
       [
         "中国人还常说“六六大顺”。",
         "Zhōngguórén hái cháng shuō “liù liù dà shùn”.",
-        "Người Trung Quốc còn hay nói “liù liù dà shùn” (sáu sáu hanh thông).",
+        "Người Trung Quốc còn hay nói “liù liù dà shùn” (LỤC LỤC ĐẠI THUẬN, 六 đồng âm 溜; 大顺 là rất thuận lợi).",
       ],
       [
         "所以我知道中国人也喜欢“六”和“九”。",

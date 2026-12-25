@@ -233,7 +233,8 @@ export const idiomsList = [
     id: "luc-luc-dai-thuan",
     title: "六六大顺",
     pinyin: "Liù liù dà shùn",
-    meaning: "LỤC LỤC ĐẠI THUẬN (Lời chúc mọi việc thuận lợi, suôn sẻ).",
+    meaning:
+      "LỤC LỤC ĐẠI THUẬN (Lời chúc mọi việc thuận lợi, suôn sẻ).  <br /> 六 (liù) gần âm 流 (liú - trôi chảy); 大顺 là rất thuận lợi",
     image: "/images/idioms/luclucdaithuan.jpg",
     example: "",
   },

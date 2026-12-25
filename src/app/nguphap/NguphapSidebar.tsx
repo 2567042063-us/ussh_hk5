@@ -20,11 +20,16 @@ const topMenus = [
     href: "/nguphap/tonghop-np-hk4",
   },
   {
-    id: "hk5",
-    title: "Tổng hợp NP hk5",
-    href: "/nguphap/tonghop-np-hk5",
+    id: "hk5q4",
+    title: "Tổng hợp NP hk5 _ Quyển 4",
+    href: "/nguphap/tonghop-np-hk5/gthnq4",
   },
-  { id: "overview", title: "Tổng hợp 2", href: "/nguphap/tonghop2" },
+  {
+    id: "hk5q5",
+    title: "Tổng hợp NP hk5 _ Quyển 5",
+    href: "/nguphap/tonghop-np-hk5/gthnq5",
+  },
+  // { id: "overview", title: "Tổng hợp 2", href: "/nguphap/tonghop2" },
 ];
 
 const menuGroups = [
